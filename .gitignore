@@ -1,0 +1,4 @@
+# Customer orders contain private details (phones, family names, photos) — keep them out of the public repo.
+orders/*
+!orders/demo/
+.DS_Store

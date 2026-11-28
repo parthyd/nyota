@@ -1,0 +1,27 @@
+/* Theme: Maharani — maroon, ivory & gold */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap");
+
+:root {
+  --primary: #5a1e2b;
+  --accent: #c9a24a;
+  --accent-text: #9a7522;
+  --accent-soft: #eadcb8;
+  --accent-line: rgba(201, 162, 74, .5);
+  --accent-shadow: rgba(169, 130, 47, .35);
+  --accent-grad: linear-gradient(135deg, #c9a24a, #a8822f);
+  --paper: #fbf6ec;
+  --card: #ffffff;
+  --card-glass: rgba(255, 255, 255, .6);
+  --ink: #3a2a24;
+  --muted: #7a6a5e;
+  --shadow: rgba(90, 30, 43, .07);
+  --on-dark-soft: #e8d29a;
+  --dark-bg:
+    radial-gradient(circle at 50% 30%, rgba(201,162,74,.18), transparent 60%),
+    linear-gradient(160deg, #5a1e2b, #3d121c);
+  --hero-bg:
+    radial-gradient(circle at 50% 0%, rgba(201,162,74,.16), transparent 55%),
+    #fbf6ec;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script: "Great Vibes", "Brush Script MT", cursive;
+}
