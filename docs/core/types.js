@@ -22,8 +22,8 @@
     confetti: { label: "Confetti", desc: "Bright party colours",  swatch: ["#3b1e6b", "#ff4f8b", "#fff7fb"] },
     bubbles:  { label: "Bubbles",  desc: "Soft baby pastels",     swatch: ["#3f6fb0", "#ffb38a", "#f4f9ff"] },
     modern:   { label: "Modern",   desc: "Charcoal & terracotta", swatch: ["#2b2b2b", "#c8643b", "#f6f2ec"] },
-    neelam:   { label: "Neelam",   desc: "Navy florals & gold diyas", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
-    gulmahal: { label: "Gulmahal", desc: "Blush palace & lotuses",   swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
+    neelam:   { label: "Neelam",   desc: "Navy florals, diyas & couple", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
+    gulmahal: { label: "Gulmahal", desc: "Blush palace, lotuses & couple", swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
   };
 
   window.NYOTA_TYPES = {
@@ -131,7 +131,7 @@
 
     housewarming: {
       label: "Griha Pravesh", icon: "home", desc: "Traditional housewarming with puja",
-      theme: "mangal", themes: ["mangal", "neelam", "maharani", "modern"],
+      theme: "mangal", themes: ["mangal", "maharani", "modern"],
       people: [], personFields: [],
       extras: [{ key: "family", label: "Family name", placeholder: "The Sharma Family" }],
       hostsLabel: "With best compliments from",
@@ -166,7 +166,7 @@
     },
     babyShower: {
       label: "Godh Bharai", icon: "baby", desc: "Baby shower for the mother-to-be",
-      theme: "gulabi", themes: ["gulabi", "gulmahal", "bubbles", "mangal"],
+      theme: "gulabi", themes: ["gulabi", "bubbles", "mangal"],
       people: [{ key: "mom", label: "Mother-to-be" }, { key: "dad", label: "Father-to-be (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / theme (optional)", placeholder: "Pastels" }],
       hostsLabel: "Hosted by",
@@ -265,7 +265,7 @@
 
     festive: {
       label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
-      theme: "confetti", themes: ["confetti", "neelam", "mangal", "maharani", "modern"],
+      theme: "confetti", themes: ["confetti", "mangal", "maharani", "modern"],
       people: [], personFields: [],
       extras: [
         { key: "festival", label: "Festival", placeholder: "Diwali", required: true },
