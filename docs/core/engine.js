@@ -61,6 +61,17 @@
     [/cake|birthday/i, "cake"], [/party|celebrat/i, "party"],
     [/wedding|phere|pheras|vivah|shaadi|baraat|varmala|nikah|anand/i, "wedding"],
   ];
+  // colour illustrations for the functions timeline (core/art/fn/<key>.svg)
+  const ART_WORDS = [
+    [/haldi|pithi|ubtan/i, "haldi"], [/mehndi|mehendi/i, "mehndi"], [/sangeet|music|dj|garba|dandiya/i, "music"],
+    [/baraat|barat|ghudchadi|sehra|nikasi/i, "baraat"], [/reception|cocktail|toast/i, "reception"], [/ring|engage|sagai|mangni/i, "ring"],
+    [/tilak|roka|shagun|sagan|lagan/i, "tilak"], [/lunch|dinner|breakfast|bhoj|feast|bhandara|prasad/i, "food"],
+    [/griha|house|home/i, "home"], [/puja|pooja|havan|katha|path|jagran|aarti|bhajan|satsang|kirtan|mundan|naamkaran|ganesh|mata/i, "puja"],
+    [/cake|birthday/i, "cake"], [/party|celebrat/i, "party"],
+    [/wedding|phere|pheras|vivah|shaadi|varmala|jaimala|nikah|anand|mandap|matkor|lagna/i, "wedding"],
+  ];
+  const ART_BY_ICON = { wedding: "wedding", ring: "ring", reception: "reception", cake: "cake", balloon: "party", home: "home", party: "party", puja: "puja" };
+  const artFor = (name, typeIcon) => (ART_WORDS.find(([re]) => re.test(name || "")) || [])[1] || ART_BY_ICON[typeIcon] || "diya";
   const iconFor = (name, fallback) => {
     const k = (ICON_WORDS.find(([re]) => re.test(name || "")) || [])[1] || fallback || "other";
     return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.other}</svg>`;
@@ -121,7 +132,7 @@
       const dt = toDate(e.date, e.time);
       const where = [e.venue || D.venue.name, e.address || D.venue.address].filter(Boolean).join(", ");
       return `<article class="event tl" data-side="${esc(e.side || "both")}">
-        <div class="tl-icon">${iconFor(e.name, T.icon)}</div>
+        <div class="tl-icon"><img src="${CORE}art/fn/${artFor(e.name, T.icon)}.svg" alt="" loading="lazy"></div>
         <span class="tl-dot" aria-hidden="true"></span>
         <div class="tl-body">
           ${dt ? `<p class="tl-date">${esc(fmtDate(dt))}</p>` : ""}
