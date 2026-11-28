@@ -85,3 +85,5 @@ body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans
   body.show-preview .phone { height: calc(100% - 30px); max-height: none; aspect-ratio: auto; }
   body.show-preview .form { visibility: hidden; }
 }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .95rem; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: #5a1e2b; }

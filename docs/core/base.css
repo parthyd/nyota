@@ -183,3 +183,15 @@ img { max-width: 100%; }
 .hosts { margin: .6rem 0 0; color: var(--ink); }
 .hosts span { display: block; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--accent-text); }
 .dress { margin: .8rem 0 0; }
+
+/* Falling flower petals */
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.petals span {
+  position: absolute; top: -40px; opacity: .85;
+  border-radius: 80% 0 80% 0; box-shadow: inset -2px -2px 4px rgba(0,0,0,.12);
+  animation-name: petal-fall, petal-sway; animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+}
+@keyframes petal-fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(calc(100vh + 80px)) rotate(600deg); } }
+@keyframes petal-sway { from { margin-left: -30px; } to { margin-left: 30px; } }
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }
