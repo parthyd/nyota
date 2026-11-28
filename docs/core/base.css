@@ -42,10 +42,42 @@ img { max-width: 100%; }
   transition: transform 1.1s cubic-bezier(.7,0,.3,1), opacity 1.1s;
 }
 .cover::before {
+  z-index: 2;
   content: ""; position: absolute; inset: 16px;
   border: 1px solid var(--accent-line); border-radius: 12px; pointer-events: none;
 }
-.cover.open { transform: translateY(-100%); opacity: 0; }
+/* Curtain opening: two velvet halves part when the guest taps "Open Invitation" */
+.cover.open { background: transparent; pointer-events: none; }
+.cover.open::before { opacity: 0; transition: opacity .3s; }
+.cover-inner { position: relative; z-index: 2; transition: opacity .45s, transform .45s; }
+.cover.open .cover-inner { opacity: 0; transform: scale(.96); }
+.curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.28) 0, rgba(255,255,255,.07) 2.2%, rgba(0,0,0,.05) 4.4%, rgba(0,0,0,.28) 6.6%),
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.35)),
+    var(--curtain, var(--primary));
+  transition: transform 1.7s cubic-bezier(.65, 0, .3, 1) .35s;
+}
+.curtain-l { left: 0; transform-origin: left center; box-shadow: inset -14px 0 18px -10px rgba(0,0,0,.5); }
+.curtain-r { right: 0; transform-origin: right center; box-shadow: inset 14px 0 18px -10px rgba(0,0,0,.5); }
+.curtain::after {   /* gold fringe on the inner edge */
+  content: ""; position: absolute; top: 0; bottom: 0; width: 10px;
+  background: repeating-linear-gradient(180deg, #e8c66e 0 6px, #b8862f 6px 9px);
+}
+.curtain-l::after { right: 0; } .curtain-r::after { left: 0; }
+.cover.open .curtain-l { transform: translateX(-88%) scaleX(.35); }
+.cover.open .curtain-r { transform: translateX(88%) scaleX(.35); }
+.valance {
+  position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.35)), var(--curtain, var(--primary));
+  -webkit-mask: radial-gradient(28px 22px at 28px 100%, transparent 98%, #000) 0 0 / 56px 100% repeat-x;
+          mask: radial-gradient(28px 22px at 28px 100%, transparent 98%, #000) 0 0 / 56px 100% repeat-x;
+  border-top: 4px solid #d6ad5a; transition: transform 1.2s ease .9s;
+}
+.valance::after { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 3px; background: repeating-linear-gradient(90deg, #e8c66e 0 8px, transparent 8px 12px); }
+.cover.open .valance { transform: translateY(-110%); }
 .cover-small { letter-spacing: .3em; text-transform: uppercase; font-size: .85rem; margin: 0; }
 .cover h1 { font-size: clamp(2.8rem, 12vw, 5.5rem); margin: .1em 0; color: #fff; line-height: 1.15; }
 .cover-date { font-size: 1.15rem; letter-spacing: .12em; margin: 0 0 2rem; }
@@ -177,6 +209,8 @@ img { max-width: 100%; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .music-btn.playing, .scroll-hint { animation: none; }
   .cover { transition: opacity .4s; }
+  .curtain, .valance { transition: opacity .6s; }
+  .cover.open .curtain, .cover.open .valance { transform: none; opacity: 0; }
 }
 
 /* Type-specific bits */

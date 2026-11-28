@@ -152,6 +152,7 @@
     document.body.innerHTML = `
     ${opts.preview ? "" : `
     <section id="cover" class="cover">
+      <div class="curtain curtain-l" aria-hidden="true"></div><div class="curtain curtain-r" aria-hidden="true"></div><div class="valance" aria-hidden="true"></div>
       <div class="cover-inner">
         <p class="cover-small">${esc(T.cover)}</p>
         <div class="ornament" aria-hidden="true">❦</div>
@@ -338,7 +339,7 @@
       $("#cover").classList.add("open");
       document.body.classList.remove("locked");
       if (audio) { mBtn.hidden = false; audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
-      setTimeout(() => ($("#cover").hidden = true), 1200);
+      setTimeout(() => ($("#cover").hidden = true), 2300);
     });
 
     // reveal
