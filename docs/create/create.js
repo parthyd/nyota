@@ -11,26 +11,42 @@
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const shift = (isoDate, days) => { const [y, m, d] = isoDate.split("-").map(Number); return iso(new Date(y, m - 1, d + days)); };
 
+  // Everything personal starts empty — the examples only show as grey placeholder text,
+  // so nothing from the sample can slip into a customer's real invitation.
+  const SAMPLE_VENUE = "Jai Mahal Palace";
   function defaults() {
-    const S = JSON.parse(JSON.stringify(T.sample || {}));
+    const S = T.sample || {};
     const date = iso(new Date(Date.now() + 60 * 864e5));
     const d = {
       type, theme: T.theme,
-      people: {}, extras: S.extras || {}, hosts: S.hosts || "",
+      people: {}, extras: {}, hosts: "",
       date, time: T.defaultTime || "19:00",
-      venue: { name: "Jai Mahal Palace", address: "Jacob Road, Civil Lines, Jaipur, Rajasthan", city: "Jaipur" },
+      venue: { name: "", address: "", city: "" },
       blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: "",
       rsvp: { whatsapp: "", deadline: "" }, music: "",
       events: (S.events || []).map((e) => ({ name: e.name, date: shift(date, e.day || 0), time: e.time, venue: "", side: e.side || "both" })),
     };
-    (T.people || []).forEach((p) => (d.people[p.key] = Object.assign({ name: "", fullName: "", parents: "", grandparents: "" }, (S.people || {})[p.key])));
+    (T.people || []).forEach((p) => (d.people[p.key] = { name: "", fullName: "", parents: "", grandparents: "" }));
+    return d;
+  }
+
+  // Drafts saved by the old builder may still hold sample values: clear any field that still matches the sample.
+  function stripSample(d) {
+    const S = T.sample || {};
+    if (S.hashtag && d.hashtag === S.hashtag) d.hashtag = "";
+    if (S.hosts && d.hosts === S.hosts) d.hosts = "";
+    Object.entries(S.extras || {}).forEach(([k, v]) => { if (d.extras && d.extras[k] === v) d.extras[k] = ""; });
+    Object.entries(S.people || {}).forEach(([k, p]) => {
+      const mine = d.people && d.people[k];
+      if (mine) Object.entries(p).forEach(([f, v]) => { if (mine[f] === v) mine[f] = ""; });
+    });
+    if (d.venue && d.venue.name === SAMPLE_VENUE && /^Jacob Road, Civil Lines, Jaipur/.test(d.venue.address || "")) d.venue = { name: "", address: "", city: "" };
     return d;
   }
 
   let data;
   try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (saved && saved.type === type) data = saved; } catch (e) {}
-  if (!data) data = defaults();
-  if (T.sample && T.sample.hashtag && data.hashtag === T.sample.hashtag) data.hashtag = ""; // drafts saved before the sample hashtag was removed
+  data = data ? stripSample(data) : defaults();
   (T.people || []).forEach((p) => (data.people[p.key] = data.people[p.key] || { name: "" }));
 
   const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), data);
@@ -107,7 +123,7 @@
   if ((T.extras || []).length || T.hostsLabel) {
     const s = section("Details");
     (T.extras || []).forEach((x) => s.append(field(x.label, `extras.${x.key}`, { type: x.type, placeholder: x.placeholder, required: x.key === "family" })));
-    if (T.hostsLabel) s.append(field(T.hostsLabel + " (optional)", "hosts", { placeholder: T.sample.hosts || "Names" }));
+    if (T.hostsLabel) s.append(field(T.hostsLabel + " (optional)", "hosts", { placeholder: T.sample.hosts ? "e.g. " + T.sample.hosts : "Names" }));
   }
 
   // Date & venue
@@ -116,7 +132,7 @@
     s.append(row(field("Date", "date", { type: "date", required: true, half: true }), field("Time", "time", { type: "time", required: true, half: true })));
     s.append(field("Venue name", "venue.name", { required: true, placeholder: "e.g. Jai Mahal Palace / Our new home" }));
     s.append(field("Full address (used for Google Maps)", "venue.address", { required: true, multiline: true, placeholder: "Street, area, city, PIN" }));
-    s.append(field("City (optional)", "venue.city", { placeholder: "Jaipur" }));
+    s.append(field("City (optional)", "venue.city", { placeholder: "e.g. Jaipur" }));
   }
 
   // Events
@@ -165,7 +181,7 @@
     if (T.blessing !== undefined) s.append(field("Blessing line (clear it to hide)", "blessing", { placeholder: "॥ Shree Ganeshaya Namah ॥" }));
     s.append(field("Invitation line", "tagline", { multiline: true, max: 200 }));
     s.append(field("Closing note (optional)", "closing", { multiline: true, max: 200, placeholder: "Your presence will make our celebration complete." }));
-    s.append(field("Hashtag (optional)", "hashtag", { placeholder: "#AnanyaWedsParth" }));
+    s.append(field("Hashtag (optional)", "hashtag", { placeholder: "e.g. #AnanyaWedsParth" }));
   }
 
   // RSVP
