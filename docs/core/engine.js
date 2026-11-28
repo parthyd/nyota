@@ -226,6 +226,7 @@
         <p class="script sign">${esc(signature)}</p>
         ${D.hashtag ? `<p class="hashtag">${esc(D.hashtag)}</p>` : ""}
         ${D.noCredit ? "" : `<p class="credit">Crafted with love by Nyota</p>`}
+        ${musicTrack && musicTrack.credit ? `<p class="music-credit">♪ ${esc(musicTrack.credit)}</p>` : ""}
       </footer>
     </main>
 

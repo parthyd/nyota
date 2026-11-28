@@ -155,6 +155,7 @@ img { max-width: 100%; }
 
 .credit { margin: 2.5rem 0 0; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; opacity: .6; }
 .credit a { color: inherit; }
+.music-credit { margin: .8rem 0 0; font-size: .7rem; opacity: .5; }
 
 /* Music */
 .music-btn {
