@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap");
 /* Layout shared by all themes. Colours/fonts come from the theme file. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -196,3 +197,57 @@ img { max-width: 100%; }
 .petals span.flower { border-radius: 0; box-shadow: none; background-size: contain; background-repeat: no-repeat; }
 @keyframes petal-sway { from { margin-left: -30px; } to { margin-left: 30px; } }
 @media (prefers-reduced-motion: reduce) { .petals { display: none; } }
+
+/* Hindi / Sanskrit text */
+.hi { font-family: "Tiro Devanagari Hindi", var(--serif); letter-spacing: 0; }
+
+/* Ganesh invocation */
+.invocation .ganesha { width: 150px; height: auto; display: block; margin: 0 auto 1rem; }
+.invoke-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); color: var(--primary); margin: 0 0 1rem; }
+.shloka { font-size: 1.15rem; line-height: 1.9; color: var(--primary); margin: 0 auto .8rem; }
+.shloka-en { max-width: 32ch; margin: 0 auto; color: var(--muted); letter-spacing: .06em; line-height: 1.7; }
+.invocation .swans { width: min(360px, 90%); height: auto; display: block; margin: 2rem auto 0; }
+
+/* The big day: medallion + date rings */
+.medallion {
+  width: 170px; height: 170px; margin: 0 auto 1.6rem; border-radius: 50%;
+  display: grid; place-items: center; text-align: center; color: var(--primary);
+  background: radial-gradient(circle, #fffdf8 60%, #f6ecd8); border: 3px solid var(--accent);
+  outline: 1px solid var(--accent-line); outline-offset: 6px; box-shadow: 0 10px 30px var(--shadow);
+}
+.medallion .hi { font-size: 1.7rem; line-height: 1.5; }
+.medallion svg { width: 70px; height: 70px; color: var(--accent); }
+.day-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 9vw, 3.2rem); color: var(--primary); margin: 0 0 1.4rem; }
+.date-rings { display: flex; justify-content: center; gap: clamp(12px, 4vw, 28px); margin-bottom: 1rem; }
+.date-rings div { display: grid; justify-items: center; gap: 8px; }
+.date-rings span {
+  width: clamp(78px, 22vw, 104px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  font-size: clamp(1.6rem, 6.5vw, 2.3rem); color: var(--primary);
+  border: 3px double var(--accent); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--accent-line);
+}
+.date-rings small { letter-spacing: .25em; text-transform: uppercase; font-size: .75rem; color: var(--muted); }
+
+/* Celebrations timeline */
+.events.timeline { display: block; max-width: 560px; margin: 0 auto; position: relative; text-align: left; }
+.events.timeline::before { content: ""; position: absolute; top: 20px; bottom: 20px; left: 99px; border-left: 2px dotted var(--accent); }
+.event.tl {
+  display: grid; grid-template-columns: 84px 32px 1fr; align-items: center; column-gap: 0;
+  background: none; border: 0; box-shadow: none; padding: 16px 0; border-radius: 0;
+}
+.tl-icon { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: var(--accent);
+  background: var(--card); border: 1px solid var(--accent-soft); box-shadow: 0 6px 18px var(--shadow); }
+.tl-icon svg { width: 46px; height: 46px; }
+.tl-dot { justify-self: center; width: 14px; height: 14px; border-radius: 50%; position: relative; z-index: 1;
+  background: radial-gradient(circle at 35% 35%, #fff, #efe4cf); border: 1px solid var(--accent-line); box-shadow: 0 0 0 3px var(--paper); }
+.tl-body { padding-left: 10px; min-width: 0; }
+.tl-date { font-size: 1.5rem; color: var(--primary); margin: 0; line-height: 1.2; }
+.event .tl-name { font-family: var(--serif); font-weight: 600; font-size: .95rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink); margin: .35rem 0 .2rem; }
+.tl-meta { font-size: .95rem; color: var(--muted); margin: 0; }
+.event.tl .event-links { justify-content: flex-start; margin-top: .4rem; gap: 4px 14px; }
+.event.tl .event-links a { font-size: .85rem; }
+@media (max-width: 420px) {
+  .event.tl { grid-template-columns: 62px 26px 1fr; }
+  .events.timeline::before { left: 74px; }
+  .tl-icon { width: 56px; height: 56px; } .tl-icon svg { width: 34px; height: 34px; }
+  .tl-date { font-size: 1.25rem; } .event .tl-name { letter-spacing: .16em; font-size: .85rem; }
+}

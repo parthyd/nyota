@@ -23,6 +23,7 @@
   };
   const fmtLong = (dt) => dt.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fmtShort = (dt) => dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+  const fmtDate = (dt) => dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   const fmtTime = (dt) => dt.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }).toUpperCase();
   const dirUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -101,6 +102,9 @@
     const musicTrack = MUSIC.find((m) => m.id === D.music);
     const musicSrc = musicTrack ? CORE + "music/" + musicTrack.file : (opts.trusted && D.music) || "";
     const blessing = D.blessing ?? T.blessing;
+    const ganesh = /गणेश|ganesh/i.test(blessing || "");
+    const isCouple = names.length === 2 && (T.people || []).length === 2;
+    const hasDeva = (t) => /[\u0900-\u097F]/.test(t || "");
     const peopleWithFamily = (T.people || []).filter((p) => D.people[p.key] && D.people[p.key].parents);
 
     const personCard = (p) => {
@@ -116,15 +120,18 @@
     const eventCard = (e) => {
       const dt = toDate(e.date, e.time);
       const where = [e.venue || D.venue.name, e.address || D.venue.address].filter(Boolean).join(", ");
-      return `<article class="event" data-side="${esc(e.side || "both")}">
-        <div class="event-icon">${iconFor(e.name, T.icon)}</div>
-        <h4 class="script">${esc(e.name)}</h4>
-        ${dt ? `<p class="when">${esc(fmtShort(dt))} · ${esc(fmtTime(dt))}</p>` : ""}
-        <p>${esc(e.venue || D.venue.name)}</p>
-        ${e.note ? `<p class="muted small">${esc(e.note)}</p>` : ""}
-        <div class="event-links">
-          ${dt ? `<a href="${calUrl(`${e.name} — ${headText}`, dt, 3, where)}" target="_blank" rel="noopener">Add to calendar</a>` : ""}
-          ${where ? `<a href="${dirUrl(where)}" target="_blank" rel="noopener">Directions</a>` : ""}
+      return `<article class="event tl" data-side="${esc(e.side || "both")}">
+        <div class="tl-icon">${iconFor(e.name, T.icon)}</div>
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-body">
+          ${dt ? `<p class="tl-date">${esc(fmtDate(dt))}</p>` : ""}
+          <h4 class="tl-name">${esc(e.name)}</h4>
+          <p class="tl-meta">${[dt ? fmtTime(dt) : "", e.venue || D.venue.name].filter(Boolean).map(esc).join(" · ")}</p>
+          ${e.note ? `<p class="muted small">${esc(e.note)}</p>` : ""}
+          <div class="event-links">
+            ${dt ? `<a href="${calUrl(`${e.name} — ${headText}`, dt, 3, where)}" target="_blank" rel="noopener">Add to calendar</a>` : ""}
+            ${where ? `<a href="${dirUrl(where)}" target="_blank" rel="noopener">Directions</a>` : ""}
+          </div>
         </div>
       </article>`;
     };
@@ -146,7 +153,7 @@
     <main id="main">
       <section class="hero">
         <div class="frame">
-          ${blessing ? `<p class="blessing">${esc(blessing)}</p>` : ""}
+          ${blessing ? `<p class="blessing${hasDeva(blessing) ? " hi" : ""}">${esc(blessing)}</p>` : ""}
           <p class="tagline">${esc(D.tagline || T.tagline)}</p>
           <h2 class="script names">${names.length > 1 ? names.map((n, i) => (i ? '<span class="amp">&amp;</span>' : "") + `<span>${esc(n)}</span>`).join("") : `<span>${headHtml}</span>`}</h2>
           ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
@@ -157,6 +164,27 @@
           <p class="scroll-hint" aria-hidden="true">Scroll ↓</p>
         </div>
       </section>
+
+      ${ganesh ? `
+      <section class="section reveal invocation">
+        <img class="ganesha" src="${CORE}art/ganesha.svg" alt="Lord Ganesha">
+        <h3 class="invoke-title">Shri Ganeshaya Namah</h3>
+        <p class="shloka hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+        <p class="shloka-en">O Ganesha of the curved trunk and mighty form, as radiant as a million suns, keep every undertaking free of obstacles, always.</p>
+        ${isCouple ? `<img class="swans" src="${CORE}art/swans.svg" alt="">` : ""}
+      </section>` : ""}
+
+      ${main ? `
+      <section class="section reveal day">
+        <div class="medallion">${ganesh ? `<span class="hi">श्री गणेशाय<br>नमः</span>` : iconFor("", T.icon)}</div>
+        <h3 class="day-title">${esc(T.dayTitle || "The Big Day")}</h3>
+        <div class="date-rings">
+          <div><span>${String(main.getDate()).padStart(2, "0")}</span><small>Day</small></div>
+          <div><span>${String(main.getMonth() + 1).padStart(2, "0")}</span><small>Month</small></div>
+          <div><span>${main.getFullYear()}</span><small>Year</small></div>
+        </div>
+        <p class="muted">${esc(main.toLocaleDateString("en-IN", { weekday: "long" }))} · ${esc(fmtTime(main))} onwards</p>
+      </section>` : ""}
 
       ${main ? `
       <section class="section reveal">
@@ -183,7 +211,7 @@
         ${hasSides ? `<div class="side-picker" role="group" aria-label="Show events for">
           <button data-side="all">All events</button><button data-side="bride">Bride's side</button><button data-side="groom">Groom's side</button>
         </div>` : ""}
-        <div class="events">${events.map(eventCard).join("")}</div>
+        <div class="events timeline">${events.map(eventCard).join("")}</div>
       </section>` : ""}
 
       ${photos.length ? `
