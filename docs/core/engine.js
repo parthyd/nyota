@@ -31,7 +31,6 @@
   const main = toDate(D.wedding.date, D.wedding.time);
   const venueQ = [D.venue.name, D.venue.address].filter(Boolean).join(", ");
   const params = new URLSearchParams(location.search);
-  const guest = (params.get("to") || "").slice(0, 60).trim();
   let side = ["bride", "groom"].includes(params.get("side")) ? params.get("side") : "all";
 
   // ---------- icons (simple line art, currentColor) ----------
@@ -78,7 +77,6 @@
   const html = `
   <section id="cover" class="cover">
     <div class="cover-inner">
-      ${guest ? `<p class="cover-dear">Dear <span class="script">${esc(guest)}</span>,</p>` : ""}
       <p class="cover-small">You are cordially invited</p>
       <div class="ornament" aria-hidden="true">❦</div>
       <h1 class="script">${esc(B.name)} <span class="amp">&amp;</span> ${esc(G.name)}</h1>
@@ -91,7 +89,6 @@
     <section class="hero">
       <div class="frame">
         ${D.blessing ? `<p class="blessing">${esc(D.blessing)}</p>` : ""}
-        ${guest ? `<p class="muted">Dear ${esc(guest)},</p>` : ""}
         <p class="tagline">${esc(D.tagline || "Together with their families, invite you to celebrate their wedding")}</p>
         <h2 class="script names"><span>${esc(B.name)}</span><span class="amp">&amp;</span><span>${esc(G.name)}</span></h2>
         <div class="divider" aria-hidden="true"><span>✦</span></div>
@@ -151,7 +148,7 @@
       <h3 class="section-title">Will You Join Us?</h3>
       ${D.rsvp.deadline ? `<p class="muted">Kindly reply by <strong>${esc(fmtLong(toDate(D.rsvp.deadline)))}</strong></p>` : ""}
       <form id="rsvpForm" class="rsvp-form">
-        <label>Your name<input name="gname" required maxlength="80" value="${esc(guest)}" placeholder="Full name"></label>
+        <label>Your name<input name="gname" required maxlength="80" placeholder="Full name"></label>
         <label>Phone (optional)<input name="phone" type="tel" maxlength="20" placeholder="+91 98765 43210"></label>
         <fieldset class="choice"><legend>Will you attend?</legend>
           <label><input type="radio" name="attend" value="yes" checked> Joyfully accept</label>

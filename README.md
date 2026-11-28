@@ -37,9 +37,7 @@ tools/
 | Link | What the guest sees |
 |---|---|
 | `…/ananya-parth/` | the standard invitation |
-| `…/ananya-parth/?to=Rahul%20Mehta` | "Dear Rahul Mehta" on the cover, and their name already filled in the RSVP form |
 | `…/ananya-parth/?side=bride` | only the bride-side and shared events |
-| `…/ananya-parth/?side=groom&to=Amit` | both of the above |
 
 ## order.json fields
 
