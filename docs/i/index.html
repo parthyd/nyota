@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're Invited 💌</title>
+<meta name="description" content="Tap to open your invitation">
+<meta property="og:title" content="You're Invited 💌">
+<meta property="og:description" content="Tap to open your invitation · Made with Nyota">
+<meta property="og:type" content="website">
+<style>
+  body { margin: 0; background: #fbf6ec; font-family: Georgia, serif; }
+  .msg { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; color: #5a1e2b; }
+</style>
+</head>
+<body>
+<div class="msg" id="loading">Opening your invitation…</div>
+<script src="../core/types.js"></script>
+<script src="../core/music/library.js"></script>
+<script src="../core/codec.js"></script>
+<script src="../core/engine.js"></script>
+<script>
+(async function () {
+  const hash = location.hash.slice(1);
+  const fail = (t) => { document.body.innerHTML = '<div class="msg"></div>'; document.querySelector(".msg").textContent = t; };
+  if (!hash) return fail("This invitation link is incomplete. Please ask the sender to share it again.");
+  try {
+    const data = await NyotaCodec.decode(hash);
+    await NyotaRender(data, { trusted: false, preview: new URLSearchParams(location.search).has("preview") });
+  } catch (e) {
+    fail("Sorry, this invitation link looks broken. Please ask the sender to share it again.");
+  }
+})();
+// The builder preview updates the link's #hash — re-render when it changes.
+addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>

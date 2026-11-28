@@ -1,0 +1,267 @@
+(function () {
+  const TYPES = window.NYOTA_TYPES, THEMES = window.NYOTA_THEMES, MUSIC = window.NYOTA_MUSIC || [];
+  const params = new URLSearchParams(location.search);
+  const type = TYPES[params.get("type")] ? params.get("type") : "wedding";
+  const T = TYPES[type];
+  const VIEWER = new URL("../i/", location.href).href;
+  const DRAFT_KEY = "nyota-draft-" + type;
+  const $ = (s, r = document) => r.querySelector(s);
+
+  // ---------- state ----------
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const shift = (isoDate, days) => { const [y, m, d] = isoDate.split("-").map(Number); return iso(new Date(y, m - 1, d + days)); };
+
+  function defaults() {
+    const S = JSON.parse(JSON.stringify(T.sample || {}));
+    const date = iso(new Date(Date.now() + 60 * 864e5));
+    const d = {
+      type, theme: T.theme,
+      people: {}, extras: S.extras || {}, hosts: S.hosts || "",
+      date, time: T.defaultTime || "19:00",
+      venue: { name: "Jai Mahal Palace", address: "Jacob Road, Civil Lines, Jaipur, Rajasthan", city: "Jaipur" },
+      blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: S.hashtag || "",
+      rsvp: { whatsapp: "", deadline: "" }, music: "",
+      events: (S.events || []).map((e) => ({ name: e.name, date: shift(date, e.day || 0), time: e.time, venue: "", side: e.side || "both" })),
+    };
+    (T.people || []).forEach((p) => (d.people[p.key] = Object.assign({ name: "", fullName: "", parents: "", grandparents: "" }, (S.people || {})[p.key])));
+    return d;
+  }
+
+  let data;
+  try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (saved && saved.type === type) data = saved; } catch (e) {}
+  if (!data) data = defaults();
+  (T.people || []).forEach((p) => (data.people[p.key] = data.people[p.key] || { name: "" }));
+
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), data);
+  const set = (path, v) => { const ks = path.split("."); const last = ks.pop(); ks.reduce((o, k) => (o[k] = o[k] || {}), data)[last] = v; };
+
+  // ---------- form helpers ----------
+  const el = (tag, attrs = {}, kids = []) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? "" : v);
+    }
+    [].concat(kids).forEach((c) => c && n.append(c));
+    return n;
+  };
+  const section = (title, hint) => {
+    const s = el("section", { class: "card" }, [el("h2", { text: title })]);
+    if (hint) s.append(el("p", { class: "hint", text: hint }));
+    form.append(s);
+    return s;
+  };
+  const field = (label, path, o = {}) => {
+    const input = el(o.multiline ? "textarea" : "input", {
+      type: o.multiline ? undefined : o.type || "text", placeholder: o.placeholder, rows: o.multiline ? 2 : undefined,
+      "data-path": path, "data-required": o.required ? "1" : undefined, inputmode: o.inputmode, maxlength: o.max || 160,
+      oninput: (e) => { set(path, o.transform ? o.transform(e.target.value) : e.target.value); e.target.classList.remove("invalid"); changed(); },
+    });
+    input.value = o.display ? o.display(get(path)) : get(path) ?? "";
+    return el("label", { class: "field" + (o.half ? " half" : "") }, [el("span", { text: label + (o.required ? " *" : "") }), input]);
+  };
+  const row = (...kids) => el("div", { class: "row" }, kids);
+
+  // ---------- build form ----------
+  const form = $("#form");
+  $("#crumb").textContent = `Create · ${T.label}`;
+
+  // Template + theme
+  {
+    const s = section("Template");
+    const typeSel = el("select", { onchange: (e) => { save(); location.search = "?type=" + e.target.value; } },
+      Object.entries(TYPES).map(([k, t]) => el("option", { value: k, selected: k === type, text: t.label })));
+    s.append(el("label", { class: "field" }, [el("span", { text: "Invitation type" }), typeSel]));
+    const themes = el("div", { class: "themes", role: "radiogroup", "aria-label": "Design" });
+    (T.themes || [T.theme]).forEach((k) => {
+      const th = THEMES[k];
+      const b = el("button", {
+        type: "button", class: "theme" + (data.theme === k ? " active" : ""), role: "radio", "aria-checked": data.theme === k ? "true" : "false",
+        onclick: () => { data.theme = k; [...themes.children].forEach((c) => { c.classList.toggle("active", c === b); c.setAttribute("aria-checked", c === b); }); changed(); },
+      }, [el("span", { class: "sw" }, th.swatch.map((c) => el("i", { style: `background:${c}` }))), el("strong", { text: th.label }), el("small", { text: th.desc })]);
+      themes.append(b);
+    });
+    s.append(el("span", { class: "label", text: "Design" }), themes);
+  }
+
+  // People
+  if ((T.people || []).length) {
+    const fam = (T.personFields || []).length > 1;
+    const s = section(fam ? "Names & families" : "Names");
+    (T.people || []).forEach((p, i) => {
+      const optional = /optional/i.test(p.label);
+      const g = el("div", { class: "group" }, [el("h3", { text: p.label.replace(/\s*\(optional\)/i, "") })]);
+      g.append(field(fam ? "First name (shown big)" : "Name", `people.${p.key}.name`, { required: !optional, placeholder: "e.g. " + ((T.sample.people || {})[p.key]?.name || "Name") }));
+      if (fam) {
+        g.append(field("Full name (optional)", `people.${p.key}.fullName`, { placeholder: "With surname" }));
+        g.append(field(`Parents — ${p.relation || "child of"}`, `people.${p.key}.parents`, { placeholder: "Mr. & Mrs. …" }));
+        g.append(field("Grandparents (optional)", `people.${p.key}.grandparents`, { placeholder: "Shri … & Smt. …" }));
+      }
+      s.append(g);
+    });
+  }
+
+  // Extras + hosts
+  if ((T.extras || []).length || T.hostsLabel) {
+    const s = section("Details");
+    (T.extras || []).forEach((x) => s.append(field(x.label, `extras.${x.key}`, { type: x.type, placeholder: x.placeholder, required: x.key === "family" })));
+    if (T.hostsLabel) s.append(field(T.hostsLabel + " (optional)", "hosts", { placeholder: T.sample.hosts || "Names" }));
+  }
+
+  // Date & venue
+  {
+    const s = section("Date & venue", "Guests get “Add to calendar” and Google Maps directions automatically.");
+    s.append(row(field("Date", "date", { type: "date", required: true, half: true }), field("Time", "time", { type: "time", required: true, half: true })));
+    s.append(field("Venue name", "venue.name", { required: true, placeholder: "e.g. Jai Mahal Palace / Our new home" }));
+    s.append(field("Full address (used for Google Maps)", "venue.address", { required: true, multiline: true, placeholder: "Street, area, city, PIN" }));
+    s.append(field("City (optional)", "venue.city", { placeholder: "Jaipur" }));
+  }
+
+  // Events
+  let eventsBox;
+  if (T.events) {
+    const s = section(T.eventsTitle || "Functions", "Add, rename or remove functions. They're sorted by date automatically.");
+    eventsBox = el("div", { class: "events" });
+    s.append(eventsBox);
+    const chips = el("div", { class: "chips" }, [el("span", { class: "label", text: "Quick add:" })]);
+    (T.quickAdd || []).forEach((n) => chips.append(el("button", { type: "button", class: "chip", text: "+ " + n, onclick: () => addEvent(n) })));
+    chips.append(el("button", { type: "button", class: "chip custom", text: "+ Custom function", onclick: () => addEvent("") }));
+    s.append(chips);
+    renderEvents();
+  }
+  function addEvent(name) {
+    data.events.push({ name, date: data.date, time: T.defaultTime || "19:00", venue: "", side: "both" });
+    renderEvents(); changed();
+    const last = eventsBox.lastElementChild; if (last) $("input", last).focus();
+  }
+  function renderEvents() {
+    eventsBox.innerHTML = "";
+    if (!data.events.length) eventsBox.append(el("p", { class: "hint", text: "No functions yet — use Quick add below." }));
+    data.events.forEach((ev, i) => {
+      const p = `events.${i}`;
+      const card = el("div", { class: "event-row" }, [
+        el("div", { class: "event-head" }, [
+          el("strong", { text: `Function ${i + 1}` }),
+          el("button", { type: "button", class: "remove", "aria-label": "Remove function", text: "Remove", onclick: () => { data.events.splice(i, 1); renderEvents(); changed(); } }),
+        ]),
+        field("Name", `${p}.name`, { required: true, placeholder: "e.g. Mehndi" }),
+        row(field("Date", `${p}.date`, { type: "date", half: true }), field("Time", `${p}.time`, { type: "time", half: true })),
+        field("Venue (leave empty if same as main venue)", `${p}.venue`, { placeholder: "e.g. Garden Lawns" }),
+      ]);
+      if (T.sides) {
+        const sel = el("select", { onchange: (e) => { ev.side = e.target.value; changed(); } },
+          [["both", "Both sides"], ["bride", "Bride's side only"], ["groom", "Groom's side only"]].map(([v, t]) => el("option", { value: v, text: t, selected: (ev.side || "both") === v })));
+        card.append(el("label", { class: "field" }, [el("span", { text: "Who is it for?" }), sel]));
+      }
+      eventsBox.append(card);
+    });
+  }
+
+  // Message
+  {
+    const s = section("Message");
+    if (T.blessing !== undefined) s.append(field("Blessing line (clear it to hide)", "blessing", { placeholder: "॥ Shree Ganeshaya Namah ॥" }));
+    s.append(field("Invitation line", "tagline", { multiline: true, max: 200 }));
+    s.append(field("Closing note (optional)", "closing", { multiline: true, max: 200, placeholder: "Your presence will make our celebration complete." }));
+    s.append(field("Hashtag (optional)", "hashtag", { placeholder: "#AnanyaWedsParth" }));
+  }
+
+  // RSVP
+  {
+    const s = section("RSVP on WhatsApp (optional)", "Guests' replies come straight to this WhatsApp number.");
+    s.append(field("WhatsApp number with country code", "rsvp.whatsapp", { type: "tel", inputmode: "tel", placeholder: "91 98765 43210", transform: (v) => v.replace(/\D/g, "") }));
+    s.append(field("Reply by (optional)", "rsvp.deadline", { type: "date" }));
+  }
+
+  // Music
+  {
+    const s = section("Background music");
+    const tracks = MUSIC.filter((m) => !m.for || m.for.includes(type));
+    if (!tracks.length) s.append(el("p", { class: "hint", text: "Our music library is coming soon." }));
+    else {
+      const sel = el("select", { onchange: (e) => { data.music = e.target.value; changed(); } },
+        [el("option", { value: "", text: "No music" })].concat(tracks.map((m) => el("option", { value: m.id, text: `${m.title} — ${m.mood || ""}`, selected: data.music === m.id }))));
+      let audio;
+      const play = el("button", { type: "button", class: "chip", text: "▶ Listen", onclick: () => {
+        if (audio) { audio.pause(); audio = null; play.textContent = "▶ Listen"; return; }
+        const m = MUSIC.find((x) => x.id === data.music); if (!m) return;
+        audio = new Audio("../core/music/" + m.file); audio.play().catch(() => {}); play.textContent = "■ Stop";
+      } });
+      s.append(el("label", { class: "field" }, [el("span", { text: "Choose a track" }), sel]), play);
+    }
+  }
+
+  // Submit
+  form.append(el("div", { class: "submit" }, [
+    el("button", { type: "submit", class: "btn primary big", text: "Get my invitation link" }),
+    el("button", { type: "button", class: "btn ghost", text: "Start over", onclick: (e) => {
+      if (form.dataset.confirm !== "1") { form.dataset.confirm = "1"; e.target.textContent = "Tap again to clear everything"; return; }
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} location.reload();
+    } }),
+  ]));
+
+  // ---------- clean data for the link ----------
+  function clean() {
+    const d = JSON.parse(JSON.stringify(data));
+    d.events = (d.events || []).filter((e) => e.name && e.name.trim()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    if (!T.events) delete d.events;
+    if (d.theme === T.theme) delete d.theme;
+    if (d.tagline === T.tagline) delete d.tagline;
+    const keepBlessing = d.blessing !== T.blessing; const blessing = d.blessing;
+    const strip = (o) => {
+      if (Array.isArray(o)) return o.map(strip);
+      if (o && typeof o === "object") {
+        for (const k of Object.keys(o)) {
+          o[k] = strip(o[k]);
+          if (o[k] === "" || o[k] == null || (typeof o[k] === "object" && !Array.isArray(o[k]) && !Object.keys(o[k]).length) || (Array.isArray(o[k]) && !o[k].length) || (k === "side" && o[k] === "both")) delete o[k];
+        }
+      }
+      return typeof o === "string" ? o.trim() : o;
+    };
+    strip(d);
+    if (keepBlessing) d.blessing = (blessing || "").trim(); else delete d.blessing;
+    d.type = type;
+    return d;
+  }
+
+  // ---------- preview ----------
+  const frame = $("#previewFrame");
+  let timer;
+  function save() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {} }
+  async function refresh() { frame.src = VIEWER + "?preview=1#" + (await NyotaCodec.encode(clean())); }
+  function changed() { save(); clearTimeout(timer); timer = setTimeout(refresh, 450); }
+  refresh();
+
+  $("#previewToggle").addEventListener("click", () => {
+    const on = document.body.classList.toggle("show-preview");
+    $("#previewToggle").textContent = on ? "Edit" : "Preview";
+  });
+
+  // ---------- generate link ----------
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let first = null;
+    form.querySelectorAll("[data-required]").forEach((inp) => {
+      const bad = !String(get(inp.dataset.path) ?? "").trim();
+      inp.classList.toggle("invalid", bad);
+      if (bad && !first) first = inp;
+    });
+    if (first) { document.body.classList.remove("show-preview"); first.scrollIntoView({ behavior: "smooth", block: "center" }); first.focus({ preventScroll: true }); return; }
+    const d = clean();
+    const link = VIEWER + "#" + (await NyotaCodec.encode(d));
+    const names = T.headline(d).filter(Boolean).join(" & ");
+    $("#linkBox").value = link;
+    $("#openBtn").href = link;
+    $("#waBtn").href = "https://wa.me/?text=" + encodeURIComponent(`You're invited! 💌\n${names ? names + " — " : ""}${T.label}\n\nOpen your invitation:\n${link}`);
+    $("#copyBtn").textContent = "Copy link";
+    $("#sheet").hidden = false;
+  });
+  $("#copyBtn").addEventListener("click", async () => {
+    const box = $("#linkBox");
+    try { await navigator.clipboard.writeText(box.value); } catch (e) { box.select(); document.execCommand("copy"); }
+    $("#copyBtn").textContent = "Copied ✓";
+  });
+  $("#sheetClose").addEventListener("click", () => ($("#sheet").hidden = true));
+  $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") $("#sheet").hidden = true; });
+})();

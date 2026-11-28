@@ -1,61 +1,65 @@
-# Wedding Invitation Builder
+# Nyota: Digital Invitations
 
-A template for selling personalised digital wedding invitations. One shared engine builds a separate invitation page for each couple, at their own link (e.g. `yoursite/ananya-parth/`).
+Customers pick a template, fill in their details and get **one link** to send to all their guests.
 
-## Folder layout
+## How it works
+
+The whole site is static, so GitHub Pages can host it for free. Everything lives in `docs/`:
+
+| Page | Path | What it does |
+|---|---|---|
+| Home | `docs/index.html` | Gallery of invitation templates |
+| Builder | `docs/create/?type=wedding` | A form with a live phone preview. "Get my invitation link" creates the link |
+| Invitation | `docs/i/#…` | Shows the invitation. All the details are packed into the link after `#` |
+| Premium | `docs/<slug>/` | Hand-built invitation with a short link, photos and custom music (see below) |
+
+Links from the builder carry all the details inside them, so no database or server is needed and the links keep working.
+
+## Invite types and themes
+
+Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means adding one entry there.
+
+- **Types:** Wedding (functions can be added and renamed, plus a bride/groom side filter), Engagement, Reception, Anniversary, Birthday Party, First Birthday, Griha Pravesh, New Home Party
+- **Themes:** `docs/core/themes/`. Each theme is one CSS file of colours and fonts:
+  - Maharani
+  - Gulabi
+  - Mangal
+  - Confetti
+  - Bubbles
+  - Modern
+
+Every invitation has:
+- a countdown
+- Add to calendar, on the main event and on every function
+- Google Maps and directions
+- WhatsApp RSVP
+- background music from the library
+- a "Crafted with love by Nyota" credit
+
+## Music library
+
+1. Put licensed mp3 files in `docs/core/music/`.
+2. List them in `docs/core/music/library.js`, including the licence for each.
+
+Only use tracks whose licence allows **commercial use**. Customers choose a track in the builder.
+
+## Premium invitations (photos, short link)
+
+1. Copy `orders/demo/` to `orders/<slug>/`.
+2. Edit `order.json`. It uses the same fields as the builder, plus a `slug`.
+3. Add `photos/` and, optionally, `music.mp3`.
+4. Run:
+   ```
+   node tools/new-invite.mjs orders/<slug>
+   ```
+   This builds `docs/<slug>/`.
+
+`orders/` is git-ignored because it holds customers' private details.
+
+## Preview locally
 
 ```
-docs/                  ← the public website (served by GitHub Pages from /docs)
-  core/engine.js       shared engine that draws every invitation
-  core/base.css        shared layout
-  core/themes/*.css    one file per theme (colours + fonts)
-  demo/                the demo invitation, for showing to buyers
-  <slug>/              one folder per customer, created by the build script
-orders/                ← PRIVATE customer details; git-ignored (except the demo)
-  <slug>/order.json
-  <slug>/photos/*.jpg  optional gallery photos
-  <slug>/music.mp3     optional background music
-tools/
-  new-invite.mjs       build script
-  site.json            your brand name + site URL
+cd docs && python3 -m http.server 8000
 ```
 
-## Fulfilling an order
-
-1. Copy `orders/demo/` to `orders/<couple>/`, for example `orders/ananya-parth/`.
-2. Edit `order.json` with the customer's details. Add their photos to `photos/`, and their music as `music.mp3`.
-3. Run:
-   ```
-   node tools/new-invite.mjs orders/ananya-parth
-   ```
-   The script checks the order. If anything is missing or in the wrong format, it lists every problem.
-4. Open `docs/ananya-parth/index.html` to preview the invitation.
-5. Publish it with git commit and push, then send the couple their link.
-
-## Links the couple can share
-
-| Link | What the guest sees |
-|---|---|
-| `…/ananya-parth/` | the standard invitation |
-| `…/ananya-parth/?side=bride` | only the bride-side and shared events |
-
-## order.json fields
-
-| Field | Notes |
-|---|---|
-| `slug` | the URL name. If left out, it's made from the bride's and groom's names |
-| `theme` | the name of a file in `docs/core/themes/` (currently: `maharani`) |
-| `bride` / `groom` | `name` is required. `fullName`, `parents`, `grandparents` and `relation` are optional |
-| `wedding` | `date` as `YYYY-MM-DD`, `time` as `HH:MM` in 24-hour format |
-| `venue` | `name` and `address` are required. `city` is optional |
-| `events[]` | `name`, `date` and `time` are required. Also: `type` (one of haldi, mehndi, sangeet, wedding, reception, other), `venue`, `address`, `note`, `side` (both, bride or groom), and `hours` (event length, used for the calendar) |
-| `rsvp` | `whatsapp` is the number with country code, digits only. `deadline` is `YYYY-MM-DD` |
-| `blessing`, `tagline`, `storyLine`, `closing`, `hashtag` | optional text. Set `blessing` to `""` to hide it |
-
-## Adding a theme
-
-Copy `docs/core/themes/maharani.css` to a new file, for example `gulabi.css`, and change the colours and fonts. Then set `"theme": "gulabi"` in the order.
-
-## Going live
-
-Set `siteUrl` in `tools/site.json`, for example `https://yourbrand.in`. The build script uses it for WhatsApp link previews.
+Then open http://localhost:8000.

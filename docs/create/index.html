@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your invitation · Nyota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="create.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../">Nyota</a>
+    <span class="crumb" id="crumb">Create invitation</span>
+    <button class="preview-toggle" id="previewToggle" type="button">Preview</button>
+  </header>
+
+  <div class="layout">
+    <form id="form" class="form" novalidate></form>
+
+    <aside class="preview" id="previewPane">
+      <div class="phone">
+        <iframe id="previewFrame" title="Invitation preview"></iframe>
+      </div>
+      <p class="hint">Live preview — updates as you type</p>
+    </aside>
+  </div>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">×</button>
+      <h2 id="sheetTitle">Your invitation is ready 🎉</h2>
+      <p>Send this one link to all your guests.</p>
+      <textarea id="linkBox" readonly rows="3"></textarea>
+      <div class="sheet-actions">
+        <button class="btn primary" id="copyBtn" type="button">Copy link</button>
+        <a class="btn whatsapp" id="waBtn" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a class="btn ghost" id="openBtn" target="_blank" rel="noopener">Open invitation</a>
+      </div>
+      <p class="small">Keep this page's details saved — if you edit anything later, create the link again and re-share it.</p>
+    </div>
+  </div>
+
+  <script src="../core/types.js"></script>
+  <script src="../core/music/library.js"></script>
+  <script src="../core/codec.js"></script>
+  <script src="create.js"></script>
+</body>
+</html>

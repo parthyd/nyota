@@ -176,3 +176,9 @@ img { max-width: 100%; }
   .music-btn.playing, .scroll-hint { animation: none; }
   .cover { transition: opacity .4s; }
 }
+
+/* Type-specific bits */
+.sub { font-style: italic; font-size: 1.2rem; color: var(--primary); margin: -.2rem 0 .6rem; }
+.hosts { margin: .6rem 0 0; color: var(--ink); }
+.hosts span { display: block; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--accent-text); }
+.dress { margin: .8rem 0 0; }

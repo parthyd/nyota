@@ -1,0 +1,17 @@
+/* Theme: Modern — charcoal & terracotta, clean */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap");
+:root {
+  --primary: #2b2b2b; --accent: #c8643b; --accent-text: #a94c26; --accent-soft: #e8ddd2;
+  --accent-line: rgba(200,100,59,.55); --accent-shadow: rgba(200,100,59,.3);
+  --accent-grad: linear-gradient(135deg, #c8643b, #a94c26);
+  --paper: #f6f2ec; --card: #ffffff; --card-glass: #ffffff;
+  --ink: #262626; --muted: #6e6862; --shadow: rgba(0,0,0,.06); --on-dark-soft: #f0c9b5;
+  --dark-bg: linear-gradient(160deg, #2b2b2b, #161616);
+  --hero-bg: linear-gradient(180deg, #efe7dd 0 45%, #f6f2ec 45%);
+  --serif: "Inter", system-ui, sans-serif; --script: "DM Serif Display", Georgia, serif;
+}
+body { font-size: 16px; }
+.frame { border-radius: 8px; outline: none; }
+.cover::before { border-radius: 4px; }
+.names { font-size: clamp(2.6rem, 11vw, 4rem); }
+.ornament { display: none; }
