@@ -19,7 +19,7 @@
       people: {}, extras: S.extras || {}, hosts: S.hosts || "",
       date, time: T.defaultTime || "19:00",
       venue: { name: "Jai Mahal Palace", address: "Jacob Road, Civil Lines, Jaipur, Rajasthan", city: "Jaipur" },
-      blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: S.hashtag || "",
+      blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: "",
       rsvp: { whatsapp: "", deadline: "" }, music: "",
       events: (S.events || []).map((e) => ({ name: e.name, date: shift(date, e.day || 0), time: e.time, venue: "", side: e.side || "both" })),
     };
@@ -30,6 +30,7 @@
   let data;
   try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (saved && saved.type === type) data = saved; } catch (e) {}
   if (!data) data = defaults();
+  if (T.sample && T.sample.hashtag && data.hashtag === T.sample.hashtag) data.hashtag = ""; // drafts saved before the sample hashtag was removed
   (T.people || []).forEach((p) => (data.people[p.key] = data.people[p.key] || { name: "" }));
 
   const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), data);
