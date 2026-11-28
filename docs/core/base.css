@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Noto+Serif+Devanagari:wght@700&display=swap");
 /* Layout shared by all themes. Colours/fonts come from the theme file. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -234,6 +234,7 @@ img { max-width: 100%; }
 
 /* Hindi / Sanskrit text */
 .hi { font-family: "Tiro Devanagari Hindi", var(--serif); letter-spacing: 0; }
+.hi-bold { font-family: "Noto Serif Devanagari", "Tiro Devanagari Hindi", var(--serif); font-weight: 700; letter-spacing: 0; }
 
 /* Ganesh invocation */
 .invocation .ganesha { width: 150px; height: auto; display: block; margin: 0 auto 1rem; }
