@@ -16,7 +16,7 @@
   const fam = ["name", "fullName", "parents", "grandparents"];
 
   window.NYOTA_THEMES = {
-    maharani: { label: "Maharani", desc: "Maroon, ivory & gold", swatch: ["#5a1e2b", "#c9a24a", "#fbf6ec"] },
+    maharani: { label: "Maharani", desc: "Umbrellas, marigolds & dholaks", swatch: ["#7a1f2e", "#f0a04b", "#f9e2ae"] },
     confetti: { label: "Confetti", desc: "Bright party colours",  swatch: ["#3b1e6b", "#ff4f8b", "#fff7fb"] },
     bubbles:  { label: "Bubbles",  desc: "Soft baby pastels",     swatch: ["#3f6fb0", "#ffb38a", "#f4f9ff"] },
     neelam:   { label: "Neelam",   desc: "Navy florals, diyas & couple", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
