@@ -276,15 +276,20 @@
       const box = document.createElement("div");
       box.id = "nyotaPetals"; box.className = "petals"; box.setAttribute("aria-hidden", "true");
       const colours = ["#e8496a", "#f27a96", "#f7a9bb", "#c8203f", "#f29a1d", "#f8b630", "#fbd1dc"];
-      for (let i = 0; i < 18; i++) {
-        const p = document.createElement("span"), size = 10 + Math.random() * 10;
-        p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size * 0.8}px;background:${colours[i % colours.length]};` +
-          `animation-duration:${9 + Math.random() * 8}s,${2.5 + Math.random() * 2}s;animation-delay:${-Math.random() * 15}s,${-Math.random() * 3}s;`;
+      const flower = (c) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'>${[0, 72, 144, 216, 288].map((a) => `<ellipse cy='-4.6' rx='3.4' ry='4.8' fill='${c}' transform='rotate(${a})'/>`).join("")}<circle r='2.4' fill='#f6c445'/></svg>`)}")`;
+      const small = matchMedia("(max-width: 600px)").matches;
+      for (let i = 0; i < (small ? 22 : 30); i++) {
+        const p = document.createElement("span"), isFlower = i % 3 === 0, size = isFlower ? 20 + Math.random() * 12 : 13 + Math.random() * 11;
+        const c = colours[i % colours.length];
+        p.className = isFlower ? "flower" : "";
+        p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${isFlower ? size : size * 0.8}px;` +
+          (isFlower ? `background-image:${flower(c)};` : `background:${c};`) +
+          `animation-duration:${8 + Math.random() * 7}s,${2.5 + Math.random() * 2}s;animation-delay:${(i < 8 ? i * 0.25 : Math.random() * 9).toFixed(2)}s,${-Math.random() * 3}s;`;
         box.append(p);
       }
       document.body.append(box);
     };
-    if (opts.preview) startPetals();
+    startPetals();   // start as soon as the invite opens, over the cover too
 
     // cover
     const openBtn = $("#openBtn");
@@ -292,7 +297,6 @@
       $("#cover").classList.add("open");
       document.body.classList.remove("locked");
       if (audio) { mBtn.hidden = false; audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
-      startPetals();
       setTimeout(() => ($("#cover").hidden = true), 1200);
     });
 
