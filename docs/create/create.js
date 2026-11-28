@@ -47,6 +47,7 @@
   let data;
   try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (saved && saved.type === type) data = saved; } catch (e) {}
   data = data ? stripSample(data) : defaults();
+  if (!(T.themes || [T.theme]).includes(data.theme)) data.theme = T.theme;   // theme was removed or isn't offered for this type
   (T.people || []).forEach((p) => (data.people[p.key] = data.people[p.key] || { name: "" }));
 
   const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), data);

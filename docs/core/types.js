@@ -17,11 +17,8 @@
 
   window.NYOTA_THEMES = {
     maharani: { label: "Maharani", desc: "Maroon, ivory & gold", swatch: ["#5a1e2b", "#c9a24a", "#fbf6ec"] },
-    gulabi:   { label: "Gulabi",   desc: "Blush pink & sage",    swatch: ["#b0566f", "#8aa58a", "#fdf5f3"] },
-    mangal:   { label: "Mangal",   desc: "Marigold & leaf green", swatch: ["#1f5b3a", "#e8941a", "#fff8ea"] },
     confetti: { label: "Confetti", desc: "Bright party colours",  swatch: ["#3b1e6b", "#ff4f8b", "#fff7fb"] },
     bubbles:  { label: "Bubbles",  desc: "Soft baby pastels",     swatch: ["#3f6fb0", "#ffb38a", "#f4f9ff"] },
-    modern:   { label: "Modern",   desc: "Charcoal & terracotta", swatch: ["#2b2b2b", "#c8643b", "#f6f2ec"] },
     neelam:   { label: "Neelam",   desc: "Navy florals, diyas & couple", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
     gulmahal: { label: "Gulmahal", desc: "Blush palace, lotuses & couple", swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
   };
@@ -29,7 +26,7 @@
   window.NYOTA_TYPES = {
     wedding: {
       label: "Wedding", icon: "wedding", desc: "All your functions — Haldi to Reception — in one invite",
-      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "mangal", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You are cordially invited",
@@ -53,7 +50,7 @@
 
     engagement: {
       label: "Engagement", icon: "ring", desc: "Ring ceremony, Roka or Sagai",
-      theme: "gulabi", themes: ["gulabi", "gulmahal", "neelam", "maharani", "modern"],
+      theme: "gulmahal", themes: ["gulmahal", "neelam", "maharani"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       sub: () => "are getting engaged",
@@ -67,7 +64,7 @@
 
     reception: {
       label: "Reception", icon: "reception", desc: "A standalone wedding reception invite",
-      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You're invited",
@@ -80,7 +77,7 @@
 
     anniversary: {
       label: "Anniversary", icon: "heart", desc: "Silver, golden or any milestone year",
-      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: [{ key: "p1", label: "Husband / Partner" }, { key: "p2", label: "Wife / Partner" }], personFields: ["name"],
       extras: [{ key: "years", label: "Years together", type: "number", placeholder: "25" }],
       hostsLabel: "Hosted by",
@@ -96,7 +93,7 @@
 
     birthday: {
       label: "Birthday Party", icon: "cake", desc: "Birthday bash for any age",
-      theme: "confetti", themes: ["confetti", "modern", "bubbles"],
+      theme: "confetti", themes: ["confetti", "bubbles"],
       people: [{ key: "star", label: "Birthday person" }], personFields: ["name"],
       extras: [
         { key: "age", label: "Turning (age, optional)", type: "number", placeholder: "30" },
@@ -115,7 +112,7 @@
 
     firstBirthday: {
       label: "First Birthday", icon: "balloon", desc: "Your little one turns ONE",
-      theme: "bubbles", themes: ["bubbles", "confetti", "gulabi"],
+      theme: "bubbles", themes: ["bubbles", "confetti"],
       people: [{ key: "baby", label: "Baby's name" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Party theme (optional)", placeholder: "Jungle Safari" }],
       hostsLabel: "Proud parents",
@@ -131,7 +128,7 @@
 
     housewarming: {
       label: "Griha Pravesh", icon: "home", desc: "Traditional housewarming with puja",
-      theme: "mangal", themes: ["mangal", "maharani", "modern"],
+      theme: "maharani", themes: ["maharani"],
       people: [], personFields: [],
       extras: [{ key: "family", label: "Family name", placeholder: "The Sharma Family" }],
       hostsLabel: "With best compliments from",
@@ -152,7 +149,7 @@
 
     houseParty: {
       label: "New Home Party", icon: "party", desc: "Casual housewarming party with friends",
-      theme: "modern", themes: ["modern", "confetti", "mangal"],
+      theme: "confetti", themes: ["confetti", "maharani"],
       people: [{ key: "h1", label: "Host" }, { key: "h2", label: "Co-host (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / note (optional)", placeholder: "Come comfy!" }],
       headline: (d) => [nm(d, "h1"), nm(d, "h2")],
@@ -166,7 +163,7 @@
     },
     babyShower: {
       label: "Godh Bharai", icon: "baby", desc: "Baby shower for the mother-to-be",
-      theme: "gulabi", themes: ["gulabi", "bubbles", "mangal"],
+      theme: "bubbles", themes: ["bubbles", "maharani"],
       people: [{ key: "mom", label: "Mother-to-be" }, { key: "dad", label: "Father-to-be (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / theme (optional)", placeholder: "Pastels" }],
       hostsLabel: "Hosted by",
@@ -182,7 +179,7 @@
 
     naamkaran: {
       label: "Naamkaran", icon: "baby", desc: "Naming ceremony for your newborn",
-      theme: "bubbles", themes: ["bubbles", "mangal", "gulabi"],
+      theme: "bubbles", themes: ["bubbles", "maharani"],
       people: [{ key: "baby", label: "Baby (optional)" }], personFields: ["name"],
       hostsLabel: "Proud parents",
       headline: (d) => [nm(d, "baby") || "Naamkaran"],
@@ -202,7 +199,7 @@
 
     mundan: {
       label: "Mundan", icon: "puja", desc: "Mundan Sanskar — first haircut ceremony",
-      theme: "mangal", themes: ["mangal", "bubbles", "maharani"],
+      theme: "maharani", themes: ["maharani", "bubbles"],
       people: [{ key: "child", label: "Child's name" }], personFields: ["name"],
       hostsLabel: "Proud parents",
       headline: (d) => [nm(d, "child")],
@@ -222,7 +219,7 @@
 
     puja: {
       label: "Puja / Jagran", icon: "puja", desc: "Puja, Jagran, Satsang, Katha or Path",
-      theme: "mangal", themes: ["mangal", "maharani", "modern"],
+      theme: "maharani", themes: ["maharani"],
       people: [], personFields: [],
       extras: [
         { key: "occasion", label: "Name of the puja", placeholder: "Mata ki Jagran", required: true },
@@ -246,7 +243,7 @@
 
     retirement: {
       label: "Retirement / Farewell", icon: "gift", desc: "Celebrate a career or say goodbye in style",
-      theme: "modern", themes: ["modern", "maharani", "mangal"],
+      theme: "maharani", themes: ["maharani", "confetti"],
       people: [{ key: "star", label: "Guest of honour" }], personFields: ["name"],
       extras: [
         { key: "years", label: "Years of service (optional)", type: "number", placeholder: "35" },
@@ -265,7 +262,7 @@
 
     festive: {
       label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
-      theme: "confetti", themes: ["confetti", "mangal", "maharani", "modern"],
+      theme: "confetti", themes: ["confetti", "maharani"],
       people: [], personFields: [],
       extras: [
         { key: "festival", label: "Festival", placeholder: "Diwali", required: true },
