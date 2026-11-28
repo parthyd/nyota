@@ -6,7 +6,8 @@
    events:      true = sender can add/remove functions
    sides:       true = events can be tagged bride/groom side
    petals:      true = falling flower petals (sender can turn them off)
-   defaultMusic: library track pre-selected in the builder                         */
+   defaultMusic: library track pre-selected in the builder
+   dayTitle:    heading over the date rings (default "The Big Day")                         */
 (function () {
   const ord = (n) => { n = +n; const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   const nm = (d, k) => (d.people && d.people[k] && d.people[k].name) || "";
@@ -27,6 +28,7 @@
 
   window.NYOTA_TYPES = {
     wedding: {
+      dayTitle: "The Wedding Day",
       petals: true, defaultMusic: "shehnai",
       label: "Wedding", icon: "wedding", desc: "All your functions — Haldi to Reception — in one invite",
       theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
@@ -34,9 +36,9 @@
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You are cordially invited",
       tagline: "Together with their families, invite you to celebrate their wedding",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Wedding of ${h}`,
-      events: true, sides: true, eventsTitle: "Wedding Festivities",
+      events: true, sides: true, eventsTitle: "Wedding Celebrations",
       quickAdd: ["Haldi", "Mehndi", "Sangeet", "Cocktail Night", "Tilak", "Baraat", "Phere", "Reception"],
       defaultTime: "19:00",
       sample: {
@@ -52,6 +54,7 @@
     },
 
     engagement: {
+      dayTitle: "The Engagement Day",
       petals: true, defaultMusic: "canon",
       label: "Engagement", icon: "ring", desc: "Ring ceremony, Roka or Sagai",
       theme: "gulmahal", themes: ["gulmahal", "neelam", "maharani"],
@@ -60,13 +63,14 @@
       sub: () => "are getting engaged",
       cover: "Save the date",
       tagline: "Together with their families, joyfully invite you to the engagement ceremony of",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Engagement of ${h}`,
       defaultTime: "18:00",
       sample: { people: { bride: { name: "Ananya" }, groom: { name: "Parth" } } },
     },
 
     reception: {
+      dayTitle: "The Reception",
       petals: true, defaultMusic: "air",
       label: "Reception", icon: "reception", desc: "A standalone wedding reception invite",
       theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
@@ -81,6 +85,7 @@
     },
 
     anniversary: {
+      dayTitle: "The Celebration",
       label: "Anniversary", icon: "heart", desc: "Silver, golden or any milestone year",
       theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: [{ key: "p1", label: "Husband / Partner" }, { key: "p2", label: "Wife / Partner" }], personFields: ["name"],
@@ -141,7 +146,7 @@
       sub: (d) => (ex(d, "family") ? `${ex(d, "family")} welcomes you to their new home` : "Welcome to our new home"),
       cover: "Shubh Griha Pravesh",
       tagline: "With the blessings of the Almighty, we invite you to bless our new home",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h, d) => `Griha Pravesh${ex(d, "family") ? " — " + ex(d, "family") : ""}`,
       events: true, eventsTitle: "Programme",
       quickAdd: ["Griha Pravesh Puja", "Havan", "Satyanarayan Katha", "Lunch", "Dinner"],
@@ -176,7 +181,7 @@
       sub: (d) => (nm(d, "dad") ? "are expecting a little one!" : "is expecting a little one!"),
       cover: "A little one is on the way",
       tagline: "With joy in our hearts, we invite you to the Godh Bharai of",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Godh Bharai — ${h}`,
       defaultTime: "11:00",
       sample: { people: { mom: { name: "Ananya" }, dad: { name: "Parth" } }, hosts: "The Sharma & Yadav Families" },
@@ -191,7 +196,7 @@
       sub: (d) => (nm(d, "baby") ? "Naamkaran Sanskar" : "The naming ceremony of our little one"),
       cover: "Our little one gets a name",
       tagline: "With the blessings of the Almighty, we invite you to the naming ceremony of our little one",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => (h === "Naamkaran" ? "Naamkaran Ceremony" : `Naamkaran of ${h}`),
       events: true, eventsTitle: "Programme",
       quickAdd: ["Naamkaran Puja", "Havan", "Name Reveal", "Lunch", "Dinner"],
@@ -211,7 +216,7 @@
       sub: () => "Mundan Sanskar",
       cover: "You're invited to a Mundan ceremony",
       tagline: "With the blessings of the Almighty, we invite you to the Mundan Sanskar of our little one",
-      blessing: "॥ Shree Ganeshaya Namah ॥",
+      blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Mundan of ${h}`,
       events: true, eventsTitle: "Programme",
       quickAdd: ["Mundan Ceremony", "Puja", "Havan", "Lunch", "Dinner"],
