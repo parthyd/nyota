@@ -122,7 +122,7 @@
   // Extras + hosts
   if ((T.extras || []).length || T.hostsLabel) {
     const s = section("Details");
-    (T.extras || []).forEach((x) => s.append(field(x.label, `extras.${x.key}`, { type: x.type, placeholder: x.placeholder, required: x.key === "family" })));
+    (T.extras || []).forEach((x) => s.append(field(x.label, `extras.${x.key}`, { type: x.type, placeholder: x.placeholder, required: x.required || x.key === "family" })));
     if (T.hostsLabel) s.append(field(T.hostsLabel + " (optional)", "hosts", { placeholder: T.sample.hosts ? "e.g. " + T.sample.hosts : "Names" }));
   }
 
