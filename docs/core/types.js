@@ -1,6 +1,6 @@
 /* Nyota invite types. Adding a new type = adding one entry here.
    people:      the named hosts/honourees (fields: name, fullName, parents, grandparents)
-   extras:      extra fields for this type
+   extras:      extra fields for this type (required: true = must be filled)
    headline:    names shown big on the invite (array → joined with "&")
    sub:         optional line under the names
    events:      true = sender can add/remove functions
@@ -161,6 +161,123 @@
       calTitle: (h) => `Housewarming at ${h}'s`,
       defaultTime: "19:30",
       sample: { people: { h1: { name: "Rohan" }, h2: { name: "Neha" } } },
+    },
+    babyShower: {
+      label: "Godh Bharai", icon: "baby", desc: "Baby shower for the mother-to-be",
+      theme: "gulabi", themes: ["gulabi", "bubbles", "mangal"],
+      people: [{ key: "mom", label: "Mother-to-be" }, { key: "dad", label: "Father-to-be (optional)" }], personFields: ["name"],
+      extras: [{ key: "dress", label: "Dress code / theme (optional)", placeholder: "Pastels" }],
+      hostsLabel: "Hosted by",
+      headline: (d) => [nm(d, "mom"), nm(d, "dad")],
+      sub: (d) => (nm(d, "dad") ? "are expecting a little one!" : "is expecting a little one!"),
+      cover: "A little one is on the way",
+      tagline: "With joy in our hearts, we invite you to the Godh Bharai of",
+      blessing: "॥ Shree Ganeshaya Namah ॥",
+      calTitle: (h) => `Godh Bharai — ${h}`,
+      defaultTime: "11:00",
+      sample: { people: { mom: { name: "Ananya" }, dad: { name: "Parth" } }, hosts: "The Sharma & Yadav Families" },
+    },
+
+    naamkaran: {
+      label: "Naamkaran", icon: "baby", desc: "Naming ceremony for your newborn",
+      theme: "bubbles", themes: ["bubbles", "mangal", "gulabi"],
+      people: [{ key: "baby", label: "Baby (optional)" }], personFields: ["name"],
+      hostsLabel: "Proud parents",
+      headline: (d) => [nm(d, "baby") || "Naamkaran"],
+      sub: (d) => (nm(d, "baby") ? "Naamkaran Sanskar" : "The naming ceremony of our little one"),
+      cover: "Our little one gets a name",
+      tagline: "With the blessings of the Almighty, we invite you to the naming ceremony of our little one",
+      blessing: "॥ Shree Ganeshaya Namah ॥",
+      calTitle: (h) => (h === "Naamkaran" ? "Naamkaran Ceremony" : `Naamkaran of ${h}`),
+      events: true, eventsTitle: "Programme",
+      quickAdd: ["Naamkaran Puja", "Havan", "Name Reveal", "Lunch", "Dinner"],
+      defaultTime: "11:00",
+      sample: {
+        people: { baby: { name: "Aarav" } }, hosts: "Priya & Rahul",
+        events: [{ name: "Naamkaran Puja", day: 0, time: "11:00" }, { name: "Lunch", day: 0, time: "13:30" }],
+      },
+    },
+
+    mundan: {
+      label: "Mundan", icon: "puja", desc: "Mundan Sanskar — first haircut ceremony",
+      theme: "mangal", themes: ["mangal", "bubbles", "maharani"],
+      people: [{ key: "child", label: "Child's name" }], personFields: ["name"],
+      hostsLabel: "Proud parents",
+      headline: (d) => [nm(d, "child")],
+      sub: () => "Mundan Sanskar",
+      cover: "You're invited to a Mundan ceremony",
+      tagline: "With the blessings of the Almighty, we invite you to the Mundan Sanskar of our little one",
+      blessing: "॥ Shree Ganeshaya Namah ॥",
+      calTitle: (h) => `Mundan of ${h}`,
+      events: true, eventsTitle: "Programme",
+      quickAdd: ["Mundan Ceremony", "Puja", "Havan", "Lunch", "Dinner"],
+      defaultTime: "10:00",
+      sample: {
+        people: { child: { name: "Vihaan" } }, hosts: "Priya & Rahul",
+        events: [{ name: "Mundan Ceremony", day: 0, time: "10:00" }, { name: "Lunch", day: 0, time: "13:00" }],
+      },
+    },
+
+    puja: {
+      label: "Puja / Jagran", icon: "puja", desc: "Puja, Jagran, Satsang, Katha or Path",
+      theme: "mangal", themes: ["mangal", "maharani", "modern"],
+      people: [], personFields: [],
+      extras: [
+        { key: "occasion", label: "Name of the puja", placeholder: "Mata ki Jagran", required: true },
+        { key: "family", label: "Family name (optional)", placeholder: "The Sharma Family" },
+      ],
+      hostsLabel: "With best compliments from",
+      headline: (d) => [ex(d, "occasion") || "Puja"],
+      sub: (d) => (ex(d, "family") ? `${ex(d, "family")} invites you and your family` : "You and your family are warmly invited"),
+      cover: "You are invited",
+      tagline: "With the blessings of the Almighty, we humbly invite you to",
+      blessing: "॥ Jai Mata Di ॥",
+      calTitle: (h, d) => `${h}${ex(d, "family") ? " — " + ex(d, "family") : ""}`,
+      events: true, eventsTitle: "Programme",
+      quickAdd: ["Puja", "Aarti", "Jagran", "Bhajan Sandhya", "Bhandara"],
+      defaultTime: "19:00",
+      sample: {
+        extras: { occasion: "Mata ki Jagran", family: "The Sharma Family" }, hosts: "Rajesh & Meera Sharma",
+        events: [{ name: "Jagran", day: 0, time: "21:00" }, { name: "Bhandara", day: 1, time: "06:00" }],
+      },
+    },
+
+    retirement: {
+      label: "Retirement / Farewell", icon: "gift", desc: "Celebrate a career or say goodbye in style",
+      theme: "modern", themes: ["modern", "maharani", "mangal"],
+      people: [{ key: "star", label: "Guest of honour" }], personFields: ["name"],
+      extras: [
+        { key: "years", label: "Years of service (optional)", type: "number", placeholder: "35" },
+        { key: "dress", label: "Dress code (optional)", placeholder: "Smart casual" },
+      ],
+      hostsLabel: "Hosted by",
+      headline: (d) => [nm(d, "star")],
+      sub: (d) => (ex(d, "years") ? `Celebrating ${ex(d, "years")} years of dedicated service` : "Celebrating a wonderful journey"),
+      cover: "Join us to celebrate",
+      tagline: "Please join us for a farewell celebration in honour of",
+      blessing: "",
+      calTitle: (h) => `Farewell — ${h}`,
+      defaultTime: "19:00",
+      sample: { people: { star: { name: "Mr. Rajesh Sharma" } }, extras: { years: "35" }, hosts: "Ananya & Rohan" },
+    },
+
+    festive: {
+      label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
+      theme: "confetti", themes: ["confetti", "mangal", "maharani", "modern"],
+      people: [], personFields: [],
+      extras: [
+        { key: "festival", label: "Festival", placeholder: "Diwali", required: true },
+        { key: "dress", label: "Dress code (optional)", placeholder: "Ethnic wear" },
+      ],
+      hostsLabel: "Hosted by",
+      headline: (d) => [ex(d, "festival") ? `${ex(d, "festival")} Party` : "Festive Party"],
+      sub: () => "Lights, laughter and good food — come celebrate with us",
+      cover: "You're invited!",
+      tagline: "Join us for an evening of celebration",
+      blessing: "",
+      calTitle: (h) => h,
+      defaultTime: "19:30",
+      sample: { extras: { festival: "Diwali", dress: "Ethnic wear" }, hosts: "Rohan & Neha" },
     },
   };
 })();

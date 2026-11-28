@@ -19,7 +19,7 @@ Links from the builder carry all the details inside them, so no database or serv
 
 Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means adding one entry there.
 
-- **Types:** Wedding (functions can be added and renamed, plus a bride/groom side filter), Engagement, Reception, Anniversary, Birthday Party, First Birthday, Griha Pravesh, New Home Party
+- **Types:** Wedding (functions can be added and renamed, plus a bride/groom side filter), Engagement, Reception, Anniversary, Birthday Party, First Birthday, Griha Pravesh, New Home Party, Godh Bharai, Naamkaran, Mundan, Puja / Jagran, Retirement / Farewell, Festive Party (Diwali, Holi, Eid…)
 - **Themes:** `docs/core/themes/`. Each theme is one CSS file of colours and fonts:
   - Maharani
   - Gulabi

@@ -46,12 +46,17 @@
     puja: '<path d="M10 32c2 6 8 8 14 8s12-2 14-8zM24 32V22"/><path d="M24 22c-4-4-4-8 0-14 4 6 4 10 0 14z"/>',
     food: '<circle cx="24" cy="26" r="11"/><path d="M8 12v10a3 3 0 0 0 3 3v15M11 12v8M14 12v10a3 3 0 0 1-3 3M38 12c-3 2-4 6-4 10h4v18"/>',
     party: '<path d="M10 40l8-22 12 12zM22 14l2-6M32 18l6-2M30 10l3-3M34 26l6 1"/>',
+    baby: '<path d="M16 14a8 8 0 0 1 16 0v4H16z"/><path d="M14 18h20l-2 8a8 8 0 0 1-16 0z"/><path d="M24 34v8M19 42h10"/>',
+    diya: '<path d="M8 28c2 7 8 11 16 11s14-4 16-11z"/><path d="M24 28v-4"/><path d="M24 24c-4-4-4-8 0-14 4 6 4 10 0 14z"/>',
+    gift: '<path d="M9 20h30v7H9zM12 27v13h24V27M24 20v20"/><path d="M24 20c-3-6-10-8-10-3s7 3 10 3c3 0 10 2 10-3s-7-3-10 3z"/>',
     other: '<path d="M24 8l4.5 10 10.5 1-8 7 2.5 11L24 31l-9.5 6L17 26l-8-7 10.5-1z"/>',
   };
   const ICON_WORDS = [
     [/haldi|pithi|ubtan/i, "haldi"], [/mehndi|mehendi/i, "mehndi"], [/sangeet|music|dj|garba/i, "music"],
     [/reception|cocktail|toast/i, "reception"], [/ring|engage|roka|sagai|tilak/i, "ring"],
-    [/puja|pooja|havan|katha|griha|path|jagran/i, "puja"], [/lunch|dinner|breakfast|bhoj|feast/i, "food"],
+    [/lunch|dinner|breakfast|bhoj|feast|bhandara|prasad/i, "food"],
+    [/puja|pooja|havan|katha|griha|path|jagran|aarti|bhajan|satsang|kirtan|mundan|naamkaran/i, "puja"],
+    [/godh|shower|name reveal/i, "baby"], [/diwali|deepavali|lakshmi/i, "diya"],
     [/cake|birthday/i, "cake"], [/party|celebrat/i, "party"],
     [/wedding|phere|pheras|vivah|shaadi|baraat|varmala|nikah|anand/i, "wedding"],
   ];
