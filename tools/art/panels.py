@@ -3,9 +3,10 @@ import math, os, sys, random
 OUT = sys.argv[1]  # usage: python3 tools/art/panels.py docs/core/themes
 W, H = 900, 1600
 f = lambda v: f"{v:.1f}".rstrip("0").rstrip(".")
-def save(path, defs, body):
+def save(path, defs, body, style=""):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><defs>{defs}</defs>{body}</svg>\n')
+    st = f"<style>{style}</style>" if style else ""
+    open(path, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{st}<defs>{defs}</defs>{body}</svg>\n')
 
 # ---------- shared pieces ----------
 GOLD_GRAD = '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98a33"/><stop offset=".45" stop-color="#ecca76"/><stop offset="1" stop-color="#a87a28"/></linearGradient>'
@@ -385,6 +386,134 @@ def gulmahal():
     body += g
     save(f"{OUT}/gulmahal/panel.svg", "".join(defs), body)
 
+# =====================================================================
+# MAHARANI: maroon & gold damask, ivory arch edged with a marigold-rose garland,
+#           twinkling fairy lights across the top, glowing diyas along the bottom
+# =====================================================================
+def arc_points(a, b, r, step):
+    """Points along the SVG arc a->b (radius r, small arc, sweep=1)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]; d = math.hypot(dx, dy)
+    h = math.sqrt(max(r * r - d * d / 4, 0))
+    cx, cy = (a[0] + b[0]) / 2 - dy / d * h, (a[1] + b[1]) / 2 + dx / d * h
+    t0, t1 = math.atan2(a[1] - cy, a[0] - cx), math.atan2(b[1] - cy, b[0] - cx)
+    if t1 < t0: t1 += 2 * math.pi
+    n = max(2, int(r * (t1 - t0) / step))
+    return [(cx + r * math.cos(t0 + (t1 - t0) * i / n), cy + r * math.sin(t0 + (t1 - t0) * i / n)) for i in range(n)]
+
+def marigold_full(cx, cy, r):
+    s = f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r)}" fill="#e8790f"/>'
+    for ring, (rr, k, col) in enumerate([(r * .82, 12, "#f29a1d"), (r * .58, 9, "#f8b630"), (r * .32, 6, "#fcd05a")]):
+        for i in range(k):
+            a = 360 * i / k + ring * 13
+            s += f'<ellipse cx="{f(cx)}" cy="{f(cy - rr*.55)}" rx="{f(r*.2)}" ry="{f(rr*.5)}" fill="{col}" transform="rotate({f(a)} {f(cx)} {f(cy)})"/>'
+    return s + f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{f(r*.16)}" fill="#c9600a"/>'
+
+def marigold(cx, cy, r):
+    return f'<use href="#mg" transform="translate({f(cx)} {f(cy)}) scale({f(r/15)})"/>'
+
+def red_rose(cx, cy, r):
+    return f'<use href="#rs" transform="translate({f(cx)} {f(cy)}) scale({f(r/12)})"/>'
+
+def maharani():
+    random.seed(17)
+    defs = [GOLD_GRAD, PAPER,
+            '<radialGradient id="maroon" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#7a2b3a"/><stop offset="1" stop-color="#3f111c"/></radialGradient>',
+            '<radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd970" stop-opacity=".55"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></radialGradient>',
+            f'<g id="mg">{marigold_full(0, 0, 15)}</g>',
+            '<radialGradient id="flameglow"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a1f" stop-opacity="0"/></radialGradient>']
+    # gold damask tile
+    dm = '<g fill="none" stroke="#d6ad5a" stroke-width="1.4" opacity=".22">'
+    dm += '<path d="M60 14 C78 34 78 58 60 74 C42 58 42 34 60 14Z M60 74 C84 66 100 82 96 104 C80 96 66 90 60 74Z M60 74 C36 66 20 82 24 104 C40 96 54 90 60 74Z"/>'
+    dm += '<circle cx="60" cy="44" r="5"/><path d="M0 0 l8 8 -8 8 -8 -8Z M120 0 l8 8 -8 8 -8 -8Z M0 120 l8 -8 8 8 -8 8Z M120 120 l8 -8 8 8 -8 8Z"/></g>'
+    defs.append(f'<pattern id="damask" width="120" height="120" patternUnits="userSpaceOnUse">{dm}</pattern>')
+    rs_defs = []
+    defs.append('<g id="rs">' + rose(0, 0, 12, "#e2475f", "#8e0f2c", rs_defs) + '</g>')
+    defs.extend(rs_defs)
+    body = '<rect width="900" height="1600" fill="url(#maroon)"/><rect width="900" height="1600" fill="url(#damask)"/>'
+
+    x0, x1, spring, peak = 96, 804, 600, 220
+    arch = cusped_arch(x0, x1, spring, peak, 1640, 4, .62, step=10)
+    inner = cusped_arch(x0 + 16, x1 - 16, spring + 14, peak + 20, 1640, 4, .62, step=10)
+    defs.append(f'<clipPath id="mpanel"><path d="{arch}"/></clipPath>')
+    body += f'<path d="{arch}" fill="#fbf3e3"/><g clip-path="url(#mpanel)"><rect width="900" height="1600" fill="#c8b48a" filter="url(#paper)"/>'
+    # faint mandala watermark behind the text
+    mand = ""
+    for k, (rr, n, op) in enumerate([(250, 24, .07), (190, 18, .08), (130, 14, .09), (70, 10, .1)]):
+        mand += "".join(f'<path d="{petal_path(rr * .45, .45, False)}" fill="none" stroke="#b8862f" stroke-width="2" opacity="{op*1.6}" transform="translate(450 {f(860)}) rotate({f(360*i/n)}) translate(0 {f(-rr*.55)})"/>' for i in range(n))
+        mand += f'<circle cx="450" cy="860" r="{rr}" fill="none" stroke="#b8862f" stroke-width="1.5" opacity="{op}"/>'
+    body += mand
+    body += '<g filter="url(#wash)" opacity=".35"><ellipse cx="450" cy="900" rx="320" ry="380" fill="#f6dcc0"/></g></g>'
+    body += f'<path d="{arch}" fill="none" stroke="url(#gold)" stroke-width="10"/><path d="{inner}" fill="none" stroke="url(#gold)" stroke-width="2.5"/>'
+
+    # ---- flower garland border following the arch outline ----
+    cx_ = (x0 + x1) / 2; wd = x1 - x0
+    L = [bez((x0 + 10, spring), (x0 + 10, spring - (spring - peak) * .65), (cx_ - wd * .14, peak + 20), (cx_, peak), i / 4) for i in range(5)]
+    R = [(2 * cx_ - x, y) for x, y in reversed(L)]
+    pts = [(x0, y) for y in range(1600, spring + 18, -30)]
+    for seq in (L, R):
+        for a, b in zip(seq, seq[1:]):
+            pts += arc_points(a, b, math.dist(a, b) * .62, 30)
+    pts += [(x1, y) for y in range(spring + 30, 1600, 30)]
+    garland = ""
+    for i, (px, py) in enumerate(pts):
+        ang = random.uniform(0, 360)
+        garland += f'<path d="M0 0 Q15 -10 30 0 Q15 10 0 0Z" fill="{"#4d7a43" if i % 2 else "#78a465"}" transform="translate({f(px)} {f(py)}) rotate({f(ang)})"/>'
+    for i, (px, py) in enumerate(pts):
+        kind = i % 4
+        if kind in (0, 2):
+            garland += marigold(px, py, 15 if kind == 0 else 13)
+        elif kind == 1:
+            garland += red_rose(px, py, 12)
+        else:
+            garland += small_flower(px, py, 8, "#fffaf0", "#f2c75c", 5)
+    body += garland
+
+    # ---- fairy lights: three swags across the top, bulbs twinkle (CSS in the SVG) ----
+    lights_wire, lights_bulbs = "", ""
+    def swag(xa, ya, xb, yb, sag, n, cls_off):
+        nonlocal lights_wire, lights_bulbs
+        mx, my = (xa + xb) / 2, max(ya, yb) + sag
+        lights_wire += f'<path d="M{xa} {ya} Q{mx} {my * 2 - (ya + yb) / 2} {xb} {yb}" fill="none" stroke="#2a1410" stroke-width="2"/>'
+        for i in range(1, n):
+            t = i / n
+            bx = (1 - t) ** 2 * xa + 2 * (1 - t) * t * mx + t * t * xb
+            by = (1 - t) ** 2 * ya + 2 * (1 - t) * t * (my * 2 - (ya + yb) / 2) + t * t * yb
+            cls = "tw a" if (i + cls_off) % 2 else "tw b"
+            lights_bulbs += f'<g class="{cls}"><circle cx="{f(bx)}" cy="{f(by+8)}" r="22" fill="url(#glow)"/></g>'
+            lights_bulbs += f'<rect x="{f(bx-3)}" y="{f(by-2)}" width="6" height="6" fill="#3a2418"/><ellipse cx="{f(bx)}" cy="{f(by+8)}" rx="5" ry="7" fill="#fff1b8"/>'
+    swag(-10, 20, 300, 40, 70, 9, 0); swag(300, 40, 600, 40, 80, 9, 1); swag(600, 40, 910, 20, 70, 9, 0)
+    swag(-10, 150, 150, 330, 25, 5, 1); swag(910, 150, 750, 330, 25, 5, 0)
+    body += lights_wire + lights_bulbs
+
+    # ---- hanging marigold strings inside the arch top (toran) ----
+    for x, top, n in [(300, 330, 5), (370, 270, 7), (450, 245, 8), (530, 270, 7), (600, 330, 5)]:
+        body += f'<line x1="{x}" y1="{top}" x2="{x}" y2="{top + n*24}" stroke="#7a5a2a" stroke-width="1.2"/>'
+        for k in range(n):
+            body += marigold(x, top + 10 + k * 24, 10.5) if k % 3 != 2 else red_rose(x, top + 10 + k * 24, 9)
+        body += f'<path d="M{x-5} {top + n*24 + 4} L{x} {top + n*24 + 20} L{x+5} {top + n*24 + 4}Z" fill="url(#gold)"/>'
+
+    # ---- bottom: flower mound + glowing diyas ----
+    band = ""
+    for x, y, Ln, a in [(0, 1500, 150, -40), (120, 1480, 120, -80), (250, 1500, 110, -60), (650, 1500, 110, -120), (780, 1480, 120, -100), (900, 1500, 150, -140)]:
+        band += leaf(x, y, Ln, a, "#3f6b3a", "#86ad6e", .3, True, defs)
+    for cx, cy, r in [(40, 1560, 60), (150, 1585, 52), (750, 1585, 52), (860, 1560, 60), (95, 1500, 40), (805, 1500, 40)]:
+        band += peony(cx, cy, r, "#f7c6cf", "#b8284c", "#f2c75c", random.randint(-20, 20), defs)
+    for i in range(48):
+        x = random.uniform(-10, 910); y = 1600 - abs(random.gauss(0, 40)) - (30 if 180 < x < 720 else 60)
+        band += marigold(x, y, random.uniform(12, 18)) if i % 3 else red_rose(x, y, 12)
+    for dx in (230, 340, 450, 560, 670):
+        y = 1500
+        band += f'<g class="fl"><circle cx="{dx}" cy="{y-26}" r="46" fill="url(#flameglow)"/></g>'
+        band += f'<path d="M{dx-34} {y} Q{dx} {y+34} {dx+34} {y}Z" fill="url(#gold)"/><path d="M{dx-34} {y} Q{dx} {y+10} {dx+34} {y}" fill="#8a5a1a"/>'
+        band += f'<path d="M{dx-12} {y+20} L{dx+12} {y+20} L{dx+18} {y+30} L{dx-18} {y+30}Z" fill="#a87a28"/>'
+        band += f'<g class="fl"><path d="M{dx} {y-2} C{dx-10} {y-14} {dx-4} {y-30} {dx} {y-38} C{dx+4} {y-30} {dx+10} {y-14} {dx} {y-2}Z" fill="#ff9a1f"/><path d="M{dx} {y-4} C{dx-4} {y-12} {dx-1} {y-22} {dx} {y-26} C{dx+1} {y-22} {dx+4} {y-12} {dx} {y-4}Z" fill="#ffe27a"/></g>'
+    body += band
+    style = ("@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}@keyframes fl{0%,100%{opacity:1}50%{opacity:.8}}"
+             ".tw.a{animation:tw 2.4s ease-in-out infinite}.tw.b{animation:tw 2.4s ease-in-out 1.2s infinite}.fl{animation:fl 1.1s ease-in-out infinite}"
+             "@media (prefers-reduced-motion:reduce){.tw,.fl{animation:none}}")
+    save(f"{OUT}/maharani/panel.svg", "".join(defs), body, style)
+
 neelam()
 gulmahal()
+maharani()
 print("ok")
