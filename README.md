@@ -42,10 +42,23 @@ Every invitation has:
 
 ## Music library
 
-1. Put licensed mp3 files in `docs/core/music/`.
-2. List them in `docs/core/music/library.js`, including the licence for each.
+`docs/core/music/library.js` lists 8 tracks. Every one is free for commercial use, and each entry records its licence and source:
 
-Only use tracks whose licence allows **commercial use**. Customers choose a track in the builder.
+| Track | Mood | Licence |
+|---|---|---|
+| Shehnai & Veena | Indian wedding | CC BY 3.0: credit shown on the invite |
+| Indore | Indian, festive | CC BY 3.0: credit shown on the invite |
+| Veena Devotional | Sacred: puja, Griha Pravesh | CC0 |
+| Canon in D | Classic wedding | Public domain |
+| Here Comes the Bride | Classic wedding | CC BY 3.0: credit shown on the invite |
+| Air on the G String | Elegant strings | Public domain |
+| Clair de Lune | Dreamy piano | Public domain |
+| Gymnopédie No. 1 | Calm piano | CC0 |
+
+To add a track:
+1. Use only public domain, CC0 or CC BY music. CC BY tracks need a `credit`, which the invitation footer shows automatically.
+2. Compress it with `afconvert -f m4af -d aac -b 80000 in.mp3 out.m4a`.
+3. Put the file in `docs/core/music/` and add an entry to `library.js`.
 
 ## Premium invitations (photos, short link)
 
