@@ -27,6 +27,10 @@ Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means a
   - Confetti
   - Bubbles
   - Modern
+  - Neelam (navy florals, ivory arch, hanging diyas)
+  - Gulmahal (blush palace arch, hanging vines, lotuses)
+
+  Neelam and Gulmahal use original SVG artwork stored in `docs/core/themes/<theme>/`.
 
 Every invitation has:
 - a countdown

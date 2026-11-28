@@ -22,12 +22,14 @@
     confetti: { label: "Confetti", desc: "Bright party colours",  swatch: ["#3b1e6b", "#ff4f8b", "#fff7fb"] },
     bubbles:  { label: "Bubbles",  desc: "Soft baby pastels",     swatch: ["#3f6fb0", "#ffb38a", "#f4f9ff"] },
     modern:   { label: "Modern",   desc: "Charcoal & terracotta", swatch: ["#2b2b2b", "#c8643b", "#f6f2ec"] },
+    neelam:   { label: "Neelam",   desc: "Navy florals & gold diyas", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
+    gulmahal: { label: "Gulmahal", desc: "Blush palace & lotuses",   swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
   };
 
   window.NYOTA_TYPES = {
     wedding: {
       label: "Wedding", icon: "wedding", desc: "All your functions — Haldi to Reception — in one invite",
-      theme: "maharani", themes: ["maharani", "gulabi", "mangal", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "mangal", "modern"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You are cordially invited",
@@ -51,7 +53,7 @@
 
     engagement: {
       label: "Engagement", icon: "ring", desc: "Ring ceremony, Roka or Sagai",
-      theme: "gulabi", themes: ["gulabi", "maharani", "modern"],
+      theme: "gulabi", themes: ["gulabi", "gulmahal", "neelam", "maharani", "modern"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       sub: () => "are getting engaged",
@@ -65,7 +67,7 @@
 
     reception: {
       label: "Reception", icon: "reception", desc: "A standalone wedding reception invite",
-      theme: "maharani", themes: ["maharani", "gulabi", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "modern"],
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You're invited",
@@ -78,7 +80,7 @@
 
     anniversary: {
       label: "Anniversary", icon: "heart", desc: "Silver, golden or any milestone year",
-      theme: "maharani", themes: ["maharani", "gulabi", "modern"],
+      theme: "maharani", themes: ["maharani", "neelam", "gulmahal", "gulabi", "modern"],
       people: [{ key: "p1", label: "Husband / Partner" }, { key: "p2", label: "Wife / Partner" }], personFields: ["name"],
       extras: [{ key: "years", label: "Years together", type: "number", placeholder: "25" }],
       hostsLabel: "Hosted by",
@@ -129,7 +131,7 @@
 
     housewarming: {
       label: "Griha Pravesh", icon: "home", desc: "Traditional housewarming with puja",
-      theme: "mangal", themes: ["mangal", "maharani", "modern"],
+      theme: "mangal", themes: ["mangal", "neelam", "maharani", "modern"],
       people: [], personFields: [],
       extras: [{ key: "family", label: "Family name", placeholder: "The Sharma Family" }],
       hostsLabel: "With best compliments from",
@@ -164,7 +166,7 @@
     },
     babyShower: {
       label: "Godh Bharai", icon: "baby", desc: "Baby shower for the mother-to-be",
-      theme: "gulabi", themes: ["gulabi", "bubbles", "mangal"],
+      theme: "gulabi", themes: ["gulabi", "gulmahal", "bubbles", "mangal"],
       people: [{ key: "mom", label: "Mother-to-be" }, { key: "dad", label: "Father-to-be (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / theme (optional)", placeholder: "Pastels" }],
       hostsLabel: "Hosted by",
@@ -263,7 +265,7 @@
 
     festive: {
       label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
-      theme: "confetti", themes: ["confetti", "mangal", "maharani", "modern"],
+      theme: "confetti", themes: ["confetti", "neelam", "mangal", "maharani", "modern"],
       people: [], personFields: [],
       extras: [
         { key: "festival", label: "Festival", placeholder: "Diwali", required: true },
