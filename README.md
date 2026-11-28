@@ -34,7 +34,8 @@ Every invitation has:
 - Add to calendar, on the main event and on every function
 - Google Maps and directions
 - WhatsApp RSVP
-- background music from the library
+- background music from the library (Wedding, Engagement and Reception start with a song already chosen)
+- falling flower petals on Wedding, Engagement and Reception (the sender can turn them off)
 - a "Crafted with love by Nyota" credit
 
 ## Music library

@@ -4,7 +4,9 @@
    headline:    names shown big on the invite (array → joined with "&")
    sub:         optional line under the names
    events:      true = sender can add/remove functions
-   sides:       true = events can be tagged bride/groom side                         */
+   sides:       true = events can be tagged bride/groom side
+   petals:      true = falling flower petals (sender can turn them off)
+   defaultMusic: library track pre-selected in the builder                         */
 (function () {
   const ord = (n) => { n = +n; const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
   const nm = (d, k) => (d.people && d.people[k] && d.people[k].name) || "";
@@ -25,6 +27,7 @@
 
   window.NYOTA_TYPES = {
     wedding: {
+      petals: true, defaultMusic: "shehnai",
       label: "Wedding", icon: "wedding", desc: "All your functions — Haldi to Reception — in one invite",
       theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: couple, personFields: fam,
@@ -49,6 +52,7 @@
     },
 
     engagement: {
+      petals: true, defaultMusic: "canon",
       label: "Engagement", icon: "ring", desc: "Ring ceremony, Roka or Sagai",
       theme: "gulmahal", themes: ["gulmahal", "neelam", "maharani"],
       people: couple, personFields: fam,
@@ -63,6 +67,7 @@
     },
 
     reception: {
+      petals: true, defaultMusic: "air",
       label: "Reception", icon: "reception", desc: "A standalone wedding reception invite",
       theme: "maharani", themes: ["maharani", "neelam", "gulmahal"],
       people: couple, personFields: fam,

@@ -269,12 +269,30 @@
       mBtn.addEventListener("click", () => (audio.paused ? audio.play().then(() => setPlaying(true)).catch(() => {}) : (audio.pause(), setPlaying(false))));
     }
 
+    // falling flower petals (types with petals: true; the sender can switch them off)
+    const startPetals = () => {
+      if (!T.petals || D.petals === false || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const old = document.getElementById("nyotaPetals"); if (old) old.remove();
+      const box = document.createElement("div");
+      box.id = "nyotaPetals"; box.className = "petals"; box.setAttribute("aria-hidden", "true");
+      const colours = ["#e8496a", "#f27a96", "#f7a9bb", "#c8203f", "#f29a1d", "#f8b630", "#fbd1dc"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span"), size = 10 + Math.random() * 10;
+        p.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size * 0.8}px;background:${colours[i % colours.length]};` +
+          `animation-duration:${9 + Math.random() * 8}s,${2.5 + Math.random() * 2}s;animation-delay:${-Math.random() * 15}s,${-Math.random() * 3}s;`;
+        box.append(p);
+      }
+      document.body.append(box);
+    };
+    if (opts.preview) startPetals();
+
     // cover
     const openBtn = $("#openBtn");
     if (openBtn) openBtn.addEventListener("click", () => {
       $("#cover").classList.add("open");
       document.body.classList.remove("locked");
       if (audio) { mBtn.hidden = false; audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
+      startPetals();
       setTimeout(() => ($("#cover").hidden = true), 1200);
     });
 

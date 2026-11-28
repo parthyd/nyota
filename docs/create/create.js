@@ -23,7 +23,7 @@
       date, time: T.defaultTime || "19:00",
       venue: { name: "", address: "", city: "" },
       blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: "",
-      rsvp: { whatsapp: "", deadline: "" }, music: "",
+      rsvp: { whatsapp: "", deadline: "" }, music: T.defaultMusic || "",
       events: (S.events || []).map((e) => ({ name: e.name, date: shift(date, e.day || 0), time: e.time, venue: "", side: e.side || "both" })),
     };
     (T.people || []).forEach((p) => (d.people[p.key] = { name: "", fullName: "", parents: "", grandparents: "" }));
@@ -207,6 +207,10 @@
         audio = new Audio("../core/music/" + m.file); audio.play().catch(() => {}); play.textContent = "■ Stop";
       } });
       s.append(el("label", { class: "field" }, [el("span", { text: "Choose a track" }), sel]), play);
+    }
+    if (T.petals) {
+      const cb = el("input", { type: "checkbox", checked: data.petals !== false, onchange: (e) => { if (e.target.checked) delete data.petals; else data.petals = false; changed(); } });
+      s.append(el("label", { class: "check" }, [cb, el("span", { text: " Falling flower petals 🌸" })]));
     }
   }
 
