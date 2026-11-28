@@ -42,14 +42,14 @@
       quickAdd: ["Haldi", "Mehndi", "Sangeet", "Cocktail Night", "Tilak", "Baraat", "Phere", "Reception"],
       defaultTime: "19:00",
       sample: {
-        people: { bride: { name: "Ananya", parents: "Mr. Rajesh & Mrs. Meera Sharma" }, groom: { name: "Parth", parents: "Mr. Suresh & Mrs. Sunita Yadav" } },
+        people: { bride: { name: "Pooja", parents: "Mr. Rajesh & Mrs. Meera Sharma" }, groom: { name: "Vihaan", parents: "Mr. Suresh & Mrs. Sunita Yadav" } },
         events: [
           { name: "Haldi", day: -2, time: "11:00", side: "both" },
           { name: "Mehndi", day: -2, time: "17:00", side: "both" },
           { name: "Sangeet", day: -1, time: "19:30", side: "both" },
           { name: "Wedding", day: 0, time: "19:00", side: "both" },
         ],
-        hashtag: "#AnanyaWedsParth",
+        hashtag: "#PoojaWedsVihaan",
       },
     },
 
@@ -66,7 +66,7 @@
       blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Engagement of ${h}`,
       defaultTime: "18:00",
-      sample: { people: { bride: { name: "Ananya" }, groom: { name: "Parth" } } },
+      sample: { people: { bride: { name: "Pooja" }, groom: { name: "Vihaan" } } },
     },
 
     reception: {
@@ -81,7 +81,7 @@
       blessing: "",
       calTitle: (h) => `Reception of ${h}`,
       defaultTime: "20:00",
-      sample: { people: { bride: { name: "Ananya" }, groom: { name: "Parth" } } },
+      sample: { people: { bride: { name: "Pooja" }, groom: { name: "Vihaan" } } },
     },
 
     anniversary: {
@@ -98,7 +98,7 @@
       blessing: "",
       calTitle: (h) => `Anniversary — ${h}`,
       defaultTime: "19:30",
-      sample: { people: { p1: { name: "Rajesh" }, p2: { name: "Meera" } }, extras: { years: "25" }, hosts: "Ananya & Rohan" },
+      sample: { people: { p1: { name: "Rajesh" }, p2: { name: "Meera" } }, extras: { years: "25" }, hosts: "Pooja & Rohan" },
     },
 
     birthday: {
@@ -184,7 +184,7 @@
       blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Godh Bharai — ${h}`,
       defaultTime: "11:00",
-      sample: { people: { mom: { name: "Ananya" }, dad: { name: "Parth" } }, hosts: "The Sharma & Yadav Families" },
+      sample: { people: { mom: { name: "Pooja" }, dad: { name: "Vihaan" } }, hosts: "The Sharma & Yadav Families" },
     },
 
     naamkaran: {
@@ -222,7 +222,7 @@
       quickAdd: ["Mundan Ceremony", "Puja", "Havan", "Lunch", "Dinner"],
       defaultTime: "10:00",
       sample: {
-        people: { child: { name: "Vihaan" } }, hosts: "Priya & Rahul",
+        people: { child: { name: "Kabir" } }, hosts: "Priya & Rahul",
         events: [{ name: "Mundan Ceremony", day: 0, time: "10:00" }, { name: "Lunch", day: 0, time: "13:00" }],
       },
     },
@@ -267,7 +267,7 @@
       blessing: "",
       calTitle: (h) => `Farewell — ${h}`,
       defaultTime: "19:00",
-      sample: { people: { star: { name: "Mr. Rajesh Sharma" } }, extras: { years: "35" }, hosts: "Ananya & Rohan" },
+      sample: { people: { star: { name: "Mr. Rajesh Sharma" } }, extras: { years: "35" }, hosts: "Pooja & Rohan" },
     },
 
     festive: {
