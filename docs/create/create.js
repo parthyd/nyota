@@ -182,7 +182,7 @@
     if (T.blessing !== undefined) s.append(field("Blessing line (clear it to hide)", "blessing", { placeholder: "॥ श्री गणेशाय नमः ॥" }));
     s.append(field("Invitation line", "tagline", { multiline: true, max: 200 }));
     s.append(field("Closing note (optional)", "closing", { multiline: true, max: 200, placeholder: "Your presence will make our celebration complete." }));
-    s.append(field("Hashtag (optional)", "hashtag", { placeholder: "e.g. #AnanyaWedsParth" }));
+    s.append(field("Hashtag (optional)", "hashtag", { placeholder: "e.g. #PoojaWedsVihaan" }));
   }
 
   // RSVP

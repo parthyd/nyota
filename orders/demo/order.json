@@ -4,14 +4,14 @@
   "theme": "maharani",
   "people": {
     "bride": {
-      "name": "Ananya",
-      "fullName": "Ananya Sharma",
+      "name": "Pooja",
+      "fullName": "Pooja Sharma",
       "parents": "Mr. Rajesh & Mrs. Meera Sharma",
       "grandparents": "Late Shri Mohan Lal & Smt. Kamla Sharma"
     },
     "groom": {
-      "name": "Parth",
-      "fullName": "Parth Yadav",
+      "name": "Vihaan",
+      "fullName": "Vihaan Yadav",
       "parents": "Mr. Suresh & Mrs. Sunita Yadav",
       "grandparents": "Shri Ram Prasad & Smt. Shanti Yadav"
     }
@@ -78,6 +78,6 @@
     "deadline": "2027-01-31"
   },
   "closing": "Your presence is the greatest blessing we could ask for.",
-  "hashtag": "#AnanyaWedsParth",
+  "hashtag": "#PoojaWedsVihaan",
   "music": "shehnai"
 }
