@@ -45,14 +45,21 @@ Only use tracks whose licence allows **commercial use**. Customers choose a trac
 
 ## Premium invitations (photos, short link)
 
-1. Copy `orders/demo/` to `orders/<slug>/`.
-2. Edit `order.json`. It uses the same fields as the builder, plus a `slug`.
-3. Add `photos/` and, optionally, `music.mp3`.
-4. Run:
+**Customer order form = the builder.** After paying, the customer fills in the builder and sends you their invitation link, plus their photos (on WhatsApp or Drive).
+
+1. Turn their link into an order:
+   ```
+   node tools/link-to-order.mjs "<their link>" <slug>
+   ```
+   This writes `orders/<slug>/order.json`. The slug becomes the short link: `yoursite/<slug>/`.
+2. Put their photos in `orders/<slug>/photos/` and, optionally, `music.mp3`.
+3. Build the page:
    ```
    node tools/new-invite.mjs orders/<slug>
    ```
-   This builds `docs/<slug>/`.
+   This builds `docs/<slug>/`. Commit and push it to publish.
+
+You can also write `order.json` by hand: copy `orders/demo/` as a starting point.
 
 `orders/` is git-ignored because it holds customers' private details.
 
