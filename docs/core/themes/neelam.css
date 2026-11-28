@@ -1,0 +1,48 @@
+/* Theme: Neelam — navy floral border, ivory arch, hanging gold diyas (original artwork in ./neelam/) */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap");
+:root {
+  --primary: #1d2f5e; --accent: #c99a3e; --accent-text: #9a7522; --accent-soft: #ecdcb8;
+  --accent-line: rgba(227,191,106,.55); --accent-shadow: rgba(169,130,47,.35);
+  --accent-grad: linear-gradient(135deg, #d4a94e, #b0852f);
+  --paper: #fbf6ea; --card: #ffffff; --card-glass: #fbf6ea;
+  --ink: #2c2a33; --muted: #6f6a72; --shadow: rgba(29,47,94,.08); --on-dark-soft: #f1dca6;
+  --dark-bg: linear-gradient(160deg, #22386f, #15244a);
+  --hero-bg: #1d2f5e;
+  --serif: "Cormorant Garamond", Georgia, serif; --script: "Pinyon Script", "Brush Script MT", cursive;
+  --fw: min(520px, calc(100vw - 40px));   /* width of the arch panel */
+  --flw: min(100vw, 620px);               /* width of the flower band */
+}
+.cover, .footer {
+  background: radial-gradient(circle at 50% 45%, rgba(21,36,74,.94) 35%, rgba(21,36,74,.72)), url("neelam/vines.svg") 0 0/110px, #1d2f5e;
+}
+.hero {
+  position: relative; overflow: hidden; place-items: end center; padding: 20px 20px 0;
+  background: url("neelam/vines.svg") 0 0/110px, #1d2f5e;
+}
+.frame {
+  position: relative; width: var(--fw); max-width: none;
+  margin-top: calc(var(--fw) * .3);
+  min-height: calc(100vh - 20px - var(--fw) * .3); min-height: calc(100svh - 20px - var(--fw) * .3);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: calc(var(--fw) * .22 + 12px) 22px calc(var(--flw) * .32 + 8px);
+  border: 2.5px solid var(--accent); border-top: 0; border-bottom: 0; outline: 0; border-radius: 0;
+  background: var(--paper);
+}
+.frame::before {   /* scalloped arch + hanging diyas */
+  content: ""; position: absolute; left: -2.5px; width: var(--fw); top: calc(var(--fw) * -.3);
+  aspect-ratio: 400 / 210; background: url("neelam/arch.svg") top / 100% auto no-repeat; pointer-events: none;
+}
+.frame::after {    /* inner gold line */
+  content: ""; position: absolute; top: -1px; bottom: 0; pointer-events: none;
+  left: calc(var(--fw) * .0225 - 3px); right: calc(var(--fw) * .0225 - 3px);
+  border: 1px solid rgba(201,154,62,.8); border-top: 0; border-bottom: 0;
+}
+.hero::after {     /* flowers along the bottom */
+  content: ""; position: absolute; z-index: 2; bottom: -4px; left: 50%; transform: translateX(-50%);
+  width: var(--flw); aspect-ratio: 400 / 160; background: url("neelam/florals.svg") bottom / 100% auto no-repeat; pointer-events: none;
+}
+.blessing { color: var(--accent-text); }
+.names { color: var(--primary); }
+.scroll-hint { position: relative; z-index: 3; }
+.names { font-size: clamp(2.7rem, 11vw, 4.4rem); }
+.amp { font-family: var(--serif); font-style: italic; font-size: .7em; }
