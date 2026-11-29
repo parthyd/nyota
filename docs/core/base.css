@@ -241,7 +241,7 @@ img { max-width: 100%; }
 .invoke-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); color: var(--primary); margin: 0 0 1rem; }
 .shloka { font-size: 1.15rem; line-height: 1.9; color: var(--primary); margin: 0 auto .8rem; }
 .shloka-en { max-width: 32ch; margin: 0 auto; color: var(--muted); letter-spacing: .06em; line-height: 1.7; }
-.invocation .swans { width: min(360px, 90%); height: auto; display: block; margin: 2rem auto 0; }
+.invocation .swans { width: min(460px, 96%); height: auto; display: block; margin: 2rem auto 0; }
 
 /* The big day: medallion + date rings */
 .medallion {
