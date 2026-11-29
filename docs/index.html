@@ -183,7 +183,7 @@
     drawDecor(); drawCorners();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
   </script>
-  <script src="core/types.js?v=2026-11-29p"></script>
+  <script src="core/types.js?v=2026-11-29q"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
     const iso = (d) => d.toISOString().slice(0, 10);
@@ -226,7 +226,7 @@
       a.querySelector(".thumb").href = demo;
       a.querySelector(".btn-demo").href = demo;
       a.querySelector(".btn-buy").href = "create/?type=" + key;
-      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29p#j" + previewHash(key, t);
+      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29q#j" + previewHash(key, t);
       a.querySelector("strong").textContent = t.label;
       a.querySelector(".body span").textContent = t.desc;
       grid.append(a);

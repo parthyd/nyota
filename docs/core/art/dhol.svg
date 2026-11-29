@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280">
+  <style>
+    * { transform-box: view-box; }
+    .bob { animation: bob .45s ease-in-out infinite; }
+    .head { transform-origin: 130px 92px; animation: nod .9s ease-in-out infinite; }
+    .tail { transform-origin: 152px 60px; animation: tail .9s ease-in-out infinite; }
+    .armL { transform-origin: 100px 104px; animation: armL .45s cubic-bezier(.5,0,.9,.6) infinite; }
+    .armR { transform-origin: 160px 104px; animation: armR .45s cubic-bezier(.5,0,.9,.6) infinite; animation-delay: -.225s; }
+    .ringL { transform-origin: 58px 160px; animation: ring .45s ease-out infinite; }
+    .ringR { transform-origin: 202px 160px; animation: ring .45s ease-out infinite; animation-delay: -.225s; }
+    .shadow { transform-origin: 130px 266px; animation: shadow .45s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes nod { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes tail { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+    @keyframes armL { 0%,100% { transform: rotate(0); } 50% { transform: rotate(20deg); } }
+    @keyframes armR { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+    @keyframes ring { 0% { opacity: 1; transform: scale(.7); } 70% { opacity: 0; transform: scale(1.35); } 100% { opacity: 0; } }
+    @keyframes shadow { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.88); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="skin" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6cfa8"/><stop offset="1" stop-color="#d59a6e"/></radialGradient>
+    <linearGradient id="kurta" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8961a"/><stop offset=".45" stop-color="#ffd768"/><stop offset="1" stop-color="#e08a12"/></linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd768"/><stop offset="1" stop-color="#e8961a"/></linearGradient>
+    <linearGradient id="safa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a5c"/><stop offset=".6" stop-color="#e3265f"/><stop offset="1" stop-color="#a5154a"/></linearGradient>
+    <linearGradient id="dhol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e220c"/><stop offset=".3" stop-color="#d0491d"/><stop offset=".5" stop-color="#f07a32"/><stop offset=".75" stop-color="#b8391a"/><stop offset="1" stop-color="#5a1a08"/></linearGradient>
+    <radialGradient id="headL" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#d9bb83"/></radialGradient>
+    <linearGradient id="pant" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dfcc"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#e2d6bf"/></linearGradient>
+  </defs>
+
+  <ellipse class="shadow" cx="130" cy="266" rx="74" ry="9" fill="#5a1e2b" opacity=".16"/>
+
+  <g class="bob">
+    <!-- legs -->
+    <path d="M104 198 L120 198 L116 256 L100 256 Z" fill="url(#pant)"/>
+    <path d="M140 198 L156 198 L160 256 L144 256 Z" fill="url(#pant)"/>
+    <ellipse cx="104" cy="260" rx="13" ry="5.5" fill="#b0322f"/><ellipse cx="156" cy="260" rx="13" ry="5.5" fill="#b0322f"/>
+    <path d="M94 258 q-6 -4 -4 -8" stroke="#e7b450" stroke-width="2" fill="none"/><path d="M166 258 q6 -4 4 -8" stroke="#e7b450" stroke-width="2" fill="none"/>
+
+    <!-- kurta -->
+    <path d="M96 100 Q130 92 164 100 L178 208 Q130 218 82 208 Z" fill="url(#kurta)"/>
+    <path d="M82 208 Q130 218 178 208" stroke="#c0283b" stroke-width="5" fill="none"/>
+    <path d="M84 202 Q130 212 176 202" stroke="#ffe9a8" stroke-width="1.5" fill="none" stroke-dasharray="2 4"/>
+    <path d="M130 98 L130 128" stroke="#c0283b" stroke-width="2.5"/>
+    <g fill="#c0283b"><circle cx="130" cy="106" r="1.8"/><circle cx="130" cy="114" r="1.8"/><circle cx="130" cy="122" r="1.8"/></g>
+    <!-- waistcoat (jacket) -->
+    <path d="M98 102 Q112 98 124 100 L120 196 Q104 196 90 192 Z" fill="#1f6f63" opacity=".95"/>
+    <path d="M162 102 Q148 98 136 100 L140 196 Q156 196 170 192 Z" fill="#1f6f63" opacity=".95"/>
+    <path d="M124 100 L120 196 M136 100 L140 196" stroke="#f2c55c" stroke-width="2"/>
+
+    <!-- strap -->
+    <path d="M102 102 L176 146" stroke="#7a3a14" stroke-width="5" stroke-linecap="round"/>
+    <path d="M102 102 L176 146" stroke="#e7b450" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+    <!-- neck + head -->
+    <rect x="122" y="86" width="16" height="16" rx="5" fill="#d29669"/>
+    <g class="head">
+      <circle cx="108" cy="74" r="5" fill="#d9a07a"/><circle cx="152" cy="74" r="5" fill="#d9a07a"/>
+      <circle cx="130" cy="72" r="23" fill="url(#skin)"/>
+      <ellipse cx="117" cy="80" rx="5" ry="3" fill="#f08e7d" opacity=".45"/><ellipse cx="143" cy="80" rx="5" ry="3" fill="#f08e7d" opacity=".45"/>
+      <path d="M115 72 q5 -6 10 0 M135 72 q5 -6 10 0" stroke="#2f1c18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M114 64 q6 -3 11 0 M135 64 q6 -3 11 0" stroke="#2f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M123 88 q7 9 14 0 Z" fill="#8a2a2a"/><path d="M125 88.5 q5 2.6 10 0" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M130 83 C124 80 118 80 114 86 C117 84 121 84 124 86 C126 85 128 84 130 84 C132 84 134 85 136 86 C139 84 143 84 146 86 C142 80 136 80 130 83 Z" fill="#2a1916"/>
+      <!-- safa -->
+      <g class="tail"><path d="M150 58 C166 66 172 84 168 106 C164 92 158 80 148 70 Z" fill="#c21d52"/><path d="M168 106 l-3 6 l6 -2 Z" fill="#ffd25a"/></g>
+      <path d="M105 68 C102 44 116 34 130 34 C146 34 160 44 155 68 C147 60 139 57 130 57 C120 57 112 61 105 68 Z" fill="url(#safa)"/>
+      <path d="M108 60 C120 50 142 50 153 60 M112 50 C122 42 140 42 149 50" stroke="#ffd25a" stroke-width="2" fill="none"/>
+      <path d="M131 44 C133 30 141 22 148 20 C144 30 139 38 134 46 Z" fill="#fff6e0" stroke="#e1a93c" stroke-width="1.2"/>
+      <circle cx="131" cy="47" r="4.5" fill="#e1a93c"/><circle cx="131" cy="47" r="2" fill="#1f7a5a"/>
+    </g>
+
+    <!-- dhol -->
+    <g>
+      <rect x="70" y="133" width="120" height="54" fill="url(#dhol)"/>
+      <path d="M70 133 L190 133 M70 187 L190 187" stroke="#3e1406" stroke-width="1.5"/>
+      <polyline points="74,136 186,144 74,152 186,160 74,168 186,176 74,184" fill="none" stroke="#f6e3b4" stroke-width="1.6" opacity=".9"/>
+      <polyline points="186,136 74,144 186,152 74,160 186,168 74,176 186,184" fill="none" stroke="#f6e3b4" stroke-width="1.6" opacity=".9"/>
+      <rect x="112" y="133" width="6" height="54" fill="#f2c55c" opacity=".85"/><rect x="142" y="133" width="6" height="54" fill="#f2c55c" opacity=".85"/>
+      <rect x="70" y="133" width="120" height="10" fill="#fff" opacity=".12"/>
+      <ellipse cx="70" cy="160" rx="10" ry="29" fill="url(#headL)" stroke="#4a1a08" stroke-width="3.5"/>
+      <ellipse cx="190" cy="160" rx="10" ry="29" fill="url(#headL)" stroke="#4a1a08" stroke-width="3.5"/>
+      <ellipse cx="190" cy="160" rx="10" ry="29" fill="none" stroke="#e7b450" stroke-width="1" stroke-dasharray="2 3"/>
+      <ellipse cx="70" cy="160" rx="10" ry="29" fill="none" stroke="#e7b450" stroke-width="1" stroke-dasharray="2 3"/>
+    </g>
+
+    <!-- sound rings -->
+    <g class="ringL" stroke="#e3265f" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M50 142 Q40 160 50 178"/><path d="M40 134 Q26 160 40 186" opacity=".6"/>
+    </g>
+    <g class="ringR" stroke="#e1a93c" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M210 142 Q220 160 210 178"/><path d="M220 134 Q234 160 220 186" opacity=".6"/>
+    </g>
+
+    <!-- left arm with curved dagga -->
+    <g class="armL">
+      <path d="M100 104 L82 130 L66 142" stroke="url(#sleeve)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 140 L64 144" stroke="#c0283b" stroke-width="15" stroke-linecap="butt"/>
+      <path d="M60 144 Q44 148 56 168" stroke="#6b3a1a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="144" r="7.5" fill="url(#skin)"/>
+    </g>
+    <!-- right arm with thin tilli -->
+    <g class="armR">
+      <path d="M160 104 L182 128 L196 138" stroke="url(#sleeve)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M192 136 L198 140" stroke="#c0283b" stroke-width="15" stroke-linecap="butt"/>
+      <path d="M200 140 L206 170" stroke="#8a5a2a" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="200" cy="140" r="7.5" fill="url(#skin)"/>
+    </g>
+  </g>
+</svg>
