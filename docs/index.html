@@ -18,20 +18,20 @@
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
   header { padding-block: 18px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.3rem; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .04em; line-height: 1; }
-  .logo img { width: 64px; height: auto; }
+  .logo { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.3rem; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .04em; line-height: 1; }
+  .logo img { width: 74px; height: auto; margin-top: -2px; }
   header { position: relative; z-index: 6; padding-top: 74px !important; }
 
   /* Festive decoration: toran of mango leaves and marigolds, with strings of lights that switch on and off */
-  .decor { position: absolute; top: 0; left: 0; right: 0; height: 130px; pointer-events: none; z-index: 5; overflow: hidden; }
-  .decor svg { display: block; width: 100%; height: 130px; }
+  .decor { position: absolute; top: 0; left: 0; right: 0; height: 560px; pointer-events: none; z-index: 5; overflow: hidden; }
+  .decor svg { display: block; width: 100%; height: 560px; }
   .bulb { animation: blink 1.5s steps(1, end) infinite; }
   .bulb.g1 { animation-delay: -.5s; } .bulb.g2 { animation-delay: -1s; }
   @keyframes blink { 0% { opacity: 1; } 66% { opacity: .15; } }
   .hero { position: relative; }
   .corner { position: absolute; bottom: -10px; width: clamp(110px, 22vw, 220px); pointer-events: none; }
   .corner.l { left: -8px; } .corner.r { right: -8px; transform: scaleX(-1); }
-  @media (max-width: 600px) { .corner { opacity: .55; } .logo { font-size: 2rem; } .logo img { width: 52px; } }
+  @media (max-width: 600px) { .wrap { padding-inline: 22px; } .corner { opacity: .55; } .logo { font-size: 2rem; } .logo img { width: 58px; } }
   @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
   .hero { text-align: center; padding-block: 48px 40px; }
   .hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; color: var(--brand); }
@@ -57,7 +57,7 @@
 <body style="position:relative">
   <div class="decor" id="decor" aria-hidden="true"></div>
   <div class="wrap">
-    <header><a class="logo" href="./"><img src="assets/logo.svg" alt="">Nyota</a><a href="demo/">See a full demo →</a></header>
+    <header><a class="logo" href="./"><span>Nyota</span><img src="assets/logo.svg" alt=""></a><a href="demo/">See a full demo →</a></header>
 
     <section class="hero">
       <h1>Invitations your guests<br>will <em>love</em> to open</h1>
@@ -83,7 +83,7 @@
     const leaf = (x, y, L, a, c) => `<path d="M0 0 Q${L / 2} ${-L * .32} ${L} 0 Q${L / 2} ${L * .32} 0 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
     function drawDecor() {
       const W = document.documentElement.clientWidth;
-      let s = `<svg viewBox="0 0 ${W} 130" preserveAspectRatio="none"><path d="M0 4 H${W}" stroke="#7a5a2a" stroke-width="2"/>`;
+      let s = `<svg viewBox="0 0 ${W} 560" preserveAspectRatio="none"><path d="M0 4 H${W}" stroke="#7a5a2a" stroke-width="2"/>`;
       for (let x = 6, i = 0; x < W; x += 16, i++) s += leaf(x, 4, 30, 70 + (i % 2) * 40, i % 2 ? "#3f7a3e" : "#6fa35f");
       for (let x = 40, i = 0; x < W; x += 80, i++) {
         const n = i % 2 ? 3 : 5;
@@ -104,6 +104,27 @@
           s += `<g class="bulb g${bulbs % 3}"><circle cx="${x}" cy="${y + 11}" r="13" fill="${c}" opacity=".28"/><ellipse cx="${x}" cy="${y + 11}" rx="5" ry="7" fill="${c}"/><ellipse cx="${x - 1.5}" cy="${y + 9}" rx="1.5" ry="2.5" fill="#fff" opacity=".7"/></g>`;
           bulbs++;
         }
+      }
+      // vertical strands down both sides: lights and marigold strings take turns
+      const gutter = Math.max(34, (W - 1120) / 2);
+      const n = W < 700 ? 1 : Math.max(2, Math.min(6, Math.floor(gutter / 30)));
+      const strand = (x, i) => {
+        const L = [460, 340, 520, 380, 430, 300][i % 6] * (W < 700 ? .62 : 1);
+        if (i % 2 === 0) {   // light strand
+          let t = `<path d="M${x} 4 Q${x + 4} ${L / 2} ${x} ${L}" fill="none" stroke="#2a1d18" stroke-width="1.3"/>`;
+          for (let y = 30, k = 0; y < L; y += 26, k++) {
+            const c = C[(bulbs + k) % C.length];
+            t += `<rect x="${x - 2}" y="${y - 3}" width="4" height="4" fill="#3a2a20"/><g class="bulb g${(k + i) % 3}"><circle cx="${x}" cy="${y + 7}" r="11" fill="${c}" opacity=".28"/><ellipse cx="${x}" cy="${y + 7}" rx="4.2" ry="6" fill="${c}"/><ellipse cx="${x - 1.2}" cy="${y + 5}" rx="1.2" ry="2" fill="#fff" opacity=".7"/></g>`;
+          }
+          return t;
+        }
+        let t = `<line x1="${x}" y1="4" x2="${x}" y2="${L}" stroke="#7a5a2a" stroke-width="1"/>`;   // flower string
+        for (let y = 18, k = 0; y < L; y += 13, k++) t += k % 4 === 3 ? rose(x, y, 5.5) : marigold(x, y, 6.2, k % 2);
+        return t + `<circle cx="${x}" cy="${L + 6}" r="3.5" fill="#f2b632"/><path d="M${x - 4} ${L + 8} L${x + 4} ${L + 8} L${x + 6} ${L + 26} L${x - 6} ${L + 26}Z" fill="#c8203f"/>`;
+      };
+      for (let i = 0; i < n; i++) {
+        const off = W < 700 ? 7 : 12 + i * 28;
+        s += strand(off, i) + strand(W - off, i + 1);
       }
       document.getElementById("decor").innerHTML = s + "</svg>";
     }
