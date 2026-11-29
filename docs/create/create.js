@@ -266,7 +266,7 @@
     if (!T.events) delete d.events;
     delete d.musicUrlInput;   // what the sender typed; only the converted musicUrl goes in the link
     if (d.musicUrl) delete d.music;
-    if (d.theme === T.theme) delete d.theme;
+    // always keep the chosen theme in the link, so changing a type's default never changes invitations already sent
     if (d.tagline === T.tagline) delete d.tagline;
     const keepBlessing = d.blessing !== T.blessing; const blessing = d.blessing;
     const strip = (o) => {
