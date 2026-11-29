@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29q";
+  const ASSET_V = "?v=2026-11-29r";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -110,6 +110,11 @@
     const tagHtml = (t) => { const [lead, ...rest] = String(t).split(/\n+/); return rest.length ? `<strong class="tag-lead">${esc(lead)}</strong>${esc(rest.join(" "))}` : esc(lead); };
     const main = toDate(D.date, D.time);
     const venueQ = [D.venue.name, D.venue.address].filter(Boolean).join(", ");
+    // A Google Maps link chosen by the sender beats the text search (only real Google Maps URLs are accepted).
+    const mapLink = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)[^\s"'<>\\]*$/i.test(D.venue.mapUrl || "") ? D.venue.mapUrl : "";
+    const pin = mapLink && (mapLink.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || mapLink.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/));
+    const mapEmbedQ = pin ? `${pin[1]},${pin[2]}` : mapLink ? "" : venueQ;
+    const mainDir = mapLink || (venueQ && dirUrl(venueQ));
     const events = (D.events || []).filter((e) => e && e.name);
     const photos = D.photos || [];
     const params = new URLSearchParams(location.search);
@@ -150,7 +155,7 @@
           ${e.note ? `<p class="muted small">${esc(e.note)}</p>` : ""}
           <div class="event-links">
             ${dt ? `<a href="${calUrl(`${e.name} — ${headText}`, dt, 3, where)}" target="_blank" rel="noopener">Add to calendar</a>` : ""}
-            ${where ? `<a href="${dirUrl(where)}" target="_blank" rel="noopener">Directions</a>` : ""}
+            ${where ? `<a href="${esc(!e.venue && !e.address && mapLink ? mapLink : dirUrl(where))}" target="_blank" rel="noopener">Directions</a>` : ""}
           </div>
         </div>
       </article>`;
@@ -260,9 +265,9 @@
         <h3 class="section-title">The Venue</h3>
         ${D.venue.name ? `<p class="venue-name">${esc(D.venue.name)}</p>` : ""}
         ${D.venue.address ? `<p class="muted">${esc(D.venue.address)}</p>` : ""}
-        <div class="map-wrap"><iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=${encodeURIComponent(venueQ)}&z=15&output=embed"></iframe></div>
-        <a class="btn btn-gold" href="${dirUrl(venueQ)}" target="_blank" rel="noopener">Get Directions</a>
+        ${mapEmbedQ ? `<div class="map-wrap"><iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedQ)}&z=15&output=embed"></iframe></div>` : ""}
+        <a class="btn btn-gold" href="${esc(mainDir)}" target="_blank" rel="noopener">Get Directions</a>
       </section>` : ""}
 
       ${D.rsvp && /^\d{10,15}$/.test(D.rsvp.whatsapp || "") ? `
