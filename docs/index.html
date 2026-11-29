@@ -46,6 +46,16 @@
   .thumb iframe { position: absolute; top: 0; left: 0; width: 390px; height: 693px; border: 0; pointer-events: none;
     transform-origin: 0 0; transform: scale(var(--s, .5)); }
   .tpl { display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .tpl .thumb { display: block; }
+  .demo-badge { position: absolute; left: 10px; bottom: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(31,26,23,.72); color: #fff; font-size: .78rem; font-weight: 600; }
+  .tpl .body { display: flex; flex-direction: column; }
+  .actions { display: grid; gap: 8px; margin-top: auto; padding-top: 12px; }
+  .actions a { white-space: nowrap; }
+  .actions a { display: block; text-align: center; padding: 10px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .btn-demo { border: 1.5px solid var(--brand); color: var(--brand); background: #fff; }
+  .btn-buy { background: var(--brand); color: #fff; }
+  .btn-demo:hover { background: #fbf2f3; } .btn-buy:hover { filter: brightness(1.15); }
+  .price-pill { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--gold); color: var(--brand); font-weight: 700; font-size: .9rem; }
   .tpl:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.08); }
   .body { padding: 14px 16px 16px; display: grid; gap: 4px; align-content: start; }
   .body strong { font-size: 1.05rem; }
@@ -68,13 +78,13 @@
 <body style="position:relative">
   <div class="decor" id="decor" aria-hidden="true"></div>
   <div class="wrap">
-    <header><a class="logo" href="./"><span>Nyota</span><img src="assets/logo.svg" alt=""></a><a href="demo/">See a full demo →</a></header>
+    <header><a class="logo" href="./"><span>Nyota</span><img src="assets/logo.svg" alt=""></a><span class="price-pill">₹499 · everything included</span></header>
 
     <section class="hero">
       <h1>Invitations your guests<br>will <em>love</em> to open</h1>
       <p>Pick a design, add your details, and share one beautiful link with everyone — with maps, calendar reminders, RSVPs and music.</p>
       <svg class="corner l" id="cornerL" viewBox="0 0 220 160" aria-hidden="true"></svg><svg class="corner r" id="cornerR" viewBox="0 0 220 160" aria-hidden="true"></svg>
-      <ol class="steps"><li><b>1</b>Choose a template</li><li><b>2</b>Fill in your details</li><li><b>3</b>Share the link</li></ol>
+      <ol class="steps"><li><b>1</b>View a live demo</li><li><b>2</b>Pay ₹499</li><li><b>3</b>Add your details</li><li><b>4</b>Get your personalised link</li></ol>
     </section>
 
     <h2>Choose your invitation</h2>
@@ -159,7 +169,7 @@
     drawDecor(); drawCorners();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
   </script>
-  <script src="core/types.js?v=2026-11-29o"></script>
+  <script src="core/types.js?v=2026-11-29p"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
     const iso = (d) => d.toISOString().slice(0, 10);
@@ -176,16 +186,33 @@
     }
     const fit = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty("--s", e.contentRect.width / 390)));
     const grid = document.getElementById("grid");
+    // Full demo: the whole experience (curtain, music, petals, functions, families) with sample details.
+    function demoHash(key, t) {
+      const S = t.sample || {}, base = new Date(Date.now() + 60 * 864e5);
+      const data = {
+        type: key, theme: t.theme, people: S.people || {}, extras: S.extras || {}, hosts: S.hosts || "", hashtag: S.hashtag || "",
+        date: iso(base), time: t.defaultTime || "19:00",
+        venue: { name: "Jai Mahal Palace", address: "Jacob Road, Civil Lines, Jaipur, Rajasthan", city: "Jaipur" },
+        music: t.defaultMusic || "",
+        events: (S.events || []).map((e) => ({ name: e.name, date: iso(new Date(base.getTime() + (e.day || 0) * 864e5)), time: e.time, side: e.side })),
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(data));
+      let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
     for (const [key, t] of Object.entries(NYOTA_TYPES)) {
-      const sw = NYOTA_THEMES[t.theme].swatch;
-      const names = t.headline(t.sample || {}).filter(Boolean).join(` ${t.joiner || "&"} `);
-      const a = document.createElement("a");
+      const demo = "i/?demo=1#j" + demoHash(key, t);
+      const a = document.createElement("div");
       a.className = "tpl";
-      a.href = "create/?type=" + key;
       a.innerHTML = `
-        <div class="thumb"><iframe tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe></div>
-        <div class="body"><strong></strong><span></span><span class="go">Create →</span></div>`;
-      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29o#j" + previewHash(key, t);
+        <a class="thumb" target="_blank" rel="noopener" aria-label="View live demo"><iframe tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe><span class="demo-badge">▶ Live demo</span></a>
+        <div class="body"><strong></strong><span></span>
+          <div class="actions"><a class="btn-demo" target="_blank" rel="noopener">▶ View live demo</a><a class="btn-buy">Personalise · ₹499 →</a></div>
+        </div>`;
+      a.querySelector(".thumb").href = demo;
+      a.querySelector(".btn-demo").href = demo;
+      a.querySelector(".btn-buy").href = "create/?type=" + key;
+      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29p#j" + previewHash(key, t);
       a.querySelector("strong").textContent = t.label;
       a.querySelector(".body span").textContent = t.desc;
       grid.append(a);
