@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29e";
+  const ASSET_V = "?v=2026-11-29f";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -184,7 +184,7 @@
 
       ${ganesh ? `
       <section class="section reveal invocation">
-        <img class="ganesha" src="${CORE}art/ganesha.svg" alt="Lord Ganesha">
+        <img class="ganesha" src="${CORE}art/ganesha.webp" alt="Lord Ganesha">
         <h3 class="invoke-title hi-bold">॥ श्री गणेशाय नमः ॥</h3>
         <p class="shloka hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
         <p class="shloka-en">O Ganesha of the curved trunk and mighty form, as radiant as a million suns, keep every undertaking free of obstacles, always.</p>
