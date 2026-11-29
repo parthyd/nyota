@@ -90,3 +90,7 @@ body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans
 .check input { width: 18px; height: 18px; accent-color: #5a1e2b; }
 .hint.bad { color: var(--bad); }
 .own-song { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1px dashed var(--line, #e3d9cc); border-radius: 12px; }
+.own-song .btn { justify-self: start; text-decoration: none; }
+.photo-note { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: #fdf3e6; border: 1px dashed #e3c79a; }
+.photo-note p { margin: 0 0 10px; }
+.photo-note .btn { text-decoration: none; }

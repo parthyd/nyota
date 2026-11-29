@@ -5,6 +5,7 @@
   const T = TYPES[type];
   const VIEWER = new URL("../i/", location.href).href;
   const DRAFT_KEY = "nyota-draft-" + type;
+  const PHOTO_EMAIL = "rao099254@gmail.com";   // where customers email photos for "Our Moments"
   const $ = (s, r = document) => r.querySelector(s);
 
   // ---------- state ----------
@@ -192,6 +193,29 @@
     s.append(field("Reply by (optional)", "rsvp.deadline", { type: "date" }));
   }
 
+  // Photos: customers email them to us and we add them to the "Our Moments" gallery
+  const photoMail = (link) => {
+    const d = clean();
+    const names = T.headline(d).filter(Boolean).join(` ${T.joiner || "&"} `);
+    const subject = `Photos for ${names || "my"} ${T.label} invitation`;
+    const body = `Hi Nyota,\n\nPlease add the attached photos to the "Our Moments" gallery in our invitation.\n\nNames: ${names || ""}\nEvent date: ${d.date || ""}\n${link ? "Invitation link: " + link + "\n" : ""}\n(Attach up to 12 photos below.)\n\nThank you!`;
+    return `mailto:${PHOTO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  {
+    const s = section("Your photos (optional)", "Want your own photos in the invitation? Email them to us and we'll add them to the “Our Moments” gallery for you.");
+    const mail = el("a", { class: "btn primary", target: "_blank", rel: "noopener", text: "✉️ Email my photos" });
+    const box = el("div", { class: "own-song" }, [
+      el("p", { class: "hint" }, ["Email up to ", el("strong", { text: "12 photos" }), " to ", el("strong", { text: PHOTO_EMAIL }), ". Put your names in the subject — the button below fills it in for you. We'll add them to your invitation and let you know when it's done."]),
+      mail,
+      el("p", { class: "hint", text: "Tip: send the original photos (not screenshots) so they look sharp. We'll crop and resize them for you." }),
+    ]);
+    const sync = () => { box.hidden = !data.wantsPhotos; mail.href = photoMail(); };
+    const cb = el("input", { type: "checkbox", checked: !!data.wantsPhotos, onchange: (e) => { if (e.target.checked) data.wantsPhotos = true; else delete data.wantsPhotos; sync(); changed(); } });
+    s.append(el("label", { class: "check" }, [cb, el("span", { text: " Yes, add our photos to the invitation 📸" })]), box);
+    form.addEventListener("input", () => { if (data.wantsPhotos) mail.href = photoMail(); });
+    sync();
+  }
+
   // Music
   {
     const s = section("Background music");
@@ -314,6 +338,8 @@
     $("#linkBox").value = link;
     $("#openBtn").href = link;
     $("#waBtn").href = "https://wa.me/?text=" + encodeURIComponent(`You're invited! 💌\n${names ? names + " — " : ""}${T.label}\n\nOpen your invitation:\n${link}`);
+    $("#photoNote").hidden = !d.wantsPhotos;
+    $("#photoMailBtn").href = photoMail(link);
     $("#copyBtn").textContent = "Copy link";
     $("#sheet").hidden = false;
   });
