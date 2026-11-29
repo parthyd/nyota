@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29k";
+  const ASSET_V = "?v=2026-11-29l";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -106,6 +106,7 @@
     const headText = names.join(" & ") || "Our Celebration";
     const headHtml = names.map(esc).join(' <span class="amp">&amp;</span> ') || "Our Celebration";
     const sub = T.sub ? T.sub(D) : "";
+    const tagHtml = (t) => { const [lead, ...rest] = String(t).split(/\n+/); return rest.length ? `<strong class="tag-lead">${esc(lead)}</strong>${esc(rest.join(" "))}` : esc(lead); };
     const main = toDate(D.date, D.time);
     const venueQ = [D.venue.name, D.venue.address].filter(Boolean).join(", ");
     const events = (D.events || []).filter((e) => e && e.name);
@@ -171,7 +172,7 @@
       <section class="hero">
         <div class="frame">
           ${blessing ? `<p class="blessing${hasDeva(blessing) ? " hi" : ""}">${esc(blessing)}</p>` : ""}
-          <p class="tagline">${esc(D.tagline || T.tagline)}</p>
+          <p class="tagline">${tagHtml(D.tagline || T.tagline)}</p>
           <h2 class="script names">${names.length > 1 ? names.map((n, i) => (i ? '<span class="amp">&amp;</span>' : "") + `<span>${esc(n)}</span>`).join("") : `<span>${headHtml}</span>`}</h2>
           ${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
           ${D.hosts && T.hostsLabel ? `<p class="hosts"><span>${esc(T.hostsLabel)}</span>${esc(D.hosts)}</p>` : ""}

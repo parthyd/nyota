@@ -41,7 +41,7 @@
       people: couple, personFields: fam,
       headline: (d) => [nm(d, "bride"), nm(d, "groom")],
       cover: "You are cordially invited",
-      tagline: "Together with their families, invite you to celebrate their wedding",
+      tagline: "Together with our families\nwe joyfully invite you to celebrate our wedding and seek your blessings",
       blessing: "॥ श्री गणेशाय नमः ॥",
       calTitle: (h) => `Wedding of ${h}`,
       events: true, sides: true, eventsTitle: "Wedding Celebrations",

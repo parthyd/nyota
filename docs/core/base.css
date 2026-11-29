@@ -122,6 +122,7 @@ img { max-width: 100%; }
 }
 .blessing { color: var(--primary); letter-spacing: .15em; font-weight: 600; margin: 0 0 1rem; }
 .tagline { font-style: italic; color: var(--muted); max-width: 32ch; margin: 0 auto; }
+.tag-lead { display: block; font-style: normal; font-weight: 700; color: var(--primary); letter-spacing: .04em; font-size: 1.12em; margin-bottom: .25em; }
 .names {
   font-size: clamp(3rem, 13vw, 5rem); color: var(--primary);
   margin: .3em 0; line-height: 1.1;
