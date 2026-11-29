@@ -5,6 +5,7 @@
   const T = TYPES[type];
   const VIEWER = new URL("../i/", location.href).href;
   const DRAFT_KEY = "nyota-draft-" + type;
+  const GMAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)\S*$/i;
   const PHOTO_EMAIL = "rao099254@gmail.com";   // where customers email photos for "Our Moments"
   const $ = (s, r = document) => r.querySelector(s);
 
@@ -137,7 +138,6 @@
     s.append(field("City (optional)", "venue.city", { placeholder: "e.g. Jaipur" }));
 
     // Let the sender check that Google found the right place before guests use it.
-    const GMAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)\S*$/i;
     const mapFrame = el("iframe", { title: "Venue on Google Maps", loading: "lazy", referrerpolicy: "no-referrer-when-downgrade" });
     const mapMsg = el("p", { class: "hint" });
     const yes = el("button", { type: "button", class: "chip ok", text: "✓ Yes, this is the right place" });
@@ -199,6 +199,24 @@
     renderEvents(); changed();
     const last = eventsBox.lastElementChild; if (last) $("input", last).focus();
   }
+  // Optional exact Google Maps link for a function held somewhere else
+  function mapLinkField(ev) {
+    const msg = el("p", { class: "hint" });
+    const show = (u) => {
+      msg.textContent = !u ? "Different place? Open Google Maps → Share → Copy link, and paste it here." : GMAPS.test(u) ? "Link added ✓ Guests' “Directions” for this function will open this place." : "Please paste a Google Maps link (https://maps.app.goo.gl/… or https://www.google.com/maps/…).";
+      msg.classList.toggle("bad", !!u && !GMAPS.test(u));
+    };
+    const input = el("input", { type: "url", inputmode: "url", placeholder: "https://maps.app.goo.gl/…", value: ev.mapUrlInput || ev.mapUrl || "",
+      oninput: (e) => {
+        const u = e.target.value.trim();
+        ev.mapUrlInput = u || undefined;
+        if (GMAPS.test(u)) ev.mapUrl = u; else delete ev.mapUrl;
+        show(u); changed();
+      } });
+    show(input.value.trim());
+    return el("label", { class: "field" }, [el("span", { text: "Google Maps link for this venue (optional)" }), input, msg]);
+  }
+
   function renderEvents() {
     eventsBox.innerHTML = "";
     if (!data.events.length) eventsBox.append(el("p", { class: "hint", text: "No functions yet — use Quick add below." }));
@@ -212,6 +230,7 @@
         field("Name", `${p}.name`, { required: true, placeholder: "e.g. Mehndi" }),
         row(field("Date", `${p}.date`, { type: "date", half: true }), field("Time", `${p}.time`, { type: "time", half: true })),
         field("Venue (leave empty if same as main venue)", `${p}.venue`, { placeholder: "e.g. Garden Lawns" }),
+        mapLinkField(ev),
       ]);
       if (T.sides) {
         const sel = el("select", { onchange: (e) => { ev.side = e.target.value; changed(); } },
@@ -334,7 +353,8 @@
     d.events = (d.events || []).filter((e) => e.name && e.name.trim()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!T.events) delete d.events;
     delete d.musicUrlInput;
-    if (d.venue) { delete d.venue.confirmed; delete d.venue.wantsLink; }   // what the sender typed; only the converted musicUrl goes in the link
+    if (d.venue) { delete d.venue.confirmed; delete d.venue.wantsLink; }
+    (d.events || []).forEach((e) => delete e.mapUrlInput);   // what the sender typed; only the converted musicUrl goes in the link
     if (d.musicUrl) delete d.music;
     // always keep the chosen theme in the link, so changing a type's default never changes invitations already sent
     if (d.tagline === T.tagline) delete d.tagline;

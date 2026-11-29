@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29r";
+  const ASSET_V = "?v=2026-11-29s";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -111,7 +111,8 @@
     const main = toDate(D.date, D.time);
     const venueQ = [D.venue.name, D.venue.address].filter(Boolean).join(", ");
     // A Google Maps link chosen by the sender beats the text search (only real Google Maps URLs are accepted).
-    const mapLink = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)[^\s"'<>\\]*$/i.test(D.venue.mapUrl || "") ? D.venue.mapUrl : "";
+    const GMAPS_RE = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)[^\s"'<>\\]*$/i;
+    const mapLink = GMAPS_RE.test(D.venue.mapUrl || "") ? D.venue.mapUrl : "";
     const pin = mapLink && (mapLink.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || mapLink.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/));
     const mapEmbedQ = pin ? `${pin[1]},${pin[2]}` : mapLink ? "" : venueQ;
     const mainDir = mapLink || (venueQ && dirUrl(venueQ));
@@ -145,6 +146,7 @@
     const eventCard = (e) => {
       const dt = toDate(e.date, e.time);
       const where = [e.venue || D.venue.name, e.address || D.venue.address].filter(Boolean).join(", ");
+      const evMap = GMAPS_RE.test(e.mapUrl || "") ? e.mapUrl : "";
       return `<article class="event tl" data-side="${esc(e.side || "both")}">
         <div class="tl-icon"><img src="${CORE}art/fn/${artFor(e.name, T.icon)}.svg" alt="" loading="lazy"></div>
         <span class="tl-dot" aria-hidden="true"></span>
@@ -155,7 +157,7 @@
           ${e.note ? `<p class="muted small">${esc(e.note)}</p>` : ""}
           <div class="event-links">
             ${dt ? `<a href="${calUrl(`${e.name} — ${headText}`, dt, 3, where)}" target="_blank" rel="noopener">Add to calendar</a>` : ""}
-            ${where ? `<a href="${esc(!e.venue && !e.address && mapLink ? mapLink : dirUrl(where))}" target="_blank" rel="noopener">Directions</a>` : ""}
+            ${where || evMap ? `<a href="${esc(evMap || (!e.venue && !e.address && mapLink ? mapLink : dirUrl(where)))}" target="_blank" rel="noopener">Directions</a>` : ""}
           </div>
         </div>
       </article>`;
