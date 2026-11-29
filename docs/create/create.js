@@ -135,6 +135,51 @@
     s.append(field("Venue name", "venue.name", { required: true, placeholder: "e.g. Jai Mahal Palace / Our new home" }));
     s.append(field("Full address (used for Google Maps)", "venue.address", { required: true, multiline: true, placeholder: "Street, area, city, PIN" }));
     s.append(field("City (optional)", "venue.city", { placeholder: "e.g. Jaipur" }));
+
+    // Let the sender check that Google found the right place before guests use it.
+    const GMAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)\S*$/i;
+    const mapFrame = el("iframe", { title: "Venue on Google Maps", loading: "lazy", referrerpolicy: "no-referrer-when-downgrade" });
+    const mapMsg = el("p", { class: "hint" });
+    const yes = el("button", { type: "button", class: "chip ok", text: "✓ Yes, this is the right place" });
+    const no = el("button", { type: "button", class: "chip", text: "✗ No, I'll paste my Google Maps link" });
+    const linkIn = el("input", { type: "url", inputmode: "url", placeholder: "https://maps.app.goo.gl/…", value: (data.venue && data.venue.mapUrl) || "" });
+    const linkMsg = el("p", { class: "hint" });
+    const linkBox = el("div", { class: "own-song" }, [
+      el("label", { class: "field" }, [el("span", { text: "Your Google Maps link" }), linkIn]),
+      linkMsg,
+      el("p", { class: "hint", text: "Open Google Maps, find your venue, tap Share → Copy link, and paste it here. Guests' “Get Directions” button will open exactly this place." }),
+    ]);
+    const box = el("div", { class: "map-check", id: "mapCheck" }, [
+      el("p", { class: "map-q" }, [el("strong", { text: "📍 Check your venue on the map" })]),
+      el("div", { class: "map-frame" }, [mapFrame]), mapMsg, el("div", { class: "chips" }, [yes, no]), linkBox,
+    ]);
+    s.append(box);
+    const q = () => [data.venue.name, data.venue.address, data.venue.city].filter((x) => x && x.trim()).join(", ");
+    let lastQ = q(), mt;
+    const paint = () => {
+      const v = data.venue, hasLink = !!v.mapUrl, ok = v.confirmed || hasLink;
+      box.classList.toggle("done", !!ok);
+      box.hidden = !q();
+      yes.classList.toggle("active", !!v.confirmed);
+      no.classList.toggle("active", !!v.wantsLink || hasLink);
+      linkBox.hidden = !(v.wantsLink || hasLink);
+      mapMsg.textContent = hasLink ? "✓ Guests will be sent to your Google Maps link." : v.confirmed ? "✓ Confirmed — guests will get directions to this pin." : "Is the red pin on your venue? Zoom in to check.";
+    };
+    const showMap = () => { const x = q(); if (x) mapFrame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(x) + "&z=15&output=embed"; paint(); };
+    yes.onclick = () => { data.venue.confirmed = true; delete data.venue.wantsLink; delete data.venue.mapUrl; linkIn.value = ""; box.classList.remove("invalid"); paint(); changed(); };
+    no.onclick = () => { delete data.venue.confirmed; data.venue.wantsLink = true; paint(); linkIn.focus(); changed(); };
+    linkIn.oninput = () => {
+      const u = linkIn.value.trim();
+      if (GMAPS.test(u)) { data.venue.mapUrl = u; linkMsg.textContent = "Link added ✓"; linkMsg.classList.remove("bad"); box.classList.remove("invalid"); }
+      else { delete data.venue.mapUrl; linkMsg.textContent = u ? "Please paste a Google Maps link (it starts with https://maps.app.goo.gl or https://www.google.com/maps)." : ""; linkMsg.classList.toggle("bad", !!u); }
+      paint(); changed();
+    };
+    // a changed address needs checking again
+    s.addEventListener("input", (e) => {
+      if (!/^venue\.(name|address|city)$/.test(e.target.dataset.path || "")) return;
+      if (q() !== lastQ) { lastQ = q(); if (data.venue.confirmed) { delete data.venue.confirmed; } clearTimeout(mt); mt = setTimeout(showMap, 700); paint(); }
+    });
+    showMap();
   }
 
   // Events
@@ -288,7 +333,8 @@
     const d = JSON.parse(JSON.stringify(data));
     d.events = (d.events || []).filter((e) => e.name && e.name.trim()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!T.events) delete d.events;
-    delete d.musicUrlInput;   // what the sender typed; only the converted musicUrl goes in the link
+    delete d.musicUrlInput;
+    if (d.venue) { delete d.venue.confirmed; delete d.venue.wantsLink; }   // what the sender typed; only the converted musicUrl goes in the link
     if (d.musicUrl) delete d.music;
     // always keep the chosen theme in the link, so changing a type's default never changes invitations already sent
     if (d.tagline === T.tagline) delete d.tagline;
@@ -331,6 +377,8 @@
       inp.classList.toggle("invalid", bad);
       if (bad && !first) first = inp;
     });
+    const mc = $("#mapCheck");
+    if (!first && mc && !mc.hidden && !(data.venue.confirmed || data.venue.mapUrl)) { mc.classList.add("invalid"); first = mc.querySelector("button"); }
     if (first) { document.body.classList.remove("show-preview"); first.scrollIntoView({ behavior: "smooth", block: "center" }); first.focus({ preventScroll: true }); return; }
     const d = clean();
     const link = VIEWER + "#" + (await NyotaCodec.encode(d));
