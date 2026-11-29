@@ -28,6 +28,9 @@ Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means a
   - Bubbles (soft baby pastels)
   - Taj (blue and gold balloons, glowing crown, teddy and cake): the owner's design, the default for Birthday Party
   - Mamta (Ganesha, pink roses, lamps, gold pillars and the parents-to-be): the owner's design with its sample text removed, the default for Godh Bharai
+  - Deepotsav (Diwali lanterns, lights, diyas and rangoli): the owner's design, the default for Festive Party
+  - Gopal (baby Krishna, peacock feathers, Om kalash, teddy): the owner's design, the default for Naamkaran
+  - Dwar (open door, lanterns, flowers, welcome mat, rangoli): the owner's design, the default for Griha Pravesh
   - Teddy ("My 1st Birthday" banner, teddies, clouds and toys): the owner's design, the default for First Birthday
 
   Links that name a removed theme fall back to the type's default theme.
