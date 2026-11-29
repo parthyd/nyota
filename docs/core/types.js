@@ -27,6 +27,9 @@
     taj:      { label: "Taj",      desc: "Blue & gold balloons, crown & cake", swatch: ["#2c568f", "#d9b25a", "#fdf6ee"] },
     teddy:    { label: "Teddy",    desc: "My 1st Birthday — teddy & clouds",   swatch: ["#6f9fd8", "#d9a83a", "#f6f9fd"] },
     mamta:    { label: "Mamta",    desc: "Ganesha, roses & the parents-to-be", swatch: ["#8c1d2a", "#c99a3e", "#fdf3ec"] },
+    deepotsav: { label: "Deepotsav", desc: "Diwali lanterns, lights & rangoli", swatch: ["#7e1a2a", "#d4a94e", "#f6d9b8"] },
+    gopal:    { label: "Gopal",    desc: "Baby Krishna, peacock feathers & teddy", swatch: ["#2f7a3a", "#a11d1d", "#fbf8ef"] },
+    dwar:     { label: "Dwar",     desc: "Open door, lanterns, flowers & rangoli", swatch: ["#7e1a2a", "#c99a3e", "#f6e2cc"] },
   };
 
   window.NYOTA_TYPES = {
@@ -141,7 +144,7 @@
 
     housewarming: {
       label: "Griha Pravesh", icon: "home", desc: "Traditional housewarming with puja",
-      theme: "maharani", themes: ["maharani"],
+      theme: "dwar", themes: ["dwar", "maharani"],
       people: [], personFields: [],
       extras: [{ key: "family", label: "Family name", placeholder: "The Sharma Family" }],
       hostsLabel: "With best compliments from",
@@ -162,7 +165,7 @@
 
     houseParty: {
       label: "New Home Party", icon: "party", desc: "Casual housewarming party with friends",
-      theme: "confetti", themes: ["confetti", "maharani"],
+      theme: "confetti", themes: ["confetti", "dwar", "maharani"],
       people: [{ key: "h1", label: "Host" }, { key: "h2", label: "Co-host (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / note (optional)", placeholder: "Come comfy!" }],
       headline: (d) => [nm(d, "h1"), nm(d, "h2")],
@@ -192,7 +195,7 @@
 
     naamkaran: {
       label: "Naamkaran", icon: "baby", desc: "Naming ceremony for your newborn",
-      theme: "bubbles", themes: ["bubbles", "maharani"],
+      theme: "gopal", themes: ["gopal", "bubbles", "maharani"],
       people: [{ key: "baby", label: "Baby (optional)" }], personFields: ["name"],
       hostsLabel: "Proud parents",
       headline: (d) => [nm(d, "baby") || "Naamkaran"],
@@ -275,7 +278,7 @@
 
     festive: {
       label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
-      theme: "confetti", themes: ["confetti", "maharani"],
+      theme: "deepotsav", themes: ["deepotsav", "confetti", "maharani"],
       people: [], personFields: [],
       extras: [
         { key: "festival", label: "Festival", placeholder: "Diwali", required: true },
