@@ -27,6 +27,7 @@ Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means a
   - Confetti (bright party colours)
   - Bubbles (soft baby pastels)
   - Taj (blue and gold balloons, glowing crown, teddy and cake): the owner's design, the default for Birthday Party
+  - Mamta (Ganesha, pink roses, lamps, gold pillars and the parents-to-be): the owner's design with its sample text removed, the default for Godh Bharai
   - Teddy ("My 1st Birthday" banner, teddies, clouds and toys): the owner's design, the default for First Birthday
 
   Links that name a removed theme fall back to the type's default theme.
