@@ -196,18 +196,54 @@
   {
     const s = section("Background music");
     const tracks = MUSIC.filter((m) => !m.for || m.for.includes(type));
-    if (!tracks.length) s.append(el("p", { class: "hint", text: "Our music library is coming soon." }));
-    else {
-      const sel = el("select", { onchange: (e) => { data.music = e.target.value; changed(); } },
-        [el("option", { value: "", text: "No music" })].concat(tracks.map((m) => el("option", { value: m.id, text: `${m.title} — ${m.mood || ""}`, selected: data.music === m.id }))));
-      let audio;
-      const play = el("button", { type: "button", class: "chip", text: "▶ Listen", onclick: () => {
-        if (audio) { audio.pause(); audio = null; play.textContent = "▶ Listen"; return; }
-        const m = MUSIC.find((x) => x.id === data.music); if (!m) return;
-        audio = new Audio("../core/music/" + m.file); audio.play().catch(() => {}); play.textContent = "■ Stop";
+    const OWN = "__own";
+    // turn a normal share link into one the invitation can play directly
+    const directLink = (u) => {
+      u = (u || "").trim();
+      const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/);
+      if (drive) return { url: `https://drive.google.com/uc?export=download&id=${drive[1]}`, note: "Google Drive link ready ✓" };
+      if (/^https:\/\/(www\.)?dropbox\.com\//.test(u)) {
+        const x = new URL(u); x.searchParams.delete("dl"); x.searchParams.set("raw", "1");
+        return { url: x.toString(), note: "Dropbox link ready ✓" };
+      }
+      if (/^https:\/\/[^\s"'<>\\]+$/i.test(u)) return { url: u, note: "Link added ✓ Tap Listen to check it plays." };
+      return { url: "", note: u ? "Please paste a link starting with https://" : "" };
+    };
+    const sel = el("select", { onchange: (e) => {
+        if (e.target.value === OWN) { data.music = ""; own.hidden = false; ownInput.focus(); }
+        else { data.music = e.target.value; delete data.musicUrl; own.hidden = true; }
+        stop(); changed();
+      } },
+      [el("option", { value: "", text: "No music" })]
+        .concat(tracks.map((m) => el("option", { value: m.id, text: `${m.title} — ${m.mood || ""}`, selected: !data.musicUrl && data.music === m.id })))
+        .concat([el("option", { value: OWN, text: "🎵 My own song (paste a link)", selected: !!data.musicUrl })]));
+    const status = el("p", { class: "hint" });
+    const ownInput = el("input", { type: "url", inputmode: "url", placeholder: "Google Drive, Dropbox or .mp3 link", value: data.musicUrlInput || data.musicUrl || "",
+      oninput: (e) => {
+        const r = directLink(e.target.value);
+        status.textContent = r.note; status.classList.toggle("bad", !r.url && !!e.target.value.trim());
+        if (r.url) data.musicUrl = r.url; else delete data.musicUrl;
+        data.musicUrlInput = e.target.value.trim() || undefined;
+        stop(); changed();
       } });
-      s.append(el("label", { class: "field" }, [el("span", { text: "Choose a track" }), sel]), play);
-    }
+    const own = el("div", { class: "own-song" }, [
+      el("label", { class: "field" }, [el("span", { text: "Link to your song" }), ownInput]),
+      status,
+      el("p", { class: "hint", text: "Upload the song to Google Drive or Dropbox, set sharing to “Anyone with the link”, and paste the link here. Please only use a song you're allowed to share." }),
+    ]);
+    own.hidden = !data.musicUrl;
+    let audio;
+    const stop = () => { if (audio) { audio.pause(); audio = null; } play.textContent = "▶ Listen"; };
+    const play = el("button", { type: "button", class: "chip", text: "▶ Listen", onclick: () => {
+      if (audio) return stop();
+      const m = MUSIC.find((x) => x.id === data.music);
+      const src = sel.value === OWN ? data.musicUrl : m && "../core/music/" + m.file;
+      if (!src) return;
+      audio = new Audio(src);
+      audio.addEventListener("error", () => { if (sel.value === OWN) { status.textContent = "We couldn't play this link. Check that sharing is set to “Anyone with the link”, or try an .mp3 link."; status.classList.add("bad"); } stop(); });
+      audio.play().catch(() => {}); play.textContent = "■ Stop";
+    } });
+    s.append(el("label", { class: "field" }, [el("span", { text: "Choose a track" }), sel]), play, own);
     if (T.petals) {
       const cb = el("input", { type: "checkbox", checked: data.petals !== false, onchange: (e) => { if (e.target.checked) delete data.petals; else data.petals = false; changed(); } });
       s.append(el("label", { class: "check" }, [cb, el("span", { text: " Falling flower petals 🌸" })]));
@@ -228,6 +264,8 @@
     const d = JSON.parse(JSON.stringify(data));
     d.events = (d.events || []).filter((e) => e.name && e.name.trim()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!T.events) delete d.events;
+    delete d.musicUrlInput;   // what the sender typed; only the converted musicUrl goes in the link
+    if (d.musicUrl) delete d.music;
     if (d.theme === T.theme) delete d.theme;
     if (d.tagline === T.tagline) delete d.tagline;
     const keepBlessing = d.blessing !== T.blessing; const blessing = d.blessing;

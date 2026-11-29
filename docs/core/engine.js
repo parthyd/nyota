@@ -111,7 +111,9 @@
     let side = ["bride", "groom"].includes(params.get("side")) ? params.get("side") : "all";
     const hasSides = T.sides && events.some((e) => e.side === "bride" || e.side === "groom");
     const musicTrack = MUSIC.find((m) => m.id === D.music);
-    const musicSrc = musicTrack ? CORE + "music/" + musicTrack.file : (opts.trusted && D.music) || "";
+    // the sender's own song: any https link to an audio file (Google Drive / Dropbox links are converted by the builder)
+    const ownSong = /^https:\/\/[^\s"'<>\\]+$/i.test(D.musicUrl || "") ? D.musicUrl : "";
+    const musicSrc = musicTrack ? CORE + "music/" + musicTrack.file : (opts.trusted && D.music) || ownSong;
     const blessing = D.blessing ?? T.blessing;
     const ganesh = /गणेश|ganesh/i.test(blessing || "");
     const isCouple = names.length === 2 && (T.people || []).length === 2;
