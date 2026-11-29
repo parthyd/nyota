@@ -185,7 +185,7 @@
         <h3 class="invoke-title hi-bold">॥ श्री गणेशाय नमः ॥</h3>
         <p class="shloka hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
         <p class="shloka-en">O Ganesha of the curved trunk and mighty form, as radiant as a million suns, keep every undertaking free of obstacles, always.</p>
-        ${isCouple ? `<img class="swans" src="${CORE}art/swans.svg" alt="">` : ""}
+        ${isCouple ? `<img class="swans" src="${CORE}art/swans.webp" alt="Two swans forming a heart" loading="lazy">` : ""}
       </section>` : ""}
 
       ${main ? `

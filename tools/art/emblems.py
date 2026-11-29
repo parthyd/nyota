@@ -1,4 +1,4 @@
-# Original emblems used by the invitation engine (gold line-art Ganesha, swans forming a heart).
+# Original emblems used by the invitation engine (gold line-art Ganesha).
 #   python3 tools/art/emblems.py docs/core/art
 import os, sys
 OUT = sys.argv[1]
@@ -37,24 +37,5 @@ for cx, w, h in [(100, 16, 30), (78, 14, 24), (122, 14, 24), (58, 12, 18), (142,
 g += '<path d="M50 202 Q100 212 150 202"/></g>'
 save("ganesha.svg", "0 0 200 216", g)
 
-# ---------- Swans: two swans whose necks form a heart ----------
-def swan(flip):
-    t = 'transform="translate(400 0) scale(-1 1)"' if flip else ""
-    s = f'<g {t}>'
-    s += '<path d="M40 232 C30 196 74 170 132 176 C168 180 192 196 196 232Z" fill="#fbf6ea" stroke="#cdb88f" stroke-width="2"/>'
-    # raised wing with feather rows
-    s += '<path d="M54 214 C34 160 84 116 160 150 C146 176 116 204 54 214Z" fill="#fffaf1" stroke="#cdb88f" stroke-width="2"/>'
-    for row, (y0, n) in enumerate([(150, 6), (170, 7), (190, 7)]):
-        for i in range(n):
-            x = 70 + i * 13 + row * 4
-            s += f'<path d="M{x} {y0 + i * 3 + row * 4} q8 10 0 20" fill="none" stroke="#d8c7a2" stroke-width="1.6"/>'
-    # neck: left half of a heart, head meeting at the centre
-    s += '<path d="M178 206 C110 160 112 62 160 52 C186 46 198 66 194 88" fill="none" stroke="#cdb88f" stroke-width="17" stroke-linecap="round"/>'
-    s += '<path d="M178 206 C110 160 112 62 160 52 C186 46 198 66 194 88" fill="none" stroke="#fbf6ea" stroke-width="13" stroke-linecap="round"/>'
-    s += '<circle cx="188" cy="80" r="10" fill="#fbf6ea" stroke="#cdb88f" stroke-width="2"/>'
-    s += '<path d="M194 84 L204 98 L192 94Z" fill="#e0893a"/><path d="M190 84 L196 90" stroke="#3a2a20" stroke-width="2.4"/><circle cx="186" cy="77" r="2" fill="#3a2a20"/>'
-    return s + "</g>"
-sw = swan(False) + swan(True)
-sw += '<path d="M60 246 H340" stroke="#d6c39a" stroke-width="2"/>' + "".join(f'<circle cx="{70 + i * 20}" cy="246" r="5" fill="#fffaf0" stroke="#d6c39a"/>' for i in range(14))
-save("swans.svg", "0 0 400 260", sw, "")
+# The swans (core/art/swans.webp) are the owner's own artwork, not generated here.
 print("ok")
