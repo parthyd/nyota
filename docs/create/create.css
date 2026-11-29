@@ -88,3 +88,5 @@ body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans
 }
 .check { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .95rem; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: #5a1e2b; }
+.hint.bad { color: var(--bad); }
+.own-song { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1px dashed var(--line, #e3d9cc); border-radius: 12px; }
