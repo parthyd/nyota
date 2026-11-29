@@ -20,10 +20,10 @@
 </head>
 <body>
 <div class="msg" id="loading">Opening your invitation…</div>
-<script src="../core/types.js?v=2026-11-30a"></script>
-<script src="../core/music/library.js?v=2026-11-30a"></script>
-<script src="../core/codec.js?v=2026-11-30a"></script>
-<script src="../core/engine.js?v=2026-11-30a"></script>
+<script src="../core/types.js?v=2026-11-30b"></script>
+<script src="../core/music/library.js?v=2026-11-30b"></script>
+<script src="../core/codec.js?v=2026-11-30b"></script>
+<script src="../core/engine.js?v=2026-11-30b"></script>
 <script>
 (async function () {
   const hash = location.hash.slice(1);
@@ -35,8 +35,8 @@
     if (new URLSearchParams(location.search).has("demo")) {
       const bar = document.createElement("div");
       bar.className = "demo-bar";
-      bar.innerHTML = '<span><b>Live demo</b> · your details, photos &amp; song · ₹499</span><a>Personalise this design →</a>';
-      bar.querySelector("a").href = "../create/?type=" + encodeURIComponent(data.type || "wedding");
+      bar.innerHTML = '<span><b>Live demo</b> · your details, photos &amp; song</span><a target="_blank" rel="noopener">Pay ₹499 &amp; personalise →</a>';
+      bar.querySelector("a").href = "https://superprofile.bio/vp/product-6b0c718588ca500007fdb985";
       document.body.append(bar);
     }
   } catch (e) {

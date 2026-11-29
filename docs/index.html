@@ -43,6 +43,7 @@
   .steps li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; color: var(--gold); font-weight: 700; }
   .steps i { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #f1d58a; font-style: normal; font-size: .95rem; }
   .steps b { display: none; }
+  .step-link { display: contents; color: inherit; text-decoration: none; }
   @media (max-width: 600px) {
     .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .steps li { padding: 8px 12px 8px 8px; font-size: .88rem; border-radius: 16px; text-align: left; }
@@ -106,7 +107,7 @@
       <svg class="corner l" id="cornerL" viewBox="0 0 220 160" aria-hidden="true"></svg><svg class="corner r" id="cornerR" viewBox="0 0 220 160" aria-hidden="true"></svg>
       <ol class="steps">
         <li><i>▶</i><b>1</b><span>View demo</span></li>
-        <li><i>₹</i><b>2</b><span>Pay ₹499</span></li>
+        <li><a class="step-link" href="https://superprofile.bio/vp/product-6b0c718588ca500007fdb985" target="_blank" rel="noopener"><i>₹</i><b>2</b><span>Pay ₹499</span></a></li>
         <li><i>✎</i><b>3</b><span>Edit your details</span></li>
         <li><i>🔗</i><b>4</b><span>Get your personalised link</span></li>
       </ol>
@@ -194,7 +195,7 @@
     drawDecor(); drawCorners();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
   </script>
-  <script src="core/types.js?v=2026-11-30a"></script>
+  <script src="core/types.js?v=2026-11-30b"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
     const iso = (d) => d.toISOString().slice(0, 10);
@@ -210,6 +211,7 @@
       return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
     const fit = new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty("--s", e.contentRect.width / 390)));
+    const PAY_URL = "https://superprofile.bio/vp/product-6b0c718588ca500007fdb985";   // SuperProfile ₹499 checkout
     const grid = document.getElementById("grid");
     // Full demo: the whole experience (curtain, music, petals, functions, families) with sample details.
     function demoHash(key, t) {
@@ -232,12 +234,12 @@
       a.innerHTML = `
         <a class="thumb" target="_blank" rel="noopener" aria-label="View live demo"><iframe tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe><span class="demo-badge">▶ Live demo</span></a>
         <div class="body"><strong></strong><span></span>
-          <div class="actions"><a class="btn-demo" target="_blank" rel="noopener">▶ View live demo</a><a class="btn-buy">Personalise · ₹499</a></div>
+          <div class="actions"><a class="btn-demo" target="_blank" rel="noopener">▶ View live demo</a><a class="btn-buy" target="_blank" rel="noopener">Pay ₹499</a></div>
         </div>`;
       a.querySelector(".thumb").href = demo;
       a.querySelector(".btn-demo").href = demo;
-      a.querySelector(".btn-buy").href = "create/?type=" + key;
-      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-30a#j" + previewHash(key, t);
+      a.querySelector(".btn-buy").href = PAY_URL;
+      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-30b#j" + previewHash(key, t);
       a.querySelector("strong").textContent = t.label;
       a.querySelector(".body span").textContent = t.desc;
       grid.append(a);
