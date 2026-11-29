@@ -237,7 +237,7 @@ img { max-width: 100%; }
 .hi-bold { font-family: "Noto Serif Devanagari", "Tiro Devanagari Hindi", var(--serif); font-weight: 700; letter-spacing: 0; }
 
 /* Ganesh invocation */
-.invocation .ganesha { width: 150px; height: auto; display: block; margin: 0 auto 1rem; }
+.invocation .ganesha { width: 150px; height: auto; display: block; margin: 0 auto 1rem; border-radius: 14px; box-shadow: 0 6px 18px rgba(120, 70, 20, .18); }
 .invoke-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 8vw, 2.8rem); color: var(--primary); margin: 0 0 1rem; }
 .shloka { font-size: 1.15rem; line-height: 1.9; color: var(--primary); margin: 0 auto .8rem; }
 .shloka-en { max-width: 32ch; margin: 0 auto; color: var(--muted); letter-spacing: .06em; line-height: 1.7; }
