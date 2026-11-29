@@ -17,9 +17,9 @@
   body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
-  header { padding-block: 18px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.3rem; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .04em; line-height: 1; }
-  .logo img { width: 74px; height: auto; margin-top: -2px; }
+  header { padding-block: 18px; display: flex; align-items: center; justify-content: center; }
+  .logo { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 3rem; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .06em; line-height: 1; }
+  .logo img { width: 96px; height: auto; margin-top: -2px; }
   header { position: relative; z-index: 6; padding-top: 74px !important; }
 
   /* Festive decoration: toran of mango leaves and marigolds, with strings of lights that switch on and off */
@@ -31,14 +31,23 @@
   .hero { position: relative; }
   .corner { position: absolute; bottom: -10px; width: clamp(110px, 22vw, 220px); pointer-events: none; }
   .corner.l { left: -8px; } .corner.r { right: -8px; transform: scaleX(-1); }
-  @media (max-width: 600px) { .wrap { padding-inline: 22px; } .corner { opacity: .55; } .logo { font-size: 2rem; } .logo img { width: 58px; } }
+  @media (max-width: 600px) { .wrap { padding-inline: 22px; } .corner { opacity: .55; } .logo { font-size: 2.4rem; } .logo img { width: 76px; } }
   @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
-  .hero { text-align: center; padding-block: 48px 40px; }
+  .hero { text-align: center; padding-block: 88px 96px; }
+  @media (max-width: 600px) { .hero { padding-top: 64px; } }
   .hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; color: var(--brand); }
   .hero h1 em { font-family: "Great Vibes", cursive; font-style: normal; color: var(--gold); font-weight: 400; }
   .hero p { color: var(--muted); font-size: 1.1rem; max-width: 40ch; margin: 0 auto; line-height: 1.55; }
-  .steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .95rem; }
-  .steps b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand); color: #fff; font-size: .8rem; margin-right: 6px; }
+  .steps { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 14px 30px; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 16px rgba(90,30,43,.06); font-weight: 600; color: var(--brand); font-size: .98rem; }
+  .steps li:not(:last-child)::after { content: "→"; position: absolute; right: -22px; color: var(--gold); font-weight: 700; }
+  .steps i { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #f1d58a; font-style: normal; font-size: .95rem; }
+  .steps b { display: none; }
+  @media (max-width: 600px) {
+    .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .steps li { padding: 8px 12px 8px 8px; font-size: .88rem; border-radius: 16px; text-align: left; }
+    .steps li::after { display: none; }
+  }
   h2 { font-size: 1.2rem; margin: 8px 0 16px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; padding-bottom: 56px; }
   @media (max-width: 480px) { .grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
@@ -78,13 +87,18 @@
 <body style="position:relative">
   <div class="decor" id="decor" aria-hidden="true"></div>
   <div class="wrap">
-    <header><a class="logo" href="./"><span>Nyota</span><img src="assets/logo.svg" alt=""></a><span class="price-pill">₹499 · everything included</span></header>
+    <header><a class="logo" href="./"><span>Nyota</span><img src="assets/logo.svg" alt=""></a></header>
 
     <section class="hero">
       <h1>Invitations your guests<br>will <em>love</em> to open</h1>
       <p>Pick a design, add your details, and share one beautiful link with everyone — with maps, calendar reminders, RSVPs and music.</p>
       <svg class="corner l" id="cornerL" viewBox="0 0 220 160" aria-hidden="true"></svg><svg class="corner r" id="cornerR" viewBox="0 0 220 160" aria-hidden="true"></svg>
-      <ol class="steps"><li><b>1</b>View a live demo</li><li><b>2</b>Pay ₹499</li><li><b>3</b>Add your details</li><li><b>4</b>Get your personalised link</li></ol>
+      <ol class="steps">
+        <li><i>▶</i><b>1</b><span>View demo</span></li>
+        <li><i>₹</i><b>2</b><span>Pay ₹499</span></li>
+        <li><i>✎</i><b>3</b><span>Edit your details</span></li>
+        <li><i>🔗</i><b>4</b><span>Get your personalised link</span></li>
+      </ol>
     </section>
 
     <h2>Choose your invitation</h2>
