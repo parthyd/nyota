@@ -1,0 +1,31 @@
+/* Theme: Teddy — "My 1st Birthday" banner, clouds, teddy bears, balloons, cake and toys.
+   Artwork: ./teddy/panel.webp, the owner's own illustration. */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+:root {
+  --primary: #3567a8; --accent: #d9a83a; --accent-text: #a87a1e; --accent-soft: #dde8f5;
+  --accent-line: rgba(217,168,58,.5); --accent-shadow: rgba(53,103,168,.3);
+  --accent-grad: linear-gradient(135deg, #6f9fd8, #3567a8);
+  --paper: #f6f9fd; --card: #ffffff; --card-glass: transparent;
+  --ink: #33405a; --muted: #6b7890; --shadow: rgba(53,103,168,.08); --on-dark-soft: #fff1c9;
+  --dark-bg: linear-gradient(160deg, #7aa7de, #3567a8); --hero-bg: #dce9f8;
+  --serif: "Nunito", system-ui, sans-serif; --script: "Fredoka", "Nunito", sans-serif;
+}
+.hero { padding: 0; background: radial-gradient(circle at 50% 30%, #f1f6fd, #cfe0f5); }
+.frame {
+  --pw: min(100vw, calc(100vh * 9 / 16)); --pw: min(100vw, calc(100svh * 9 / 16));
+  width: var(--pw); height: calc(var(--pw) * 16 / 9); max-width: none; min-height: 0; border: 0; outline: 0; border-radius: 0;
+  background: url("teddy/panel.webp") center / 100% 100% no-repeat;
+  padding: calc(var(--pw) * 45 / 100) calc(var(--pw) * 15 / 100) calc(var(--pw) * 58 / 100);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.frame > * { margin: 0 !important; }
+.blessing { font-size: calc(var(--pw) * 3.3 / 100); letter-spacing: .08em; }
+.tagline { font-size: calc(var(--pw) * 3.8 / 100); line-height: 1.35; }
+.names { font-size: calc(var(--pw) * 13 / 100); font-weight: 600; line-height: 1.05; margin-top: calc(var(--pw) * 1.5 / 100) !important; }
+.amp { font-size: .55em; }
+.sub { font-size: calc(var(--pw) * 4.8 / 100); font-weight: 700; color: var(--accent-text); }
+.hosts { font-size: calc(var(--pw) * 3.4 / 100); margin-top: calc(var(--pw) * 1.5 / 100) !important; }
+.divider { margin: calc(var(--pw) * 1.8 / 100) auto !important; max-width: calc(var(--pw) * 30 / 100); }
+.hero-date { font-size: calc(var(--pw) * 4.8 / 100); font-weight: 700; }
+.frame .muted, .dress { font-size: calc(var(--pw) * 3.7 / 100); }
+.scroll-hint { display: none; }

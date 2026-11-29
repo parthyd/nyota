@@ -26,6 +26,8 @@ Defined in [`docs/core/types.js`](docs/core/types.js). Adding a new type means a
   - Gulmahal (blush palace arch, lotuses, couple in a gateway): couple invites only
   - Confetti (bright party colours)
   - Bubbles (soft baby pastels)
+  - Taj (blue and gold balloons, glowing crown, teddy and cake): the owner's design, the default for Birthday Party
+  - Teddy ("My 1st Birthday" banner, teddies, clouds and toys): the owner's design, the default for First Birthday
 
   Links that name a removed theme fall back to the type's default theme.
 

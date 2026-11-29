@@ -24,6 +24,8 @@
     bubbles:  { label: "Bubbles",  desc: "Soft baby pastels",     swatch: ["#3f6fb0", "#ffb38a", "#f4f9ff"] },
     neelam:   { label: "Neelam",   desc: "Navy florals, diyas & couple", swatch: ["#1d2f5e", "#c99a3e", "#f2b8c2"] },
     gulmahal: { label: "Gulmahal", desc: "Blush palace, lotuses & couple", swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
+    taj:      { label: "Taj",      desc: "Blue & gold balloons, crown & cake", swatch: ["#2c568f", "#d9b25a", "#fdf6ee"] },
+    teddy:    { label: "Teddy",    desc: "My 1st Birthday — teddy & clouds",   swatch: ["#6f9fd8", "#d9a83a", "#f6f9fd"] },
   };
 
   window.NYOTA_TYPES = {
@@ -103,7 +105,7 @@
 
     birthday: {
       label: "Birthday Party", icon: "cake", desc: "Birthday bash for any age",
-      theme: "confetti", themes: ["confetti", "bubbles"],
+      theme: "taj", themes: ["taj", "confetti", "bubbles"],
       people: [{ key: "star", label: "Birthday person" }], personFields: ["name"],
       extras: [
         { key: "age", label: "Turning (age, optional)", type: "number", placeholder: "30" },
@@ -122,7 +124,7 @@
 
     firstBirthday: {
       label: "First Birthday", icon: "balloon", desc: "Your little one turns ONE",
-      theme: "bubbles", themes: ["bubbles", "confetti"],
+      theme: "teddy", themes: ["teddy", "bubbles", "confetti"],
       people: [{ key: "baby", label: "Baby's name" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Party theme (optional)", placeholder: "Jungle Safari" }],
       hostsLabel: "Proud parents",
