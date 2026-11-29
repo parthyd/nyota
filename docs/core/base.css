@@ -277,17 +277,16 @@ img { max-width: 100%; }
   background: radial-gradient(circle, #fffdf8 60%, #f6ecd8); border: 3px solid var(--accent);
   outline: 1px solid var(--accent-line); outline-offset: 6px; box-shadow: 0 10px 30px var(--shadow);
 }
-.medallion .hi { font-size: 1.7rem; line-height: 1.5; }
+.medallion .script { font-size: 1.75rem; line-height: 1.2; }
 .medallion svg { width: 70px; height: 70px; color: var(--accent); }
 .day-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 9vw, 3.2rem); color: var(--primary); margin: 0 0 1.4rem; }
-.date-rings { display: flex; justify-content: center; gap: clamp(12px, 4vw, 28px); margin-bottom: 1rem; }
-.date-rings div { display: grid; justify-items: center; gap: 8px; }
-.date-rings span {
-  width: clamp(78px, 22vw, 104px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-  font-size: clamp(1.6rem, 6.5vw, 2.3rem); color: var(--primary);
-  border: 3px double var(--accent); box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--accent-line);
+.date-big { margin: 0 0 1.2rem; }
+.date-big span {
+  display: inline-block; padding: .55em 1.4em; border-radius: 999px;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(1.6rem, 7vw, 2.4rem); letter-spacing: .03em; color: var(--primary); white-space: nowrap;
+  background: linear-gradient(180deg, #fff6dc, #f6e0a8); border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--accent-line), 0 10px 26px var(--shadow);
 }
-.date-rings small { letter-spacing: .25em; text-transform: uppercase; font-size: .75rem; color: var(--muted); }
 
 /* Celebrations timeline */
 .events.timeline { display: block; max-width: 560px; margin: 0 auto; position: relative; text-align: left; }
