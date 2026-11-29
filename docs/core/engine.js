@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29j";
+  const ASSET_V = "?v=2026-11-29k";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -193,7 +193,7 @@
 
       ${main ? `
       <section class="section reveal day">
-        <p class="remember script">A Date to Remember</p>
+        <p class="remember">A Date to Remember</p>
         <h3 class="day-title">${esc(T.dayTitle || "The Big Day")}</h3>
         <p class="date-big"><span>${main.getDate()} ${esc(main.toLocaleDateString("en-IN", { month: "long" }))} ${main.getFullYear()}</span></p>
         <p class="muted">${esc(main.toLocaleDateString("en-IN", { weekday: "long" }))} · ${esc(fmtTime(main))} onwards</p>
