@@ -87,6 +87,15 @@
   const form = $("#form");
   $("#crumb").textContent = `Create · ${T.label}`;
 
+  // Payment note: SuperProfile sends buyers here with ?paid=1
+  {
+    const paid = params.has("paid");
+    const note = el("div", { class: "pay-note" + (paid ? " paid" : "") });
+    if (paid) note.append(el("strong", { text: "🎉 Payment received — thank you!" }), el("span", { text: " Fill in your details below, tap “Get my invitation link”, and email that link to rao099254@gmail.com. Your personalised invitation arrives within 24 hours." }));
+    else note.append(el("span", { text: "Design and preview for free. When you're happy, " }), el("a", { href: "https://superprofile.bio/vp/product-6b0c718588ca500007fdb985", target: "_blank", rel: "noopener", text: "pay ₹499" }), el("span", { text: " and we'll make it your personalised invitation." }));
+    form.append(note);
+  }
+
   // Template + theme
   {
     const s = section("Template");
