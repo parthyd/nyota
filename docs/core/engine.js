@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29g";
+  const ASSET_V = "?v=2026-11-29h";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -187,7 +187,7 @@
         <img class="ganesha" src="${CORE}art/ganesha.webp" alt="Lord Ganesha">
         <h3 class="invoke-title hi-bold">॥ श्री गणेशाय नमः ॥</h3>
         <p class="shloka hi">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
-        <p class="shloka-en">O Ganesha of the curved trunk and mighty form, as radiant as a million suns, keep every undertaking free of obstacles, always.</p>
+        <p class="shloka-en">${isCouple ? "With the divine blessings of Lord Ganesha, may this sacred union be filled with love, happiness, and endless togetherness. May every step of this beautiful journey be blessed with joy and prosperity." : "O Ganesha of the curved trunk and mighty form, as radiant as a million suns, keep every undertaking free of obstacles, always."}</p>
         ${isCouple ? `<img class="swans" src="${CORE}art/swans.webp" alt="Two swans forming a heart" loading="lazy">` : ""}
       </section>` : ""}
 
