@@ -77,6 +77,9 @@
     return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS.other}</svg>`;
   };
 
+  // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
+  const ASSET_V = "?v=2026-11-29";
+
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
     new Promise((res) => {
@@ -96,7 +99,7 @@
     const theme = THEMES[D.theme] ? D.theme : T.theme;
 
     document.body.style.visibility = "hidden";
-    await Promise.all([loadCss("nyota-base", CORE + "base.css"), loadCss("nyota-theme", CORE + "themes/" + theme + ".css")]);
+    await Promise.all([loadCss("nyota-base", CORE + "base.css" + ASSET_V), loadCss("nyota-theme", CORE + "themes/" + theme + ".css" + ASSET_V)]);
 
     D.people = D.people || {}; D.extras = D.extras || {}; D.venue = D.venue || {};
     const names = T.headline(D).filter(Boolean);
