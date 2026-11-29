@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29h";
+  const ASSET_V = "?v=2026-11-29i";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -193,13 +193,9 @@
 
       ${main ? `
       <section class="section reveal day">
-        <div class="medallion">${ganesh ? `<span class="hi">श्री गणेशाय<br>नमः</span>` : iconFor("", T.icon)}</div>
+        <div class="medallion"><span class="script">A Date<br>to Remember</span></div>
         <h3 class="day-title">${esc(T.dayTitle || "The Big Day")}</h3>
-        <div class="date-rings">
-          <div><span>${String(main.getDate()).padStart(2, "0")}</span><small>Day</small></div>
-          <div><span>${String(main.getMonth() + 1).padStart(2, "0")}</span><small>Month</small></div>
-          <div><span>${main.getFullYear()}</span><small>Year</small></div>
-        </div>
+        <p class="date-big"><span>${main.getDate()} ${esc(main.toLocaleDateString("en-IN", { month: "long" }))} ${main.getFullYear()}</span></p>
         <p class="muted">${esc(main.toLocaleDateString("en-IN", { weekday: "long" }))} · ${esc(fmtTime(main))} onwards</p>
       </section>` : ""}
 
