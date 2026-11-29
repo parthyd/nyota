@@ -49,8 +49,19 @@
     .steps li::after { display: none; }
   }
   h2 { font-size: 1.2rem; margin: 8px 0 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; padding-bottom: 56px; }
-  @media (max-width: 480px) { .grid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 16px; padding-bottom: 56px; }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .tpl { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+    .body { padding: 12px 10px 12px; }
+    .body strong { font-size: .98rem; }
+    .body span { font-size: .82rem; }
+    .actions { gap: 6px; }
+    .tpl .actions { grid-template-columns: minmax(0, 1fr); }
+    .tpl .actions a { white-space: normal; font-size: .8rem; padding: 9px 6px; line-height: 1.2; }
+    .demo-badge { left: 6px; bottom: 6px; font-size: .7rem; padding: 4px 8px; }
+  }
+  @media (max-width: 390px) { .tpl .actions a { font-size: .72rem; padding: 9px 4px; white-space: nowrap; } }
   .thumb { aspect-ratio: 9 / 16; position: relative; overflow: hidden; background: #f3ede4; }
   .thumb iframe { position: absolute; top: 0; left: 0; width: 390px; height: 693px; border: 0; pointer-events: none;
     transform-origin: 0 0; transform: scale(var(--s, .5)); }
@@ -221,7 +232,7 @@
       a.innerHTML = `
         <a class="thumb" target="_blank" rel="noopener" aria-label="View live demo"><iframe tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe><span class="demo-badge">▶ Live demo</span></a>
         <div class="body"><strong></strong><span></span>
-          <div class="actions"><a class="btn-demo" target="_blank" rel="noopener">▶ View live demo</a><a class="btn-buy">Personalise · ₹499 →</a></div>
+          <div class="actions"><a class="btn-demo" target="_blank" rel="noopener">▶ View live demo</a><a class="btn-buy">Personalise · ₹499</a></div>
         </div>`;
       a.querySelector(".thumb").href = demo;
       a.querySelector(".btn-demo").href = demo;
