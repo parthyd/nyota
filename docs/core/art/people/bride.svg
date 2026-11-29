@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fff4ee"/><stop offset="1" stop-color="#f7cfd2"/></radialGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d23447"/><stop offset="1" stop-color="#9e1730"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c9a6"/><stop offset="1" stop-color="#e3ad86"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <g fill="#f1b9bf" opacity=".55"><circle cx="28" cy="52" r="5"/><circle cx="172" cy="58" r="4"/><circle cx="162" cy="30" r="3"/><circle cx="40" cy="26" r="3"/></g>
+    <!-- dupatta back drape -->
+    <path d="M58 104 C52 62 78 36 100 36 C122 36 148 62 142 104 C150 140 166 172 178 206 L22 206 C34 172 50 140 58 104 Z" fill="url(#red)"/>
+    <!-- lehenga blouse -->
+    <path d="M36 206 C40 166 68 148 100 148 C132 148 160 166 164 206 Z" fill="#a3182f"/>
+    <path d="M62 170 C80 160 120 160 138 170" stroke="#e7b450" stroke-width="3" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <!-- neck -->
+    <path d="M88 118 L112 118 L114 152 C106 158 94 158 86 152 Z" fill="#e2aa82"/>
+    <!-- face -->
+    <ellipse cx="100" cy="94" rx="27" ry="32" fill="url(#skin)"/>
+    <!-- hair -->
+    <path d="M72 96 C68 62 84 52 100 52 C116 52 132 62 128 96 C124 76 112 66 100 66 C88 66 76 76 72 96 Z" fill="#2a1916"/>
+    <path d="M100 52 L100 66" stroke="#c0283b" stroke-width="2"/>
+    <!-- dupatta over head with gold border -->
+    <path d="M58 104 C52 62 78 36 100 36 C122 36 148 62 142 104 C147 132 156 160 168 206 L150 206 C140 166 131 134 129 100 C127 66 114 52 100 52 C86 52 73 66 71 100 C69 134 60 166 50 206 L32 206 C44 160 53 132 58 104 Z" fill="url(#red)"/>
+    <path d="M150 206 C140 166 131 134 129 100 C127 66 114 52 100 52 C86 52 73 66 71 100 C69 134 60 166 50 206" fill="none" stroke="#e7b450" stroke-width="4"/>
+    <path d="M150 206 C140 166 131 134 129 100 C127 66 114 52 100 52 C86 52 73 66 71 100 C69 134 60 166 50 206" fill="none" stroke="#fff1c9" stroke-width="1.2" stroke-dasharray="2 4"/>
+    <g fill="#f4cf74"><circle cx="70" cy="60" r="2"/><circle cx="130" cy="60" r="2"/><circle cx="62" cy="86" r="2"/><circle cx="138" cy="86" r="2"/><circle cx="60" cy="120" r="2"/><circle cx="140" cy="120" r="2"/><circle cx="100" cy="42" r="2"/></g>
+    <!-- maang tikka -->
+    <path d="M100 56 L100 70" stroke="#e1a93c" stroke-width="1.6"/>
+    <circle cx="100" cy="73" r="4.2" fill="#e1a93c"/><circle cx="100" cy="73" r="1.8" fill="#c0283b"/>
+    <!-- face details -->
+    <circle cx="100" cy="85" r="1.9" fill="#b5162d"/>
+    <path d="M85 95 q5.5 4.5 11 0 M104 95 q5.5 4.5 11 0" stroke="#3a221d" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M84 93 l-3 -2 M116 93 l3 -2" stroke="#3a221d" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="84" cy="105" rx="5" ry="3" fill="#f19a9a" opacity=".5"/><ellipse cx="116" cy="105" rx="5" ry="3" fill="#f19a9a" opacity=".5"/>
+    <path d="M94 112 q6 5 12 0 q-6 2 -12 0 Z" fill="#c23a4b"/>
+    <circle cx="106" cy="106" r="4" fill="none" stroke="#e1a93c" stroke-width="1.5"/>
+    <!-- jhumkas -->
+    <g fill="#e1a93c"><path d="M69 104 q4 -6 8 0 Z"/><path d="M123 104 q4 -6 8 0 Z"/></g>
+    <g fill="#f3dc9c"><circle cx="70" cy="107" r="1.3"/><circle cx="73" cy="108" r="1.3"/><circle cx="76" cy="107" r="1.3"/><circle cx="124" cy="107" r="1.3"/><circle cx="127" cy="108" r="1.3"/><circle cx="130" cy="107" r="1.3"/></g>
+    <!-- necklace -->
+    <path d="M84 140 Q100 162 116 140" stroke="#e1a93c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M84 140 Q100 162 116 140" stroke="#fff1c9" stroke-width="1.6" fill="none" stroke-dasharray="1.5 4" stroke-linecap="round"/>
+    <path d="M100 151 l4 6 l-4 6 l-4 -6 Z" fill="#c0283b" stroke="#e1a93c" stroke-width="1.4"/>
+  </g>
+</svg>

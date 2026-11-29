@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3dcaa"/></radialGradient>
+    <linearGradient id="safa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d23447"/><stop offset="1" stop-color="#8f1430"/></linearGradient>
+    <linearGradient id="sher" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf0d6"/><stop offset="1" stop-color="#ead096"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b892"/><stop offset="1" stop-color="#d79f78"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <g fill="#ecc977" opacity=".6"><circle cx="30" cy="50" r="4"/><circle cx="170" cy="56" r="5"/><circle cx="160" cy="28" r="3"/><circle cx="42" cy="26" r="3"/></g>
+    <!-- sherwani -->
+    <path d="M26 206 C28 158 62 138 100 138 C138 138 172 158 174 206 Z" fill="url(#sher)" stroke="#c99a3e" stroke-width="2"/>
+    <path d="M100 146 L100 206" stroke="#c99a3e" stroke-width="2"/>
+    <g fill="#c99a3e"><circle cx="100" cy="166" r="2.4"/><circle cx="100" cy="180" r="2.4"/><circle cx="100" cy="194" r="2.4"/></g>
+    <!-- stole over shoulder -->
+    <path d="M38 170 C68 146 92 154 104 206 L84 206 C76 174 60 164 42 184 Z" fill="url(#safa)"/>
+    <path d="M38 170 C68 146 92 154 104 206" stroke="#e7b450" stroke-width="3" fill="none"/>
+    <!-- neck + collar -->
+    <path d="M89 118 L111 118 L112 142 L88 142 Z" fill="#cf966f"/>
+    <path d="M84 134 Q100 146 116 134 L118 146 Q100 158 82 146 Z" fill="#f2deae" stroke="#c99a3e" stroke-width="1.5"/>
+    <!-- pearl mala -->
+    <path d="M78 146 Q100 188 122 146" stroke="#fffaf0" stroke-width="4" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+    <!-- face -->
+    <ellipse cx="100" cy="98" rx="26" ry="31" fill="url(#skin)"/>
+    <path d="M74 90 C74 84 76 80 78 78 L78 98 C76 96 74 94 74 90 Z M126 90 C126 84 124 80 122 78 L122 98 C124 96 126 94 126 90 Z" fill="#2a1916"/>
+    <!-- safa -->
+    <path d="M70 88 C64 56 82 36 102 36 C124 36 140 54 132 88 C120 78 110 75 100 75 C88 75 78 80 70 88 Z" fill="url(#safa)"/>
+    <path d="M72 76 C86 64 116 62 131 74 M75 64 C90 52 116 52 129 62 M84 50 C96 43 112 44 122 50" stroke="#e7b450" stroke-width="2" fill="none"/>
+    <path d="M128 70 C146 82 150 108 142 132 C138 112 134 96 126 84 Z" fill="#a51d36"/>
+    <!-- kalgi -->
+    <path d="M104 50 C110 30 120 20 128 16 C124 28 116 40 106 52 Z" fill="#fff6e0" stroke="#e1a93c" stroke-width="1.2"/>
+    <circle cx="102" cy="54" r="6" fill="#e1a93c"/><circle cx="102" cy="54" r="2.6" fill="#1f7a5a"/>
+    <path d="M96 60 l-3 6 M102 61 l0 7 M108 60 l3 6" stroke="#fff1c9" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- face details -->
+    <path d="M85 98 q5.5 4.5 11 0 M104 98 q5.5 4.5 11 0" stroke="#2f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M84 90 q6 -3 12 0 M104 90 q6 -3 12 0" stroke="#2f1c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M100 79 L100 88" stroke="#c0283b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M91 112 q9 -4 18 0 q-9 1.6 -18 0 Z" fill="#2a1916"/>
+    <path d="M95 118 q5 3.5 10 0" stroke="#a5414b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

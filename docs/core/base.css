@@ -150,7 +150,20 @@ img { max-width: 100%; }
 
 /* Families */
 .families { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-.family-card { background: var(--card); border: 1px solid var(--accent-soft); border-radius: 16px; padding: 28px 20px; }
+.family-card {
+  --tint: #f6dcc0;
+  position: relative; overflow: hidden; border-radius: 18px; padding: 30px 20px 26px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 70%, var(--card)), color-mix(in srgb, var(--tint) 22%, var(--card)));
+  border: 1.5px solid color-mix(in srgb, var(--tint) 70%, var(--accent));
+  box-shadow: 0 10px 28px var(--shadow);
+}
+.family-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--tint) 30%, #c0283b), var(--accent)); }
+.fc-bride { --tint: #f7c9cf; }
+.fc-groom { --tint: #f1d79c; }
+.family-portrait {
+  display: block; width: 140px; height: 140px; margin: 0 auto 14px; border-radius: 50%;
+  border: 3px solid var(--accent); box-shadow: 0 0 0 5px var(--card), 0 0 0 6px var(--accent-line), 0 8px 20px var(--shadow);
+}
 .family-label { text-transform: uppercase; letter-spacing: .25em; font-size: .78rem; color: var(--accent); margin: 0; }
 .family-card h4 { font-size: 2.2rem; color: var(--primary); margin: .2rem 0 .6rem; line-height: 1.2; }
 .family-card p { margin: .4rem 0; }
