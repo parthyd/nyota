@@ -14,6 +14,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = path.join(ROOT, "docs");
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "site.json"), "utf8"));
+// same cache-busting version the engine uses for its stylesheets
+const ASSET_V = (fs.readFileSync(path.join(DOCS, "core", "engine.js"), "utf8").match(/const ASSET_V = "(\?v=[^"]*)"/) || [, ""])[1];
 const RESERVED = new Set(["core", "create", "i", "assets", "index.html", ".nojekyll"]);
 
 // Load the same type/theme definitions the website uses.
@@ -101,10 +103,10 @@ fs.writeFileSync(path.join(out, "index.html"), `<!doctype html>
 ${pageUrl ? `<meta property="og:url" content="${esc(pageUrl)}">\n` : ""}${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n` : ""}</head>
 <body>
 <noscript><p style="padding:24px;text-align:center">${esc(headline)} · ${esc(niceDate)} — please enable JavaScript to view this invitation.</p></noscript>
-<script src="../core/types.js"></script>
-<script src="../core/music/library.js"></script>
+<script src="../core/types.js${ASSET_V}"></script>
+<script src="../core/music/library.js${ASSET_V}"></script>
 <script>window.INVITE = ${JSON.stringify(data).replace(/</g, "\\u003c")};</script>
-<script src="../core/engine.js"></script>
+<script src="../core/engine.js${ASSET_V}"></script>
 </body>
 </html>
 `);
