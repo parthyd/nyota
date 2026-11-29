@@ -7,6 +7,7 @@
    sides:       true = events can be tagged bride/groom side
    petals:      true = falling flower petals (sender can turn them off)
    defaultMusic: library track pre-selected in the builder
+   joiner:      word between the two names (default "&")
    dayTitle:    heading over the date rings (default "The Big Day")                         */
 (function () {
   const ord = (n) => { n = +n; const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
@@ -34,6 +35,7 @@
 
   window.NYOTA_TYPES = {
     wedding: {
+      joiner: "weds",
       dayTitle: "The Wedding Day",
       petals: true, defaultMusic: "shehnai",
       label: "Wedding", icon: "wedding", desc: "All your functions — Haldi to Reception — in one invite",
@@ -60,6 +62,7 @@
     },
 
     engagement: {
+      joiner: "weds",
       dayTitle: "The Engagement Day",
       petals: true, defaultMusic: "canon",
       label: "Engagement", icon: "ring", desc: "Ring ceremony, Roka or Sagai",
@@ -76,6 +79,7 @@
     },
 
     reception: {
+      joiner: "weds",
       dayTitle: "The Reception",
       petals: true, defaultMusic: "air",
       label: "Reception", icon: "reception", desc: "A standalone wedding reception invite",

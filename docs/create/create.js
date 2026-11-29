@@ -310,7 +310,7 @@
     if (first) { document.body.classList.remove("show-preview"); first.scrollIntoView({ behavior: "smooth", block: "center" }); first.focus({ preventScroll: true }); return; }
     const d = clean();
     const link = VIEWER + "#" + (await NyotaCodec.encode(d));
-    const names = T.headline(d).filter(Boolean).join(" & ");
+    const names = T.headline(d).filter(Boolean).join(` ${T.joiner || "&"} `);
     $("#linkBox").value = link;
     $("#openBtn").href = link;
     $("#waBtn").href = "https://wa.me/?text=" + encodeURIComponent(`You're invited! 💌\n${names ? names + " — " : ""}${T.label}\n\nOpen your invitation:\n${link}`);
