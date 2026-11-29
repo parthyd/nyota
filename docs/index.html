@@ -6,10 +6,11 @@
 <title>Nyota — Digital Invitations</title>
 <meta name="description" content="Beautiful digital invitations for weddings, birthdays, griha pravesh and more. Pick a design, add your details, share one link.">
 <meta property="og:title" content="Nyota — Digital Invitations">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <meta property="og:description" content="Pick a design, add your details, share one link with all your guests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #1f1a17; --muted: #6d645d; --line: #e7dfd5; --bg: #f7f3ee; --brand: #5a1e2b; --gold: #c9a24a; }
   * { box-sizing: border-box; }
@@ -17,7 +18,21 @@
   a { color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 16px; }
   header { padding-block: 18px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 600; color: var(--brand); text-decoration: none; letter-spacing: .05em; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.3rem; font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .04em; line-height: 1; }
+  .logo img { width: 64px; height: auto; }
+  header { position: relative; z-index: 6; padding-top: 74px !important; }
+
+  /* Festive decoration: toran of mango leaves and marigolds, with strings of lights that switch on and off */
+  .decor { position: absolute; top: 0; left: 0; right: 0; height: 130px; pointer-events: none; z-index: 5; overflow: hidden; }
+  .decor svg { display: block; width: 100%; height: 130px; }
+  .bulb { animation: blink 1.5s steps(1, end) infinite; }
+  .bulb.g1 { animation-delay: -.5s; } .bulb.g2 { animation-delay: -1s; }
+  @keyframes blink { 0% { opacity: 1; } 66% { opacity: .15; } }
+  .hero { position: relative; }
+  .corner { position: absolute; bottom: -10px; width: clamp(110px, 22vw, 220px); pointer-events: none; }
+  .corner.l { left: -8px; } .corner.r { right: -8px; transform: scaleX(-1); }
+  @media (max-width: 600px) { .corner { opacity: .55; } .logo { font-size: 2rem; } .logo img { width: 52px; } }
+  @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } }
   .hero { text-align: center; padding-block: 48px 40px; }
   .hero h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; color: var(--brand); }
   .hero h1 em { font-family: "Great Vibes", cursive; font-style: normal; color: var(--gold); font-weight: 400; }
@@ -39,13 +54,15 @@
   footer { border-top: 1px solid var(--line); padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .9rem; text-align: center; }
 </style>
 </head>
-<body>
+<body style="position:relative">
+  <div class="decor" id="decor" aria-hidden="true"></div>
   <div class="wrap">
-    <header><a class="logo" href="./">Nyota</a><a href="demo/">See a full demo →</a></header>
+    <header><a class="logo" href="./"><img src="assets/logo.svg" alt="">Nyota</a><a href="demo/">See a full demo →</a></header>
 
     <section class="hero">
       <h1>Invitations your guests<br>will <em>love</em> to open</h1>
       <p>Pick a design, add your details, and share one beautiful link with everyone — with maps, calendar reminders, RSVPs and music.</p>
+      <svg class="corner l" id="cornerL" viewBox="0 0 220 160" aria-hidden="true"></svg><svg class="corner r" id="cornerR" viewBox="0 0 220 160" aria-hidden="true"></svg>
       <ol class="steps"><li><b>1</b>Choose a template</li><li><b>2</b>Fill in your details</li><li><b>3</b>Share the link</li></ol>
     </section>
 
@@ -54,6 +71,53 @@
   </div>
   <footer>© Nyota · Digital invitations made with love</footer>
 
+  <script>
+    // ---- festive decoration (drawn to fit the screen width) ----
+    const C = ["#ffd54a", "#ff5a5f", "#4cd3c2", "#ff9f1c", "#ff6fb5", "#7aa7ff"];
+    const marigold = (x, y, r, yellow) => {
+      let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="${yellow ? "#f2b21c" : "#e8790f"}"/>`;
+      for (let i = 0; i < 9; i++) s += `<ellipse cx="${x}" cy="${y - r * .5}" rx="${r * .24}" ry="${r * .45}" fill="${yellow ? "#fbd955" : "#f6a12a"}" transform="rotate(${i * 40} ${x} ${y})"/>`;
+      return s + `<circle cx="${x}" cy="${y}" r="${r * .25}" fill="#c9600a"/>`;
+    };
+    const rose = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d81b48"/><circle cx="${x}" cy="${y}" r="${r * .66}" fill="none" stroke="#9e0f33" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#9e0f33"/>`;
+    const leaf = (x, y, L, a, c) => `<path d="M0 0 Q${L / 2} ${-L * .32} ${L} 0 Q${L / 2} ${L * .32} 0 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+    function drawDecor() {
+      const W = document.documentElement.clientWidth;
+      let s = `<svg viewBox="0 0 ${W} 130" preserveAspectRatio="none"><path d="M0 4 H${W}" stroke="#7a5a2a" stroke-width="2"/>`;
+      for (let x = 6, i = 0; x < W; x += 16, i++) s += leaf(x, 4, 30, 70 + (i % 2) * 40, i % 2 ? "#3f7a3e" : "#6fa35f");
+      for (let x = 40, i = 0; x < W; x += 80, i++) {
+        const n = i % 2 ? 3 : 5;
+        s += `<line x1="${x}" y1="4" x2="${x}" y2="${16 + n * 12}" stroke="#7a5a2a" stroke-width="1"/>`;
+        for (let k = 0; k < n; k++) s += k % 3 === 2 ? rose(x, 20 + k * 12, 5.5) : marigold(x, 20 + k * 12, 6, k % 2);
+      }
+      const span = W < 600 ? 130 : 200;
+      let bulbs = 0;
+      for (let x0 = -span / 2; x0 < W; x0 += span) {
+        const x1 = x0 + span, cy = 52;
+        s += `<path d="M${x0} 10 Q${x0 + span / 2} ${cy * 2 - 10} ${x1} 10" fill="none" stroke="#2a1d18" stroke-width="1.6"/>`;
+        const n = Math.round(span / 24);
+        for (let k = 1; k < n; k++) {
+          const t = k / n, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + span / 2) + t * t * x1;
+          const y = (1 - t) * (1 - t) * 10 + 2 * (1 - t) * t * (cy * 2 - 10) + t * t * 10;
+          const c = C[bulbs % C.length];
+          s += `<rect x="${x - 2.5}" y="${y}" width="5" height="5" fill="#3a2a20"/>`;
+          s += `<g class="bulb g${bulbs % 3}"><circle cx="${x}" cy="${y + 11}" r="13" fill="${c}" opacity=".28"/><ellipse cx="${x}" cy="${y + 11}" rx="5" ry="7" fill="${c}"/><ellipse cx="${x - 1.5}" cy="${y + 9}" rx="1.5" ry="2.5" fill="#fff" opacity=".7"/></g>`;
+          bulbs++;
+        }
+      }
+      document.getElementById("decor").innerHTML = s + "</svg>";
+    }
+    function drawCorners() {
+      let s = "";
+      [[20, 150, 90, -60, "#3f7a3e"], [50, 150, 80, -95, "#6fa35f"], [90, 152, 70, -40, "#3f7a3e"], [10, 120, 70, -20, "#6fa35f"]].forEach((l) => (s += leaf(...l)));
+      [[40, 128, 22, 0], [86, 136, 18, 1], [128, 146, 15, 0], [20, 96, 14, 1]].forEach(([x, y, r, yl]) => (s += marigold(x, y, r, yl)));
+      [[64, 108, 13], [108, 120, 11], [158, 150, 9]].forEach(([x, y, r]) => (s += rose(x, y, r)));
+      [[150, 128], [36, 74], [176, 138]].forEach(([x, y]) => (s += `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff8ea" stroke="#e9d9b5"/>`));
+      document.getElementById("cornerL").innerHTML = s; document.getElementById("cornerR").innerHTML = s;
+    }
+    drawDecor(); drawCorners();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
+  </script>
   <script src="core/types.js"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
