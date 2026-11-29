@@ -26,6 +26,7 @@
     gulmahal: { label: "Gulmahal", desc: "Blush palace, lotuses & couple", swatch: ["#ecbdb7", "#7c9f7f", "#8f3d50"] },
     taj:      { label: "Taj",      desc: "Blue & gold balloons, crown & cake", swatch: ["#2c568f", "#d9b25a", "#fdf6ee"] },
     teddy:    { label: "Teddy",    desc: "My 1st Birthday — teddy & clouds",   swatch: ["#6f9fd8", "#d9a83a", "#f6f9fd"] },
+    mamta:    { label: "Mamta",    desc: "Ganesha, roses & the parents-to-be", swatch: ["#8c1d2a", "#c99a3e", "#fdf3ec"] },
   };
 
   window.NYOTA_TYPES = {
@@ -175,7 +176,7 @@
     },
     babyShower: {
       label: "Godh Bharai", icon: "baby", desc: "Baby shower for the mother-to-be",
-      theme: "bubbles", themes: ["bubbles", "maharani"],
+      theme: "mamta", themes: ["mamta", "bubbles", "maharani"],
       people: [{ key: "mom", label: "Mother-to-be" }, { key: "dad", label: "Father-to-be (optional)" }], personFields: ["name"],
       extras: [{ key: "dress", label: "Dress code / theme (optional)", placeholder: "Pastels" }],
       hostsLabel: "Hosted by",

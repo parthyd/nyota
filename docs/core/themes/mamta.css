@@ -1,0 +1,31 @@
+/* Theme: Mamta — Godh Bharai: Ganesha, pink roses, hanging lamps, gold pillars, the parents-to-be on a sofa.
+   Artwork: ./mamta/panel.webp, the owner's own illustration (sample text removed so each invite shows its own). */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap");
+:root {
+  --primary: #8c1d2a; --accent: #c99a3e; --accent-text: #9a6a22; --accent-soft: #f0dccf;
+  --accent-line: rgba(201,154,62,.5); --accent-shadow: rgba(140,29,42,.25);
+  --accent-grad: linear-gradient(135deg, #d4a94e, #b0852f);
+  --paper: #fdf3ec; --card: #ffffff; --card-glass: transparent;
+  --ink: #4a2a2a; --muted: #7a5a55; --shadow: rgba(140,29,42,.08); --on-dark-soft: #f8dcc8;
+  --dark-bg: linear-gradient(160deg, #b0485a, #7a1a28); --hero-bg: #f6e2d6;
+  --serif: "Cormorant Garamond", Georgia, serif; --script: "Great Vibes", "Brush Script MT", cursive;
+}
+.hero { padding: 0; background: radial-gradient(circle at 50% 30%, #fff5ee, #f1d6c8); }
+.frame {
+  --pw: min(100vw, calc(100vh * 9 / 16)); --pw: min(100vw, calc(100svh * 9 / 16));
+  width: var(--pw); height: calc(var(--pw) * 16 / 9); max-width: none; min-height: 0; border: 0; outline: 0; border-radius: 0;
+  background: url("mamta/panel.webp") center / 100% 100% no-repeat;
+  padding: calc(var(--pw) * 19 / 100) calc(var(--pw) * 19 / 100) calc(var(--pw) * 77 / 100);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.frame > * { margin: 0 !important; }
+.blessing { font-size: calc(var(--pw) * 3.2 / 100); letter-spacing: .06em; color: var(--primary); }
+.tagline { font-size: calc(var(--pw) * 3.7 / 100); line-height: 1.3; color: var(--primary); font-style: normal; margin-top: calc(var(--pw) * 1.2 / 100) !important; }
+.names { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0 calc(var(--pw) * 2 / 100); font-size: calc(var(--pw) * 10.5 / 100); line-height: 1.15; margin-top: calc(var(--pw) * 1 / 100) !important; }
+.amp { font-size: .55em; align-self: center; }
+.sub { font-size: calc(var(--pw) * 3.9 / 100); color: var(--primary); }
+.hosts { font-size: calc(var(--pw) * 3.3 / 100); margin-top: calc(var(--pw) * 1 / 100) !important; }
+.divider { margin: calc(var(--pw) * 1.2 / 100) auto !important; max-width: calc(var(--pw) * 36 / 100); }
+.hero-date { font-size: calc(var(--pw) * 4.5 / 100); letter-spacing: .04em; }
+.frame .muted, .dress { font-size: calc(var(--pw) * 3.5 / 100); color: var(--primary); }
+.scroll-hint { display: none; }
