@@ -188,6 +188,7 @@ img { max-width: 100%; }
 /* Gallery */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
 .photo { padding: 0; border: 0; cursor: zoom-in; border-radius: 10px; overflow: hidden; aspect-ratio: 1; background: var(--accent-soft); }
+.photo-slot { display: grid; place-items: center; cursor: default; border: 2px dashed var(--accent-line); background: color-mix(in srgb, var(--accent-soft) 50%, transparent); font-size: 1.8rem; opacity: .8; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
 .photo:hover img { transform: scale(1.05); }
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.9); display: grid; place-items: center; padding: 16px; }

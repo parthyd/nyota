@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29n";
+  const ASSET_V = "?v=2026-11-29o";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -229,6 +229,13 @@
           <button data-side="all">All events</button><button data-side="bride">Bride's side</button><button data-side="groom">Groom's side</button>
         </div>` : ""}
         <div class="events timeline">${events.map(eventCard).join("")}</div>
+      </section>` : ""}
+
+      ${!photos.length && D.wantsPhotos && opts.preview ? `
+      <section class="section reveal">
+        <h3 class="section-title">Our Moments</h3>
+        <p class="muted">Your photos will appear here — email them to us and we'll add them.</p>
+        <div class="gallery">${Array.from({ length: 6 }, () => `<div class="photo photo-slot"><span>📷</span></div>`).join("")}</div>
       </section>` : ""}
 
       ${photos.length ? `

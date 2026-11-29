@@ -51,6 +51,17 @@
   .body strong { font-size: 1.05rem; }
   .body span { color: var(--muted); font-size: .9rem; }
   .body .go { margin-top: 8px; color: var(--brand); font-weight: 600; font-size: .92rem; }
+  .custom { position: relative; margin: 56px 0 40px; padding: 44px 24px; text-align: center; border-radius: 24px; color: #fff8ee;
+    background: radial-gradient(circle at 20% 0%, #8a2f43, transparent 60%), linear-gradient(135deg, #5a1e2b, #3e1420); box-shadow: 0 18px 40px rgba(90,30,43,.25); overflow: hidden; }
+  .custom::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(233,201,122,.5); border-radius: 18px; pointer-events: none; }
+  .custom-kicker { text-transform: uppercase; letter-spacing: .3em; font-size: .78rem; color: var(--gold); margin: 0 0 8px; }
+  .custom h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 600; margin: 0 0 12px; line-height: 1.15; }
+  .custom h2 em { font-family: "Great Vibes", cursive; font-style: normal; font-weight: 400; color: #f1d58a; }
+  .custom p { max-width: 52ch; margin: 0 auto 10px; color: #f3e6d8; line-height: 1.6; }
+  .custom .price { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.6rem; font-weight: 700; color: #f1d58a; margin: 14px auto 16px; }
+  .custom-btn { position: relative; display: inline-block; padding: 14px 30px; border-radius: 999px; background: linear-gradient(180deg, #f3d98f, #d8ad4d); color: #3e1420; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .custom-btn:hover { filter: brightness(1.05); }
+  .custom .custom-mail { margin-top: 12px; font-size: .9rem; color: #e7cfa6; }
   footer { border-top: 1px solid var(--line); padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .9rem; text-align: center; }
 </style>
 </head>
@@ -68,6 +79,15 @@
 
     <h2>Choose your invitation</h2>
     <div class="grid" id="grid"></div>
+
+    <section class="custom">
+      <p class="custom-kicker">Something truly yours</p>
+      <h2>Get your <em>personalised</em> invitation website</h2>
+      <p>A one-of-a-kind invitation website designed just for you, with beautiful animations, your photos, your story and your music.</p>
+      <p class="price">₹1499</p>
+      <a class="custom-btn" id="customMail" href="mailto:rao099254@gmail.com">✉️ Just mail us</a>
+      <p class="custom-mail">rao099254@gmail.com</p>
+    </section>
   </div>
   <footer>© Nyota · Digital invitations made with love</footer>
 
@@ -139,7 +159,7 @@
     drawDecor(); drawCorners();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
   </script>
-  <script src="core/types.js?v=2026-11-29n"></script>
+  <script src="core/types.js?v=2026-11-29o"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
     const iso = (d) => d.toISOString().slice(0, 10);
@@ -165,12 +185,16 @@
       a.innerHTML = `
         <div class="thumb"><iframe tabindex="-1" aria-hidden="true" loading="lazy" title=""></iframe></div>
         <div class="body"><strong></strong><span></span><span class="go">Create →</span></div>`;
-      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29n#j" + previewHash(key, t);
+      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29o#j" + previewHash(key, t);
       a.querySelector("strong").textContent = t.label;
       a.querySelector(".body span").textContent = t.desc;
       grid.append(a);
       fit.observe(a.querySelector(".thumb"));
     }
   </script>
+<script>
+  document.getElementById("customMail").href = "mailto:rao099254@gmail.com?subject=" + encodeURIComponent("Personalised invitation website (₹1499)") +
+    "&body=" + encodeURIComponent("Hi Nyota,\n\nI'd like a personalised invitation website.\n\nOccasion:\nNames:\nEvent date:\nCity:\nAnything special you'd like:\n\nThank you!");
+</script>
 </body>
 </html>
