@@ -277,7 +277,7 @@ img { max-width: 100%; }
   background: radial-gradient(circle, #fffdf8 60%, #f6ecd8); border: 3px solid var(--accent);
   outline: 1px solid var(--accent-line); outline-offset: 6px; box-shadow: 0 10px 30px var(--shadow);
 }
-.medallion .script { font-size: 1.75rem; line-height: 1.2; }
+.remember { font-size: clamp(2rem, 8vw, 2.6rem); color: var(--accent); margin: 0 0 .2rem; line-height: 1.2; }
 .medallion svg { width: 70px; height: 70px; color: var(--accent); }
 .day-title { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 9vw, 3.2rem); color: var(--primary); margin: 0 0 1.4rem; }
 .date-big { margin: 0 0 1.2rem; }
