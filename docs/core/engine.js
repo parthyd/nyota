@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29s";
+  const ASSET_V = "?v=2026-11-30a";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -272,22 +272,6 @@
         <a class="btn btn-gold" href="${esc(mainDir)}" target="_blank" rel="noopener">Get Directions</a>
       </section>` : ""}
 
-      ${D.rsvp && /^\d{10,15}$/.test(D.rsvp.whatsapp || "") ? `
-      <section class="section reveal" id="rsvp">
-        <h3 class="section-title">Will You Join Us?</h3>
-        ${isDate(D.rsvp.deadline) ? `<p class="muted">Kindly reply by <strong>${esc(fmtLong(toDate(D.rsvp.deadline)))}</strong></p>` : ""}
-        <form id="rsvpForm" class="rsvp-form">
-          <label>Your name<input name="gname" required maxlength="80" placeholder="Full name"></label>
-          <fieldset class="choice"><legend>Will you attend?</legend>
-            <label><input type="radio" name="attend" value="yes" checked> Joyfully accept</label>
-            <label><input type="radio" name="attend" value="no"> Regretfully decline</label>
-          </fieldset>
-          <label class="guests-field">Number of guests<input name="guests" type="number" min="1" max="20" value="1"></label>
-          <label>A note (optional)<textarea name="note" rows="3" maxlength="600" placeholder="Your wishes…"></textarea></label>
-          <button type="submit" class="btn btn-gold">Send Reply on WhatsApp</button>
-        </form>
-      </section>` : ""}
-
       <footer class="footer">
         <div class="ornament" aria-hidden="true">❦</div>
         <p class="closing">${esc(D.closing || "Your presence will make our celebration complete.")}</p>
@@ -393,23 +377,6 @@
       if (e.key === "ArrowLeft") show(cur - 1);
       if (e.key === "ArrowRight") show(cur + 1);
     });
-
-    // RSVP → WhatsApp
-    const form = $("#rsvpForm");
-    if (form) {
-      const f = form.elements;
-      form.addEventListener("change", () => ($(".guests-field").hidden = f["attend"].value === "no"));
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const yes = f["attend"].value === "yes";
-        let msg = `*RSVP — ${T.calTitle(headText, D)}*\n\nName: ${f["gname"].value.trim()}`;
-        msg += `\nResponse: ${yes ? "Joyfully accepting 🎉" : "Regretfully declining"}`;
-        if (yes) msg += `\nGuests: ${f["guests"].value}`;
-        if (side !== "all") msg += `\nSide: ${side === "bride" ? "Bride" : "Groom"}`;
-        if (f["note"].value.trim()) msg += `\nNote: ${f["note"].value.trim()}`;
-        window.open(`https://wa.me/${D.rsvp.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-      });
-    }
   };
 
   // Built pages (tools/new-invite.mjs) embed their data as window.INVITE.

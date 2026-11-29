@@ -25,7 +25,7 @@
       date, time: T.defaultTime || "19:00",
       venue: { name: "", address: "", city: "" },
       blessing: T.blessing, tagline: T.tagline, closing: "", hashtag: "",
-      rsvp: { whatsapp: "", deadline: "" }, music: T.defaultMusic || "",
+      music: T.defaultMusic || "",
       events: (S.events || []).map((e) => ({ name: e.name, date: shift(date, e.day || 0), time: e.time, venue: "", side: e.side || "both" })),
     };
     (T.people || []).forEach((p) => (d.people[p.key] = { name: "", fullName: "", parents: "", grandparents: "" }));
@@ -250,13 +250,6 @@
     s.append(field("Hashtag (optional)", "hashtag", { placeholder: "e.g. #PoojaWedsVihaan" }));
   }
 
-  // RSVP
-  {
-    const s = section("RSVP on WhatsApp (optional)", "Guests' replies come straight to this WhatsApp number.");
-    s.append(field("WhatsApp number with country code", "rsvp.whatsapp", { type: "tel", inputmode: "tel", placeholder: "91 98765 43210", transform: (v) => v.replace(/\D/g, "") }));
-    s.append(field("Reply by (optional)", "rsvp.deadline", { type: "date" }));
-  }
-
   // Photos: customers email them to us and we add them to the "Our Moments" gallery
   const photoMail = (link) => {
     const d = clean();
@@ -353,6 +346,7 @@
     d.events = (d.events || []).filter((e) => e.name && e.name.trim()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
     if (!T.events) delete d.events;
     delete d.musicUrlInput;
+    delete d.rsvp;   // RSVP was removed; old drafts may still hold it
     if (d.venue) { delete d.venue.confirmed; delete d.venue.wantsLink; }
     (d.events || []).forEach((e) => delete e.mapUrlInput);   // what the sender typed; only the converted musicUrl goes in the link
     if (d.musicUrl) delete d.music;
