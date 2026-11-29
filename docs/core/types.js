@@ -7,6 +7,7 @@
    sides:       true = events can be tagged bride/groom side
    petals:      true = falling flower petals (sender can turn them off)
    defaultMusic: library track pre-selected in the builder
+   dhol:        show the animated dhol player section
    joiner:      word between the two names (default "&")
    dayTitle:    heading over the date rings (default "The Big Day")                         */
 (function () {
@@ -35,6 +36,7 @@
 
   window.NYOTA_TYPES = {
     wedding: {
+      dhol: true,
       joiner: "weds",
       dayTitle: "The Wedding Day",
       petals: true, defaultMusic: "shehnai",
@@ -62,6 +64,7 @@
     },
 
     engagement: {
+      dhol: true,
       joiner: "weds",
       dayTitle: "The Engagement Day",
       petals: true, defaultMusic: "canon",
@@ -79,6 +82,7 @@
     },
 
     reception: {
+      dhol: true,
       joiner: "weds",
       dayTitle: "The Reception",
       petals: true, defaultMusic: "air",
@@ -281,6 +285,7 @@
     },
 
     festive: {
+      dhol: true,
       label: "Festive Party", icon: "diya", desc: "Diwali, Holi, Eid, Christmas or New Year",
       theme: "deepotsav", themes: ["deepotsav", "confetti", "maharani"],
       people: [], personFields: [],

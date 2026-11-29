@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29p";
+  const ASSET_V = "?v=2026-11-29q";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -201,6 +201,16 @@
         <h3 class="day-title">${esc(T.dayTitle || "The Big Day")}</h3>
         <p class="date-big"><span>${main.getDate()} ${esc(main.toLocaleDateString("en-IN", { month: "long" }))} ${main.getFullYear()}</span></p>
         <p class="muted">${esc(main.toLocaleDateString("en-IN", { weekday: "long" }))} · ${esc(fmtTime(main))} onwards</p>
+      </section>` : ""}
+
+      ${T.dhol ? `
+      <section class="section reveal dhol-scene" aria-label="A dhol player celebrating">
+        <p class="remember">Dhol baje, shehnai baje</p>
+        <h3 class="section-title">Let the Celebrations Begin!</h3>
+        <div class="dhol-stage">
+          <span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span><span class="note n4">♬</span><span class="note n5">♫</span>
+          <img class="dholi" src="${CORE}art/dhol.svg" alt="">
+        </div>
       </section>` : ""}
 
       ${main ? `
