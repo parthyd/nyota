@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29f";
+  const ASSET_V = "?v=2026-11-29g";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -157,7 +157,7 @@
     document.body.innerHTML = `
     ${opts.preview ? "" : `
     <section id="cover" class="cover">
-      <div class="curtain curtain-l" aria-hidden="true"></div><div class="curtain curtain-r" aria-hidden="true"></div><div class="valance" aria-hidden="true"></div>
+      <div class="curtain curtain-l" aria-hidden="true"></div><div class="curtain curtain-r" aria-hidden="true"></div><div class="valance" aria-hidden="true"></div><div class="rope rope-l" aria-hidden="true"></div><div class="rope rope-r" aria-hidden="true"></div>
       <div class="cover-inner">
         <p class="cover-small">${esc(T.cover)}</p>
         <div class="ornament" aria-hidden="true">❦</div>
@@ -344,7 +344,7 @@
       $("#cover").classList.add("open");
       document.body.classList.remove("locked");
       if (audio) { mBtn.hidden = false; audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); }
-      setTimeout(() => ($("#cover").hidden = true), 2300);
+      setTimeout(() => ($("#cover").hidden = true), 3700);
     });
 
     // reveal
