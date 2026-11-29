@@ -102,7 +102,7 @@
 
     <section class="hero">
       <h1>Invitations your guests<br>will <em>love</em> to open</h1>
-      <p>Pick a design, add your details, and share one beautiful link with everyone — with maps, calendar reminders, RSVPs and music.</p>
+      <p>Pick a design, add your details, and share one beautiful link with everyone — with maps, calendar reminders, music and beautiful animations.</p>
       <svg class="corner l" id="cornerL" viewBox="0 0 220 160" aria-hidden="true"></svg><svg class="corner r" id="cornerR" viewBox="0 0 220 160" aria-hidden="true"></svg>
       <ol class="steps">
         <li><i>▶</i><b>1</b><span>View demo</span></li>
@@ -194,7 +194,7 @@
     drawDecor(); drawCorners();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawDecor, 150); });
   </script>
-  <script src="core/types.js?v=2026-11-29s"></script>
+  <script src="core/types.js?v=2026-11-30a"></script>
   <script>
     // A live, scaled-down preview of each invitation, built from the type's sample details.
     const iso = (d) => d.toISOString().slice(0, 10);
@@ -237,7 +237,7 @@
       a.querySelector(".thumb").href = demo;
       a.querySelector(".btn-demo").href = demo;
       a.querySelector(".btn-buy").href = "create/?type=" + key;
-      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-29s#j" + previewHash(key, t);
+      a.querySelector("iframe").src = "i/?preview=1&v=2026-11-30a#j" + previewHash(key, t);
       a.querySelector("strong").textContent = t.label;
       a.querySelector(".body span").textContent = t.desc;
       grid.append(a);
