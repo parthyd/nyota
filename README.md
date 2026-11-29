@@ -86,3 +86,9 @@ cd docs && python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Updating designs
+
+GitHub Pages lets browsers cache files for 10 minutes. When you change a theme's CSS or artwork:
+- bump `ASSET_V` in `docs/core/engine.js`, so invitations load the new styles
+- give new artwork a new file name, and keep the old file for a day, so browsers still showing the old CSS don't get a blank background
