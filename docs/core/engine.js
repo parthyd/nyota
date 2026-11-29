@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-29m";
+  const ASSET_V = "?v=2026-11-29n";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -127,7 +127,9 @@
 
     const personCard = (p) => {
       const x = D.people[p.key];
-      return `<div class="family-card">
+      const portrait = p.key === "bride" || p.key === "groom";
+      return `<div class="family-card fc-${esc(p.key)}">
+        ${portrait ? `<img class="family-portrait" src="${CORE}art/people/${p.key}.svg" alt="" loading="lazy">` : ""}
         <p class="family-label">The ${esc(p.label)}</p>
         <h4 class="script">${esc(x.fullName || x.name)}</h4>
         ${x.parents ? `<p>${esc(p.relation || "Child of")}<br><strong>${esc(x.parents)}</strong></p>` : ""}
