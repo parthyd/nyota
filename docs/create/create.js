@@ -1,10 +1,51 @@
-(function () {
+(async function () {
   const TYPES = window.NYOTA_TYPES, THEMES = window.NYOTA_THEMES, MUSIC = window.NYOTA_MUSIC || [];
   const params = new URLSearchParams(location.search);
   const type = TYPES[params.get("type")] ? params.get("type") : "wedding";
   const T = TYPES[type];
   const VIEWER = new URL("../i/", location.href).href;
   const DRAFT_KEY = "nyota-draft-" + type;
+  // ---------- payment gate ----------
+  // The editor opens only with the access code SuperProfile gives buyers after payment
+  // (it arrives as ?k=CODE on the redirect, or the buyer types it). Only its SHA-256 is stored here.
+  // To change the code: update ACCESS_HASH and the ?k= in the SuperProfile redirect + delivery link.
+  const ACCESS_HASH = "323fbf622c5dec429c4c20367753b6eaf9f0f4a4999df45c06a0d2773d206dd6";
+  const PAY_URL = "https://superprofile.bio/vp/product-6b0c718588ca500007fdb985";
+  const ACCESS_KEY = "nyota-access";
+  const sha256 = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const okCode = async (c) => { c = String(c || "").trim().toUpperCase(); try { return !!c && (await sha256(c)) === ACCESS_HASH; } catch (e) { return false; } };
+  let justPaid = false;
+  {
+    const fromLink = params.get("k");
+    let saved = ""; try { saved = localStorage.getItem(ACCESS_KEY) || ""; } catch (e) {}
+    if (fromLink) {   // keep the code out of the address bar so it isn't shared by accident
+      params.delete("k"); history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : ""));
+    }
+    if (fromLink && (await okCode(fromLink))) { justPaid = true; try { localStorage.setItem(ACCESS_KEY, fromLink.trim().toUpperCase()); } catch (e) {} }
+    else if (!(await okCode(saved))) {
+      document.body.classList.add("gated");
+      const msg = document.createElement("p"); msg.className = "hint";
+      const input = Object.assign(document.createElement("input"), { placeholder: "Access code", autocomplete: "off", maxLength: 40 });
+      const btn = Object.assign(document.createElement("button"), { type: "submit", className: "btn primary", textContent: "Unlock" });
+      const f = document.createElement("form"); f.className = "code-form"; f.append(input, btn);
+      f.onsubmit = async (e) => {
+        e.preventDefault();
+        if (await okCode(input.value)) { try { localStorage.setItem(ACCESS_KEY, input.value.trim().toUpperCase()); } catch (er) {} location.reload(); }
+        else { msg.textContent = "That code doesn't match. Check your SuperProfile purchase, or email rao099254@gmail.com."; msg.classList.add("bad"); }
+      };
+      const card = document.createElement("section"); card.className = "lock-card";
+      card.innerHTML = `<div class="lock-icon">🔒</div><h1>The editor opens after payment</h1>
+        <p>Pay ₹499 once and you'll land right here to add your names, dates, venue, music and photos. We then send your finished, personalised invitation within 24 hours.</p>
+        <div class="lock-actions"><a class="btn primary big" target="_blank" rel="noopener">Pay ₹499</a><a class="btn ghost" href="../">View live demos</a></div>
+        <p class="small lock-already">Already paid? Enter the access code from your SuperProfile purchase:</p>`;
+      card.querySelector(".lock-actions a").href = PAY_URL;
+      card.append(f, msg);
+      document.querySelector(".layout").replaceWith(card);
+      document.getElementById("previewToggle").hidden = true;
+      return;
+    }
+  }
+
   const GMAPS = /^https:\/\/((www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)\S*$/i;
   const PHOTO_EMAIL = "rao099254@gmail.com";   // where customers email photos for "Our Moments"
   const $ = (s, r = document) => r.querySelector(s);
@@ -87,14 +128,11 @@
   const form = $("#form");
   $("#crumb").textContent = `Create · ${T.label}`;
 
-  // Payment note: SuperProfile sends buyers here with ?paid=1
-  {
-    const paid = params.has("paid");
-    const note = el("div", { class: "pay-note" + (paid ? " paid" : "") });
-    if (paid) note.append(el("strong", { text: "🎉 Payment received — thank you!" }), el("span", { text: " Fill in your details below, tap “Get my invitation link”, and email that link to rao099254@gmail.com. Your personalised invitation arrives within 24 hours." }));
-    else note.append(el("span", { text: "Design and preview for free. When you're happy, " }), el("a", { href: "https://superprofile.bio/vp/product-6b0c718588ca500007fdb985", target: "_blank", rel: "noopener", text: "pay ₹499" }), el("span", { text: " and we'll make it your personalised invitation." }));
-    form.append(note);
-  }
+  // Thank-you note right after payment
+  if (justPaid) form.append(el("div", { class: "pay-note paid" }, [
+    el("strong", { text: "🎉 Payment received — thank you!" }),
+    el("span", { text: " Fill in your details below and tap “Send my details”. Your personalised invitation arrives within 24 hours." }),
+  ]));
 
   // Template + theme
   {
@@ -342,7 +380,7 @@
 
   // Submit
   form.append(el("div", { class: "submit" }, [
-    el("button", { type: "submit", class: "btn primary big", text: "Get my invitation link" }),
+    el("button", { type: "submit", class: "btn primary big", text: "Send my details" }),
     el("button", { type: "button", class: "btn ghost", text: "Start over", onclick: (e) => {
       if (form.dataset.confirm !== "1") { form.dataset.confirm = "1"; e.target.textContent = "Tap again to clear everything"; return; }
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} location.reload();
@@ -408,7 +446,7 @@
     const names = T.headline(d).filter(Boolean).join(` ${T.joiner || "&"} `);
     $("#linkBox").value = link;
     $("#openBtn").href = link;
-    $("#waBtn").href = "https://wa.me/?text=" + encodeURIComponent(`You're invited! 💌\n${names ? names + " — " : ""}${T.label}\n\nOpen your invitation:\n${link}`);
+    $("#sendBtn").href = `mailto:rao099254@gmail.com?subject=${encodeURIComponent(`Invitation details: ${names || T.label}`)}&body=${encodeURIComponent(`Hi Nyota,\n\nHere are my invitation details (${T.label}${names ? ", " + names : ""}):\n${link}\n\n${d.wantsPhotos ? "I'm attaching my photos for the “Our Moments” gallery.\n\n" : ""}Thank you!`)}`;
     $("#photoNote").hidden = !d.wantsPhotos;
     $("#photoMailBtn").href = photoMail(link);
     $("#copyBtn").textContent = "Copy link";

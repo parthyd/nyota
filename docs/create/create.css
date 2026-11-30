@@ -105,3 +105,13 @@ body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans
 .pay-note { padding: 14px 16px; border-radius: 14px; background: #fdf3e6; border: 1px solid #e3c79a; line-height: 1.5; }
 .pay-note.paid { background: #f0f8f1; border-color: #9cc9a3; }
 .pay-note a { color: var(--brand, #5a1e2b); font-weight: 700; }
+.lock-card { max-width: 520px; margin: 48px auto; padding: 32px 24px; background: #fff; border: 1px solid var(--line); border-radius: 20px; text-align: center; box-shadow: 0 14px 34px rgba(90,30,43,.08); }
+.lock-card h1 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--brand); font-size: 2rem; margin: 6px 0 10px; }
+.lock-card p { color: var(--muted); line-height: 1.6; }
+.lock-icon { font-size: 2.4rem; }
+.lock-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 6px; }
+.lock-actions .btn, .sheet-actions .btn { text-decoration: none; }
+.lock-already { margin-top: 22px; }
+.code-form { display: flex; gap: 8px; justify-content: center; }
+.code-form input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; width: 180px; text-transform: uppercase; letter-spacing: .1em; }
+@media (max-width: 480px) { .lock-card { margin: 20px 12px; } }

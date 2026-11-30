@@ -20,10 +20,10 @@
 </head>
 <body>
 <div class="msg" id="loading">Opening your invitation…</div>
-<script src="../core/types.js?v=2026-11-30b"></script>
-<script src="../core/music/library.js?v=2026-11-30b"></script>
-<script src="../core/codec.js?v=2026-11-30b"></script>
-<script src="../core/engine.js?v=2026-11-30b"></script>
+<script src="../core/types.js?v=2026-11-30c"></script>
+<script src="../core/music/library.js?v=2026-11-30c"></script>
+<script src="../core/codec.js?v=2026-11-30c"></script>
+<script src="../core/engine.js?v=2026-11-30c"></script>
 <script>
 (async function () {
   const hash = location.hash.slice(1);
@@ -31,7 +31,8 @@
   if (!hash) return fail("This invitation link is incomplete. Please ask the sender to share it again.");
   try {
     const data = await NyotaCodec.decode(hash);
-    await NyotaRender(data, { trusted: false, preview: new URLSearchParams(location.search).has("preview") });
+    const q = new URLSearchParams(location.search);
+    await NyotaRender(data, { trusted: false, preview: q.has("preview"), demo: q.has("demo") });
     if (new URLSearchParams(location.search).has("demo")) {
       const bar = document.createElement("div");
       bar.className = "demo-bar";

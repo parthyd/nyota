@@ -78,7 +78,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-30b";
+  const ASSET_V = "?v=2026-11-30c";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -291,6 +291,13 @@
 
     document.title = `${headText} — ${T.label} Invitation`;
     if (!opts.preview) document.body.classList.add("locked");
+    // Links made in the builder are previews: the final invitation is built by Nyota (trusted, no mark).
+    if (!opts.trusted && window.top === window.self) {
+      const wm = document.createElement("div");
+      wm.className = "nyota-wm"; wm.setAttribute("aria-hidden", "true");
+      wm.innerHTML = `<div class="wm-ribbon">${opts.demo ? "LIVE DEMO · sample details" : "PREVIEW · not the final invitation"}</div>`;
+      document.body.append(wm);
+    }
     document.body.style.visibility = "";
 
     // countdown
