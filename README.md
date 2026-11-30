@@ -9,7 +9,7 @@ The whole site is static, so GitHub Pages can host it for free. Everything lives
 | Page | Path | What it does |
 |---|---|---|
 | Home | `docs/index.html` | Gallery of invitation templates |
-| Builder | `docs/create/?type=wedding` | A form with a live phone preview. "Get my invitation link" creates the link |
+| Builder | `docs/create/?type=wedding` | Opens only with the paid access code (`?k=CODE` from SuperProfile, hash in `create.js`). "Send my details" emails the customer's preview link to Nyota |
 | Invitation | `docs/i/#…` | Shows the invitation. All the details are packed into the link after `#` |
 | Premium | `docs/<slug>/` | Hand-built invitation with a short link, photos and custom music (see below) |
 
@@ -97,3 +97,10 @@ Then open http://localhost:8000.
 GitHub Pages lets browsers cache files for 10 minutes. When you change a theme's CSS or artwork:
 - bump `ASSET_V` in `docs/core/engine.js` and the matching `?v=` on the script tags in `docs/index.html`, `docs/i/index.html` and `docs/create/index.html`. Premium pages pick it up when rebuilt
 - give new artwork a new file name, and keep the old file for a day, so browsers still showing the old CSS don't get a blank background
+
+## Payment gate
+
+- The ₹499 SuperProfile page redirects buyers to `create/?k=<ACCESS CODE>`. The builder stores only the code's SHA-256 (`ACCESS_HASH` in `docs/create/create.js`). The code itself is never committed.
+- Links made in the builder (`/i/#…`) always show a "PREVIEW" watermark. Final invitations built with `tools/new-invite.mjs` are trusted and show no watermark.
+- To change a leaked code: pick a new one, put its SHA-256 in `ACCESS_HASH`, and update the `?k=` in the SuperProfile redirect URL and delivery link.
+
