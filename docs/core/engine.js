@@ -21,9 +21,13 @@
     const [hh, mm] = (/^\d{1,2}:\d{2}$/.test(time || "") ? time : "00:00").split(":").map(Number);
     return new Date(y, m - 1, d, hh, mm);
   };
-  const fmtLong = (dt) => dt.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const fmtShort = (dt) => dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
-  const fmtDate = (dt) => dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  // 1st, 2nd, 3rd, 4th … 11th, 12th, 13th … 21st, 22nd, 23rd … 31st
+  const ordSuffix = (n) => (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const ord = (n) => n + ordSuffix(n);
+  const part = (dt, o) => dt.toLocaleDateString("en-IN", o);
+  const fmtLong = (dt) => `${part(dt, { weekday: "long" })}, ${ord(dt.getDate())} ${part(dt, { month: "long" })} ${dt.getFullYear()}`;
+  const fmtShort = (dt) => `${part(dt, { weekday: "short" })}, ${ord(dt.getDate())} ${part(dt, { month: "short" })}`;
+  const fmtDate = (dt) => `${ord(dt.getDate())} ${part(dt, { month: "long" })} ${dt.getFullYear()}`;
   const fmtTime = (dt) => dt.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }).toUpperCase();
   const dirUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -78,7 +82,7 @@
   };
 
   // Bump ASSET_V whenever theme CSS or artwork changes, so browsers fetch fresh styles instead of a cached copy.
-  const ASSET_V = "?v=2026-11-30c";
+  const ASSET_V = "?v=2026-11-30d";
 
   // ---------- stylesheet loading (avoid unstyled flash) ----------
   const loadCss = (id, href) =>
@@ -206,7 +210,7 @@
       <section class="section reveal day">
         <p class="remember">A Date to Remember</p>
         <h3 class="day-title">${esc(T.dayTitle || "The Big Day")}</h3>
-        <p class="date-big"><span>${main.getDate()} ${esc(main.toLocaleDateString("en-IN", { month: "long" }))} ${main.getFullYear()}</span></p>
+        <p class="date-big"><span>${main.getDate()}<sup>${ordSuffix(main.getDate())}</sup> ${esc(main.toLocaleDateString("en-IN", { month: "long" }))} ${main.getFullYear()}</span></p>
         <p class="muted">${esc(main.toLocaleDateString("en-IN", { weekday: "long" }))} · ${esc(fmtTime(main))} onwards</p>
       </section>` : ""}
 
