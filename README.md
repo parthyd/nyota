@@ -104,3 +104,14 @@ GitHub Pages lets browsers cache files for 10 minutes. When you change a theme's
 - Links made in the builder (`/i/#…`) always show a "PREVIEW" watermark. Final invitations built with `tools/new-invite.mjs` are trusted and show no watermark.
 - To change a leaked code: pick a new one, put its SHA-256 in `ACCESS_HASH`, and update the `?k=` in the SuperProfile redirect URL and delivery link.
 
+## Delivering an order (short link)
+
+When a customer emails their details link:
+
+```
+node tools/deliver.mjs "<their details link>"            # → https://nyotainvites.com/pooja-weds-vihaan/
+node tools/deliver.mjs "<their details link>" pv2027     # choose your own short name
+```
+
+It saves `orders/<name>/order.json`, builds the clean page in `docs/<name>/`, commits and pushes it on `main`, and prints the short link plus a ready-to-send message. To add photos or music later, put them in `orders/<name>/photos/` (or `orders/<name>/music.mp3`) and run `node tools/deliver.mjs <name>`. The link stays the same.
+
