@@ -16,7 +16,7 @@ const DOCS = path.join(ROOT, "docs");
 const SITE = JSON.parse(fs.readFileSync(path.join(ROOT, "tools", "site.json"), "utf8"));
 // same cache-busting version the engine uses for its stylesheets
 const ASSET_V = (fs.readFileSync(path.join(DOCS, "core", "engine.js"), "utf8").match(/const ASSET_V = "(\?v=[^"]*)"/) || [, ""])[1];
-const RESERVED = new Set(["core", "create", "i", "assets", "index.html", ".nojekyll"]);
+const RESERVED = new Set(["core", "create", "i", "assets", "demo", "_local", "cname", "index.html", ".nojekyll"]);
 
 // Load the same type/theme definitions the website uses.
 const ctx = { window: {} };
