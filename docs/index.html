@@ -50,6 +50,11 @@
     .steps li::after { display: none; }
   }
   h2 { font-size: 1.2rem; margin: 8px 0 16px; }
+  h2.choose { position: relative; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 18px; margin: 46px 0 28px;
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 2.8rem); color: var(--brand); text-align: center; line-height: 1.15; }
+  h2.choose::before, h2.choose::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  h2.choose::after { transform: scaleX(-1); }
+  @media (max-width: 600px) { h2.choose { margin: 34px 0 20px; font-size: 1.85rem; } h2.choose::before, h2.choose::after { display: none; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 16px; padding-bottom: 56px; }
   @media (max-width: 480px) {
     .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
@@ -113,7 +118,7 @@
       </ol>
     </section>
 
-    <h2>Choose your invitation</h2>
+    <h2 class="choose"><span>Choose your invitation</span></h2>
     <div class="grid" id="grid"></div>
 
     <section class="custom">
