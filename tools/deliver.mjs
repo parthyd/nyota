@@ -9,6 +9,7 @@
 //         a music.mp3, or editing orders/<short-name>/order.json)
 //
 // Add --no-publish to only build locally (nothing is pushed).
+// orders/ is gitignored: the customer's order file and originals stay on this computer, so back it up.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -79,7 +80,7 @@ if (publish) {
     const branch = run("git", ["rev-parse", "--abbrev-ref", "HEAD"]);
     if (branch !== "main") die(`Switch to the main branch first (you're on "${branch}"), or use --no-publish.`);
     run("git", ["pull", "-q", "--rebase", "--autostash"]);
-    run("git", ["add", "--", path.join("docs", slug), path.join("orders", slug)]);
+    run("git", ["add", "--", path.join("docs", slug)]);   // orders/ stays private on this computer (gitignored)
     const staged = run("git", ["diff", "--cached", "--name-only"]);
     if (staged) {
       run("git", ["commit", "-q", "-m", `Invitation: ${slug}`]);
