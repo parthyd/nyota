@@ -100,7 +100,7 @@ fs.writeFileSync(path.join(out, "index.html"), `<!doctype html>
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(niceDate)} · Tap to open your invitation 💌">
 <meta property="og:type" content="website">
-${pageUrl ? `<meta property="og:url" content="${esc(pageUrl)}">\n` : ""}${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n` : ""}</head>
+${pageUrl ? `<meta property="og:url" content="${esc(pageUrl)}">\n` : ""}${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n` : ""}${o.marketingPixel === true ? `<script src="../assets/pixel.js" defer></script>\n` : ""}</head>
 <body>
 <noscript><p style="padding:24px;text-align:center">${esc(headline)} · ${esc(niceDate)} — please enable JavaScript to view this invitation.</p></noscript>
 <script src="../core/types.js${ASSET_V}"></script>
