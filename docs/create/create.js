@@ -451,6 +451,7 @@
     $("#photoMailBtn").href = photoMail(link);
     $("#copyBtn").textContent = "Copy link";
     $("#sheet").hidden = false;
+    if (window.nyotaTrack) window.nyotaTrack("Lead", { content_name: T.label });
   });
   $("#copyBtn").addEventListener("click", async () => {
     const box = $("#linkBox");
